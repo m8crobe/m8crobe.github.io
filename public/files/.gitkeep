@@ -1,0 +1,2 @@
+# 별도 제작한 이력서 PDF 파일을 이 폴더에 보관합니다.
+# 예: public/files/resume.pdf -> src/data/profile.ts 의 contact.resumePdfUrl 에 './files/resume.pdf' 입력

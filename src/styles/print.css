@@ -1,0 +1,255 @@
+/* ==========================================================================
+   채용 지원용 PDF 출력 및 인쇄 전용 레이아웃 (@media print)
+   - A4 기준 4~5페이지 내외, 쾌적한 글자 크기 및 여백 유지
+   - 섹션 제목 고아(orphan heading) 방지 및 항목 분할 방지
+   - 페이지 번호 표시 및 웹 전용 UI·안내 문구 완전 제거
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 14mm 17mm 14mm;
+
+  /* 브라우저 기본 머릿글·꼬리글(날짜, 제목, URL) 출력 방지 */
+  @top-left {
+    content: '';
+  }
+  @top-center {
+    content: '';
+  }
+  @top-right {
+    content: '';
+  }
+  @bottom-left {
+    content: '';
+  }
+  @bottom-right {
+    content: '';
+  }
+  @bottom-center {
+    content: counter(page) ' / ' counter(pages);
+    font-family: 'Pretendard Variable', 'Pretendard', 'Malgun Gothic', sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+}
+
+@media print {
+  :root,
+  [data-theme='dark'] {
+    --bg-page: #ffffff !important;
+    --bg-surface: #ffffff !important;
+    --bg-subtle: #f8fafc !important;
+    --text-primary: #0f172a !important;
+    --text-secondary: #334155 !important;
+    --text-muted: #475569 !important;
+    --brand-navy: #0f2544 !important;
+    --brand-blue: #1d4ed8 !important;
+    --brand-teal: #0369a1 !important;
+    --line-light: #cbd5e1 !important;
+    --line-strong: #0f2544 !important;
+    --line-muted: #94a3b8 !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  html {
+    font-size: 13px !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    line-height: 1.58 !important;
+  }
+
+  /* 웹사이트 전용 버튼, 네비게이션, 푸터, 안내 문구 숨김 */
+  .no-print,
+  .site-header,
+  .mobile-drawer,
+  .skip-link,
+  .tab-group,
+  .site-footer,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  /* PDF 첫 페이지 인라인 연락처 표시 */
+  .print-only-inline {
+    display: block !important;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #475569;
+    margin-top: -10px;
+    margin-bottom: 14px;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .hero-section {
+    padding: 4px 0 22px !important;
+  }
+
+  .section {
+    padding: 22px 0 !important;
+  }
+
+  /* 섹션 제목만 페이지 하단에 남지 않도록 방지 */
+  .section-header {
+    margin-bottom: 16px !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .sub-label,
+  .group-heading {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* 첫 페이지: Hero + About, 2페이지부터 주요 경력 시작 */
+  #career {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 4px !important;
+  }
+
+  /* 기술 역량 섹션이 이전 페이지 끝에서 어색하게 끊기지 않도록 제어 */
+  #skills {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 4px !important;
+  }
+
+  /* AI & Automation 섹션 새 페이지에서 정갈하게 시작 */
+  #ai-automation {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 4px !important;
+  }
+
+  /* 제조 현장 경험 + 학력/자격증 마지막 페이지에 자연스럽게 배치 */
+  #manufacturing {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 4px !important;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.35fr 1fr !important;
+    gap: 24px !important;
+  }
+
+  .hero-headline {
+    margin-bottom: 18px !important;
+  }
+
+  .hero-stack-block {
+    margin-bottom: 0 !important;
+  }
+
+  .about-lead {
+    margin-bottom: 20px !important;
+  }
+
+  .about-grid,
+  .edu-cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px 24px !important;
+  }
+
+  .career-row,
+  .project-row {
+    grid-template-columns: 155px minmax(0, 1fr) !important;
+    gap: 20px !important;
+    padding: 16px 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .skills-toolbar {
+    padding-bottom: 10px !important;
+  }
+
+  .skill-row {
+    grid-template-columns: 190px minmax(0, 1fr) !important;
+    gap: 18px !important;
+    padding: 12px 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .ai-list {
+    gap: 14px !important;
+  }
+
+  .ai-entry {
+    padding-top: 10px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .ai-entry-header {
+    margin-bottom: 8px !important;
+  }
+
+  .ai-spec-row {
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding: 5.5px 0 !important;
+  }
+
+  #ai-automation .bullet-list {
+    gap: 4px !important;
+  }
+
+  .flow-node {
+    padding: 4px 9px !important;
+    font-size: 0.82rem !important;
+  }
+
+  .ai-extra-block {
+    margin-top: 14px !important;
+    padding-top: 10px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .ai-extra-title {
+    margin-bottom: 6px !important;
+  }
+
+  .manufacturing-layout {
+    grid-template-columns: 1fr 1.25fr !important;
+    gap: 24px !important;
+  }
+
+  .bridge-row,
+  .about-item,
+  .edu-group,
+  .contact-col {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+    gap: 16px !important;
+    padding-top: 14px !important;
+  }
+
+  a[href]::after {
+    content: none !important;
+  }
+}

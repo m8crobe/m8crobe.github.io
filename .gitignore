@@ -1,0 +1,19 @@
+# 의존성 및 빌드 산출물
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# 로그 및 임시 파일
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+
+# 에디터 설정
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# 로컬 채용 지원용 PDF (공개 저장소 업로드 제외)
+portfolio.pdf

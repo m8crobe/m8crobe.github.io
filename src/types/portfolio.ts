@@ -1,0 +1,164 @@
+/**
+ * 포트폴리오 전체 데이터 스키마 정의
+ * - 개인정보, 경력, 기술, AI/자동화, 프로젝트, 제조 현장 경험, 학력/자격증의 타입을 관리합니다.
+ */
+
+/** 연락처 및 외부 링크 정보 (미입력 항목은 화면 및 PDF에 표시하지 않음) */
+export interface ContactConfig {
+  /** 이메일 주소 (예: 'example@domain.com') */
+  email: string;
+  /** GitHub 프로필 URL (예: 'https://github.com/username') */
+  githubUrl: string;
+  /** GitHub 표시용 텍스트 (예: 'github.com/username') */
+  githubLabel: string;
+  /** 별도 제작된 이력서 PDF 파일 경로 (없으면 빈 문자열) */
+  resumePdfUrl: string;
+}
+
+/** 메인 프로필 및 요약 정보 */
+export interface ProfileConfig {
+  /** 지원자 성함 (설정 시 헤더, 첫 페이지 및 PDF 상단에 자동 표시) */
+  name: string;
+  /** 영문 성함 (선택) */
+  englishName: string;
+  /** 대표 직무 타이틀 */
+  roleTitle: string;
+  /** 관심 및 확장 분야 키워드 */
+  targetDomains: string[];
+  /** 핵심 소개 문구 */
+  headline: string;
+  /** 첫 페이지 핵심 경력 요약 항목 */
+  careerHighlights: {
+    label: string;
+    value: string;
+    detail?: string;
+  }[];
+  /** Hero 영역 주요 기술 스택 */
+  coreTechStack: string[];
+  /** 연락처 정보 */
+  contact: ContactConfig;
+}
+
+/** About Me 핵심 포인트 */
+export interface AboutPoint {
+  id: string;
+  title: string;
+  description: string;
+}
+
+/** About Me 전체 데이터 */
+export interface AboutConfig {
+  leadParagraph: string;
+  points: AboutPoint[];
+}
+
+/** 소프트웨어 개발 경력(Career) 항목 */
+export interface CareerItem {
+  id: string;
+  projectName: string;
+  period: string;
+  domain: string;
+  summary: string;
+  responsibilities: string[];
+  techTags: string[];
+}
+
+/** 기술 활용 구분: 실무 활용 / 개인 프로젝트 활용 / 개인 학습 */
+export type SkillUsage = 'work' | 'project' | 'learning';
+
+/** 개별 기술 항목 */
+export interface SkillItem {
+  name: string;
+  usage: SkillUsage;
+}
+
+/** 분야별 기술 카테고리 */
+export interface SkillCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  skills: SkillItem[];
+}
+
+/** AI & Automation 프로젝트 항목 */
+export interface AiAutomationItem {
+  id: string;
+  title: string;
+  category: string;
+  problem: string;
+  solution: string[];
+  /** 선택적 처리 흐름 다이어그램 단계 */
+  flowSteps?: string[];
+  features: string[];
+  techStack: string[];
+  result: string;
+}
+
+/** 추가 AI 활용 경험 항목 */
+export interface AdditionalAiExperience {
+  title: string;
+  items: string[];
+}
+
+/** 프로젝트 구현 화면 이미지 정보 */
+export interface ProjectScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+/** 프로젝트 기술적 문제 및 해결 과정 */
+export interface ProjectTroubleshooting {
+  issue: string;
+  resolution: string;
+}
+
+/** 개인 프로젝트 항목 (데이터 추가 시 Projects 섹션 자동 표시) */
+export interface ProjectItem {
+  id: string;
+  title: string;
+  period: string;
+  summary: string;
+  problem: string;
+  features: string[];
+  techStack: string[];
+  architecture: {
+    description: string;
+    diagramImage?: string;
+  };
+  screenshots: ProjectScreenshot[];
+  troubleshooting: ProjectTroubleshooting[];
+  githubUrl?: string;
+  demoUrl?: string;
+}
+
+/** 제조 현장 경험과 IT 시스템 이해의 연결 항목 */
+export interface DomainBridgeItem {
+  fieldExperience: string;
+  itContext: string;
+}
+
+/** 개발 이전 제조 현장 실무 경험 데이터 */
+export interface ManufacturingConfig {
+  badge: string;
+  intro: string;
+  experiences: string[];
+  domainBridges: DomainBridgeItem[];
+}
+
+/** 학력 항목 */
+export interface EducationItem {
+  id: string;
+  school: string;
+  major: string;
+  status: string;
+  period?: string;
+}
+
+/** 자격증 항목 */
+export interface CertificationItem {
+  id: string;
+  name: string;
+  category: string;
+  acquiredDate?: string;
+}

@@ -1,0 +1,2 @@
+# 개인 프로젝트 구현 화면 및 시스템 아키텍처 이미지를 이 폴더에 보관합니다.
+# 예: public/images/projects/my-project-arch.png -> src/data/projects.ts 에서 './images/projects/my-project-arch.png' 로 참조
