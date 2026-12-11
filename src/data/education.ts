@@ -29,7 +29,7 @@ export const certificationList: CertificationItem[] = [
   },
   {
     id: 'sqld',
-    name: 'SQLD',
+    name: 'SQL 개발자(SQLD)',
     category: '데이터베이스',
   },
   {
