@@ -56,10 +56,10 @@ export interface AboutConfig {
 export interface CareerRoleDetails {
   /** 담당 역할 */
   role: string;
-  /** 수행 범위 */
-  scope: string;
-  /** 업무 수행 방식 */
-  workStyle: string;
+  /** 수행 범위 목록 */
+  scopes: string[];
+  /** 업무 수행 흐름 다이어그램 단계 */
+  workflowSteps?: string[];
 }
 
 /** 소프트웨어 개발 경력(Career) 항목 */

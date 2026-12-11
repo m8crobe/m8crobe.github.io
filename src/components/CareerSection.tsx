@@ -1,8 +1,9 @@
+import { ArrowRight } from 'lucide-react';
 import { careerList } from '../data/career';
 
 /**
  * Career 섹션 (2단 클린 타임라인)
- * - 프로젝트별 기간·도메인·담당 역할·주요 수행 업무·활용 기술을 구조화하여 표시합니다.
+ * - 프로젝트별 기간·도메인·담당 역할·수행 범위·업무 수행 흐름·주요 수행 업무·활용 기술을 표시합니다.
  */
 export function CareerSection() {
   return (
@@ -32,23 +33,48 @@ export function CareerSection() {
                 <p className="career-summary">{item.summary}</p>
 
                 {item.roleDetails && (
-                  <dl className="career-role-list" aria-label="담당 역할 및 수행 범위">
-                    <div className="career-role-item">
-                      <dt className="career-role-label">담당 역할</dt>
-                      <dd className="career-role-value">{item.roleDetails.role}</dd>
+                  <div className="career-role-section" aria-label="담당 역할 및 수행 범위">
+                    <div className="career-role-header">
+                      <span className="career-role-label">담당 역할</span>
+                      <strong className="career-role-highlight">{item.roleDetails.role}</strong>
                     </div>
-                    <div className="career-role-item">
-                      <dt className="career-role-label">수행 범위</dt>
-                      <dd className="career-role-value">{item.roleDetails.scope}</dd>
+
+                    <div className="career-role-block">
+                      <div className="career-role-sublabel">수행 범위</div>
+                      <ul className="bullet-list career-scope-list">
+                        {item.roleDetails.scopes.map((scope) => (
+                          <li key={scope}>{scope}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <div className="career-role-item">
-                      <dt className="career-role-label">업무 수행 방식</dt>
-                      <dd className="career-role-value">{item.roleDetails.workStyle}</dd>
-                    </div>
-                  </dl>
+
+                    {item.roleDetails.workflowSteps && item.roleDetails.workflowSteps.length > 0 && (
+                      <div className="career-role-block">
+                        <div className="career-role-sublabel">업무 수행 흐름</div>
+                        <ol
+                          className="flow-diagram flow-diagram--compact"
+                          aria-label={`${item.projectName} 업무 수행 흐름`}
+                        >
+                          {item.roleDetails.workflowSteps.map((step, idx) => (
+                            <li key={step} className="flow-step-group">
+                              <span className="flow-node flow-node--compact">{step}</span>
+                              {idx < item.roleDetails!.workflowSteps!.length - 1 && (
+                                <ArrowRight
+                                  size={13}
+                                  className="flow-arrow"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    )}
+                  </div>
                 )}
 
-                <ul className="bullet-list" aria-label={`${item.projectName} 주요 업무`}>
+                {item.roleDetails && <div className="career-tasks-label">주요 개발 내용</div>}
+                <ul className="bullet-list" aria-label={`${item.projectName} 주요 개발 내용`}>
                   {item.responsibilities.map((task) => (
                     <li key={task}>{task}</li>
                   ))}

@@ -171,34 +171,71 @@
 
   .career-row,
   .project-row {
-    grid-template-columns: 155px minmax(0, 1fr) !important;
-    gap: 18px !important;
-    padding: 12px 0 !important;
+    grid-template-columns: 142px minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding: 8px 0 !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
-  .career-summary {
-    margin-bottom: 10px !important;
+  .career-title {
+    margin-bottom: 4px !important;
   }
 
-  .career-role-list {
-    margin-bottom: 10px !important;
-    padding: 8px 0 !important;
+  .career-summary {
+    margin-bottom: 6px !important;
+    line-height: 1.48 !important;
+  }
+
+  .career-role-section {
+    gap: 6px !important;
+    margin-bottom: 8px !important;
+    padding: 6px 0 !important;
+  }
+
+  .career-role-block {
+    gap: 3px !important;
+  }
+
+  .career-scope-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2px 12px !important;
+  }
+
+  .career-tasks-label {
+    margin-bottom: 4px !important;
+  }
+
+  .flow-diagram--compact {
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .flow-diagram--compact .flow-step-group {
     gap: 4px !important;
   }
 
-  .career-role-item {
-    grid-template-columns: 92px minmax(0, 1fr) !important;
-    font-size: 0.86rem !important;
+  .flow-node--compact {
+    padding: 2.5px 6px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+  }
+
+  #career .section-header {
+    margin-bottom: 10px !important;
   }
 
   #career .bullet-list {
-    gap: 4px !important;
+    gap: 2px !important;
+  }
+
+  #career .bullet-list li {
+    font-size: 0.86rem !important;
+    line-height: 1.45 !important;
   }
 
   #career .meta-tech-line {
-    margin-top: 10px !important;
+    margin-top: 6px !important;
   }
 
   .skills-toolbar {
