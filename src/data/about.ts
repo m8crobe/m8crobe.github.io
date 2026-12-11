@@ -24,7 +24,7 @@ export const aboutConfig: AboutConfig = {
       id: 'field-and-system',
       title: '제조 현장 실무와 IT 개발 경험의 구분 및 연계',
       description:
-        '소프트웨어 개발 경력과 별개로 반도체·전자부품 제조 현장에서 약 3년간 검사·재작업·MES 기반 실물 및 전산 재고 정합성 관리 업무를 수행했습니다.',
+        '소프트웨어 개발 경력과 별개로 카메라 모듈 등 전자부품 및 반도체 제조 현장에서 약 3년간 검사·재작업·MES 기반 실물 및 전산 재고 정합성 관리 업무를 수행했습니다.',
     },
     {
       id: 'ai-and-growth',

@@ -8,9 +8,9 @@ import type { ManufacturingConfig } from '../types/portfolio';
 export const manufacturingConfig: ManufacturingConfig = {
   badge: '개발 이전 제조 현장 실무 경력 (약 3년 · 소프트웨어 개발 경력과 구분)',
   intro:
-    '소프트웨어 개발자로 근무하기 전 약 3년간 반도체 및 전자부품 제조 현장에서 생산·검사 및 불량품 재고관리 업무를 수행했습니다. 현장에서 MES와 재고 정합성 관리 프로세스를 직접 경험한 배경을 바탕으로 제조 업무 시스템의 데이터 흐름을 이해하는 데 참고하고 있습니다.',
+    '소프트웨어 개발자로 근무하기 전 약 3년간 카메라 모듈 등 전자부품 제조 현장을 중심으로 반도체 제조 현장까지 생산·검사 및 불량품 재고관리 업무를 수행했습니다. 현장에서 MES와 재고 정합성 관리 프로세스를 직접 경험한 배경을 바탕으로 제조 업무 시스템의 데이터 흐름을 이해하는 데 참고하고 있습니다.',
   experiences: [
-    '반도체 및 전자부품 제조·검사 업무 수행',
+    '카메라 모듈 등 전자부품 및 반도체 제조·검사 업무 수행',
     '소속 작업조 내 카메라 모듈 불량품 재고관리 전담',
     'MES 기반 재고관리 및 월별 실물 재고조사',
     '실물 재고와 전산 재고의 정합성 관리',
@@ -18,7 +18,7 @@ export const manufacturingConfig: ManufacturingConfig = {
   ],
   domainBridges: [
     {
-      fieldExperience: '반도체·전자부품 제조·검사 및 불량품 재작업·재검사 업무 경험',
+      fieldExperience: '카메라 모듈 등 전자부품·반도체 제조·검사 및 불량품 재작업·재검사 업무 경험',
       itContext: 'BOM(Bill of Materials)·기준정보·업무 오더 등 제조 업무 시스템의 업무 용어와 처리 흐름 이해',
     },
     {

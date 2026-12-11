@@ -28,7 +28,7 @@ export const profileConfig: ProfileConfig = {
     {
       label: '개발 이전 현장 경력',
       value: '제조 현장 실무 약 3년',
-      detail: '반도체·전자부품 제조·검사 및 MES 기반 재고관리',
+      detail: '카메라 모듈·전자부품 및 반도체 제조·검사, MES 기반 재고관리',
     },
     {
       label: 'AI 활용 및 자동화',
