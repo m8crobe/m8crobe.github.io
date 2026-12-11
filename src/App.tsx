@@ -10,15 +10,12 @@ import { ManufacturingSection } from './components/ManufacturingSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { useTheme } from './hooks/useTheme';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
-/**
- * 경력 개발자 포트폴리오 루트 애플리케이션
- * - 섹션 단위로 컴포넌트화되어 있으며, 각 데이터는 src/data/* 에서 독립적으로 관리합니다.
- */
-export function App() {
+function PortfolioContent() {
   const { theme, toggleTheme } = useTheme();
+  const { ui } = useLanguage();
 
-  /** 브라우저 인쇄 대화상자를 호출하여 PDF 저장을 지원합니다. */
   const handlePrintPdf = useCallback(() => {
     window.print();
   }, []);
@@ -26,14 +23,10 @@ export function App() {
   return (
     <>
       <a href="#main-content" className="skip-link">
-        본문으로 바로가기
+        {ui.skipToMain}
       </a>
 
-      <Header
-        theme={theme}
-        onToggleTheme={toggleTheme}
-        onPrintPdf={handlePrintPdf}
-      />
+      <Header theme={theme} onToggleTheme={toggleTheme} onPrintPdf={handlePrintPdf} />
 
       <main id="main-content">
         <HeroSection onPrintPdf={handlePrintPdf} />
@@ -47,6 +40,18 @@ export function App() {
         <ContactSection onPrintPdf={handlePrintPdf} />
       </main>
     </>
+  );
+}
+
+/**
+ * 경력 개발자 포트폴리오 루트 애플리케이션
+ * - 한국어(KO) · 영어(EN) · 일본어(JA) 다국어 전환을 지원합니다.
+ */
+export function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioContent />
+    </LanguageProvider>
   );
 }
 

@@ -16,4 +16,4 @@ Thumbs.db
 .idea/
 
 # 로컬 채용 지원용 PDF (공개 저장소 업로드 제외)
-portfolio.pdf
+portfolio*.pdf

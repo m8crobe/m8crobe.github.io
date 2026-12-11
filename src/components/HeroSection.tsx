@@ -1,5 +1,5 @@
 import { ExternalLink, Mail, Printer } from 'lucide-react';
-import { profileConfig } from '../data/profile';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface HeroSectionProps {
   onPrintPdf: () => void;
@@ -7,9 +7,9 @@ interface HeroSectionProps {
 
 /**
  * Home(Hero) 섹션
- * - 지원자 이름이 설정되어 있으면 첫 페이지에 표시하며, 등록된 연락처만 노출합니다.
  */
 export function HeroSection({ onPrintPdf }: HeroSectionProps) {
+  const { ui, data } = useLanguage();
   const {
     name,
     englishName,
@@ -19,16 +19,14 @@ export function HeroSection({ onPrintPdf }: HeroSectionProps) {
     careerHighlights,
     coreTechStack,
     contact,
-  } = profileConfig;
+  } = data.profile;
 
   return (
     <section id="home" className="hero-section" aria-labelledby="hero-heading">
       <div className="container">
         <div className="hero-grid">
           <div className="hero-main">
-            <p className="hero-domains" aria-label="관심 및 확장 분야">
-              {targetDomains.join('  ·  ')}
-            </p>
+            <p className="hero-domains">{targetDomains.join('  ·  ')}</p>
 
             {name ? (
               <>
@@ -57,18 +55,18 @@ export function HeroSection({ onPrintPdf }: HeroSectionProps) {
             <p className="hero-headline">{headline}</p>
 
             <div className="hero-stack-block">
-              <div className="hero-stack-label">주요 기술 스택</div>
+              <div className="hero-stack-label">{ui.hero.coreTechLabel}</div>
               <p className="hero-stack-inline">{coreTechStack.join('  /  ')}</p>
             </div>
 
             <div className="hero-actions no-print">
               <button type="button" className="btn btn--navy" onClick={onPrintPdf}>
                 <Printer size={15} aria-hidden="true" />
-                PDF 포트폴리오 저장
+                {ui.hero.savePdfBtn}
               </button>
 
               <a href="#career" className="btn btn--outline">
-                주요 개발 경력
+                {ui.hero.viewCareerBtn}
               </a>
 
               {contact.githubUrl && (
@@ -86,16 +84,16 @@ export function HeroSection({ onPrintPdf }: HeroSectionProps) {
               {contact.email && (
                 <a href={`mailto:${contact.email}`} className="btn btn--outline">
                   <Mail size={14} aria-hidden="true" />
-                  이메일
+                  {ui.hero.emailBtn}
                 </a>
               )}
             </div>
           </div>
 
-          <aside className="summary-panel" aria-label="경력 요약">
+          <aside className="summary-panel" aria-label={ui.hero.summarySub}>
             <div className="summary-panel-title">
-              <span>Summary</span>
-              <span className="summary-panel-sub">핵심 요약</span>
+              <span>{ui.hero.summaryTitle}</span>
+              <span className="summary-panel-sub">{ui.hero.summarySub}</span>
             </div>
 
             <dl className="summary-list">

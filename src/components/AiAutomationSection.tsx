@@ -1,28 +1,25 @@
 import { ArrowRight } from 'lucide-react';
-import { additionalAiExperience, aiAutomationList } from '../data/aiAutomation';
+import { useLanguage } from '../i18n/LanguageContext';
 
 /**
  * AI & Automation 섹션
- * - 각 사례를 문제 정의 -> 해결 방법 -> 구현 기능 -> 사용 기술 -> 결과 순서로 구성합니다.
- * - 자동화 파이프라인 처리 흐름 다이어그램 및 추가 AI 활용 경험을 포함합니다.
  */
 export function AiAutomationSection() {
+  const { ui, data } = useLanguage();
+
   return (
     <section id="ai-automation" className="section" aria-labelledby="ai-automation-heading">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">AI &amp; Automation</div>
+          <div className="section-eyebrow">{ui.ai.eyebrow}</div>
           <h2 id="ai-automation-heading" className="section-title">
-            생성형 AI 활용 및 업무 자동화
+            {ui.ai.title}
           </h2>
-          <p className="section-desc">
-            업무 과정의 불편함을 직접 정의하고 생성형 AI 도구 및 자동화 환경을 활용해 구현·개선한
-            경험입니다.
-          </p>
+          <p className="section-desc">{ui.ai.desc}</p>
         </div>
 
         <div className="ai-list">
-          {aiAutomationList.map((item, idx) => (
+          {data.aiAutomation.map((item, idx) => (
             <article key={item.id} className="ai-entry">
               <div className="ai-entry-header">
                 <span className="ai-entry-index">CASE {String(idx + 1).padStart(2, '0')}</span>
@@ -32,14 +29,14 @@ export function AiAutomationSection() {
 
               <dl className="ai-spec-list">
                 <div className="ai-spec-row">
-                  <dt className="ai-spec-label">문제 정의</dt>
+                  <dt className="ai-spec-label">{ui.ai.problemLabel}</dt>
                   <dd className="ai-spec-value">
                     <p>{item.problem}</p>
                   </dd>
                 </div>
 
                 <div className="ai-spec-row">
-                  <dt className="ai-spec-label">해결 방법</dt>
+                  <dt className="ai-spec-label">{ui.ai.solutionLabel}</dt>
                   <dd className="ai-spec-value">
                     <ul className="bullet-list">
                       {item.solution.map((step) => (
@@ -51,9 +48,9 @@ export function AiAutomationSection() {
 
                 {item.flowSteps && item.flowSteps.length > 0 && (
                   <div className="ai-spec-row">
-                    <dt className="ai-spec-label">처리 흐름</dt>
+                    <dt className="ai-spec-label">{ui.ai.flowLabel}</dt>
                     <dd className="ai-spec-value">
-                      <ol className="flow-diagram" aria-label={`${item.title} 처리 흐름`}>
+                      <ol className="flow-diagram" aria-label={ui.ai.flowLabel}>
                         {item.flowSteps.map((step, stepIdx) => (
                           <li key={step} className="flow-step-group">
                             <span className="flow-node">{step}</span>
@@ -72,7 +69,7 @@ export function AiAutomationSection() {
                 )}
 
                 <div className="ai-spec-row">
-                  <dt className="ai-spec-label">구현 기능</dt>
+                  <dt className="ai-spec-label">{ui.ai.featuresLabel}</dt>
                   <dd className="ai-spec-value">
                     <ul className="bullet-list">
                       {item.features.map((feature) => (
@@ -83,14 +80,14 @@ export function AiAutomationSection() {
                 </div>
 
                 <div className="ai-spec-row">
-                  <dt className="ai-spec-label">사용 기술</dt>
+                  <dt className="ai-spec-label">{ui.ai.techLabel}</dt>
                   <dd className="ai-spec-value">
                     <span className="ai-tech-inline">{item.techStack.join(' · ')}</span>
                   </dd>
                 </div>
 
                 <div className="ai-spec-row ai-spec-row--result">
-                  <dt className="ai-spec-label">결과</dt>
+                  <dt className="ai-spec-label">{ui.ai.resultLabel}</dt>
                   <dd className="ai-spec-value">
                     <p className="ai-result-text">{item.result}</p>
                   </dd>
@@ -100,11 +97,10 @@ export function AiAutomationSection() {
           ))}
         </div>
 
-        {/* 추가 AI 활용 경험 */}
         <div className="ai-extra-block">
-          <h3 className="ai-extra-title">{additionalAiExperience.title}</h3>
+          <h3 className="ai-extra-title">{data.additionalAi.title}</h3>
           <ul className="bullet-list">
-            {additionalAiExperience.items.map((text) => (
+            {data.additionalAi.items.map((text) => (
               <li key={text}>{text}</li>
             ))}
           </ul>

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Menu, Moon, Printer, Sun, X } from 'lucide-react';
-import { profileConfig } from '../data/profile';
-import { projectsList } from '../data/projects';
 import type { Theme } from '../hooks/useTheme';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { Language } from '../i18n/ui';
 
 interface HeaderProps {
   theme: Theme;
@@ -10,31 +10,38 @@ interface HeaderProps {
   onPrintPdf: () => void;
 }
 
+const LANG_OPTIONS: { code: Language; label: string }[] = [
+  { code: 'ko', label: 'KO' },
+  { code: 'en', label: 'EN' },
+  { code: 'ja', label: 'JA' },
+];
+
 /**
  * 상단 고정 네비게이션 바
- * - 등록된 개인 프로젝트가 없을 경우 Projects 메뉴 항목을 자동으로 숨깁니다.
+ * - 한국어(KO) · 영어(EN) · 일본어(JA) 전환, PDF 저장, 다크모드, 반응형 드로어를 제공합니다.
  */
 export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
+  const { lang, setLang, ui, data } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
 
   const navItems = useMemo(() => {
     const items = [
-      { id: 'about', label: '소개' },
-      { id: 'career', label: '개발 경력' },
-      { id: 'skills', label: '기술 역량' },
-      { id: 'ai-automation', label: 'AI · 자동화' },
+      { id: 'about', label: ui.nav.about },
+      { id: 'career', label: ui.nav.career },
+      { id: 'skills', label: ui.nav.skills },
+      { id: 'ai-automation', label: ui.nav.aiAutomation },
     ];
-    if (projectsList.length > 0) {
-      items.push({ id: 'projects', label: '프로젝트' });
+    if (data.projects.length > 0) {
+      items.push({ id: 'projects', label: ui.nav.projects });
     }
     items.push(
-      { id: 'manufacturing', label: '제조 현장 경험' },
-      { id: 'education', label: '학력 · 자격증' },
-      { id: 'contact', label: '연락처' }
+      { id: 'manufacturing', label: ui.nav.manufacturing },
+      { id: 'education', label: ui.nav.education },
+      { id: 'contact', label: ui.nav.contact }
     );
     return items;
-  }, []);
+  }, [ui.nav, data.projects.length]);
 
   useEffect(() => {
     const sectionIds = ['home', ...navItems.map((item) => item.id)];
@@ -61,14 +68,14 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
   return (
     <header className="site-header no-print">
       <div className="container header-inner">
-        <a href="#home" className="brand-logo" aria-label="홈으로 이동">
-          <span>{profileConfig.name || 'Developer'}</span>
+        <a href="#home" className="brand-logo" aria-label={ui.header.homeAria}>
+          <span>{data.profile.name || 'Developer'}</span>
           <span className="brand-sub" aria-hidden="true">
-            · Portfolio
+            {ui.brandSub}
           </span>
         </a>
 
-        <nav className="desktop-nav" aria-label="주요 섹션 메뉴">
+        <nav className="desktop-nav" aria-label={ui.header.navAria}>
           {navItems.map((item) => (
             <a
               key={item.id}
@@ -81,22 +88,36 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
         </nav>
 
         <div className="header-actions">
+          <div className="lang-switcher" role="group" aria-label={ui.header.languageAria}>
+            {LANG_OPTIONS.map((opt) => (
+              <button
+                key={opt.code}
+                type="button"
+                className={`lang-btn ${lang === opt.code ? 'is-active' : ''}`}
+                aria-pressed={lang === opt.code}
+                onClick={() => setLang(opt.code)}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             className="btn btn--navy btn--sm"
             onClick={onPrintPdf}
-            aria-label="포트폴리오 PDF 저장 및 인쇄"
+            aria-label={ui.header.savePdfAria}
           >
             <Printer size={15} aria-hidden="true" />
-            <span className="header-pdf-text">PDF 저장</span>
+            <span className="header-pdf-text">{ui.header.savePdf}</span>
           </button>
 
           <button
             type="button"
             className="btn btn--ghost-icon"
             onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
-            title={theme === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환'}
+            aria-label={theme === 'dark' ? ui.header.toLightMode : ui.header.toDarkMode}
+            title={theme === 'dark' ? ui.header.toLightMode : ui.header.toDarkMode}
           >
             {theme === 'dark' ? (
               <Sun size={18} aria-hidden="true" />
@@ -111,7 +132,7 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? '메뉴 닫기' : '메뉴 열기'}
+            aria-label={mobileOpen ? ui.header.closeMenu : ui.header.openMenu}
           >
             {mobileOpen ? (
               <X size={20} aria-hidden="true" />

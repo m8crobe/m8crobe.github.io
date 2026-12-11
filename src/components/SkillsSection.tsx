@@ -1,24 +1,24 @@
 import { useState } from 'react';
-import { skillCategories, skillUsageMeta } from '../data/skills';
+import { useLanguage } from '../i18n/LanguageContext';
 import type { SkillUsage } from '../types/portfolio';
 
 type FilterOption = 'all' | SkillUsage;
 
-const filterOptions: { value: FilterOption; label: string }[] = [
-  { value: 'all', label: '전체' },
-  { value: 'work', label: '실무 활용' },
-  { value: 'project', label: '개인 프로젝트 활용' },
-  { value: 'learning', label: '개인 학습' },
-];
-
 /**
  * Skills 섹션
- * - 숙련도 퍼센트나 별점 없이 실무 활용, 개인 프로젝트 활용, 개인 학습 기술로 구분하여 표시합니다.
  */
 export function SkillsSection() {
+  const { ui, data } = useLanguage();
   const [filter, setFilter] = useState<FilterOption>('all');
 
-  const filteredCategories = skillCategories
+  const filterOptions: { value: FilterOption; label: string }[] = [
+    { value: 'all', label: ui.skills.filterAll },
+    { value: 'work', label: ui.skills.filterWork },
+    { value: 'project', label: ui.skills.filterProject },
+    { value: 'learning', label: ui.skills.filterLearning },
+  ];
+
+  const filteredCategories = data.skills
     .map((category) => ({
       ...category,
       skills:
@@ -32,17 +32,15 @@ export function SkillsSection() {
     <section id="skills" className="section" aria-labelledby="skills-heading">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">Skills</div>
+          <div className="section-eyebrow">{ui.skills.eyebrow}</div>
           <h2 id="skills-heading" className="section-title">
-            기술 역량 및 개발 환경
+            {ui.skills.title}
           </h2>
-          <p className="section-desc">
-            실무 프로젝트 활용 기술, 개인 프로젝트 활용 기술, 개인 학습 기술로 구분하여 정리했습니다.
-          </p>
+          <p className="section-desc">{ui.skills.desc}</p>
         </div>
 
         <div className="skills-toolbar">
-          <div className="tab-group no-print" role="tablist" aria-label="기술 활용 구분 필터">
+          <div className="tab-group no-print" role="tablist" aria-label={ui.skills.title}>
             {filterOptions.map((opt) => (
               <button
                 key={opt.value}
@@ -57,18 +55,18 @@ export function SkillsSection() {
             ))}
           </div>
 
-          <div className="skill-legend" aria-label="기술 구분 범례">
+          <div className="skill-legend">
             <span className="legend-item">
               <span className="legend-dot legend-dot--work" aria-hidden="true" />
-              실무 활용
+              {ui.skills.filterWork}
             </span>
             <span className="legend-item">
               <span className="legend-dot legend-dot--project" aria-hidden="true" />
-              개인 프로젝트 활용
+              {ui.skills.filterProject}
             </span>
             <span className="legend-item">
               <span className="legend-dot legend-dot--learning" aria-hidden="true" />
-              개인 학습
+              {ui.skills.filterLearning}
             </span>
           </div>
         </div>
@@ -87,7 +85,7 @@ export function SkillsSection() {
                     <span
                       key={skill.name}
                       className={`skill-chip skill-chip--${skill.usage}`}
-                      title={skillUsageMeta[skill.usage].description}
+                      title={ui.skills.usageDesc[skill.usage]}
                     >
                       <span
                         className={`legend-dot legend-dot--${skill.usage}`}

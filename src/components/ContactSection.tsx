@@ -1,5 +1,5 @@
 import { Download, ExternalLink, Printer } from 'lucide-react';
-import { profileConfig } from '../data/profile';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ContactSectionProps {
   onPrintPdf: () => void;
@@ -7,11 +7,10 @@ interface ContactSectionProps {
 
 /**
  * Contact 섹션
- * - 불필요한 꼬릿글(Footer) 없이 등록된 연락처와 웹 전용 PDF 저장 기능만 깔끔하게 표시합니다.
- * - PDF 출력 시에는 실제 등록된 연락처만 표시하며, 웹 전용 버튼은 제외합니다.
  */
 export function ContactSection({ onPrintPdf }: ContactSectionProps) {
-  const { contact } = profileConfig;
+  const { ui, data } = useLanguage();
+  const { contact } = data.profile;
   const hasDirectContact = Boolean(contact.email || contact.githubUrl);
 
   return (
@@ -22,9 +21,9 @@ export function ContactSection({ onPrintPdf }: ContactSectionProps) {
     >
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">Contact</div>
+          <div className="section-eyebrow">{ui.contact.eyebrow}</div>
           <h2 id="contact-heading" className="section-title">
-            {hasDirectContact ? '연락처' : '포트폴리오 PDF 저장'}
+            {hasDirectContact ? ui.contact.titleContact : ui.contact.titlePdfOnly}
           </h2>
         </div>
 
@@ -35,7 +34,7 @@ export function ContactSection({ onPrintPdf }: ContactSectionProps) {
               <div className="contact-value">{contact.email}</div>
               <div className="contact-action no-print">
                 <a href={`mailto:${contact.email}`} className="text-link">
-                  이메일 보내기 →
+                  {ui.contact.sendEmail}
                 </a>
               </div>
             </div>
@@ -52,29 +51,28 @@ export function ContactSection({ onPrintPdf }: ContactSectionProps) {
                   rel="noopener noreferrer"
                   className="text-link"
                 >
-                  프로필 열기
+                  {ui.contact.openProfile}
                   <ExternalLink size={13} aria-hidden="true" />
                 </a>
               </div>
             </div>
           )}
 
-          {/* 웹사이트 전용 PDF 저장 및 이력서 다운로드 영역 (PDF 인쇄물에서는 제외) */}
           <div className="contact-col no-print">
             <div className="contact-label">Portfolio PDF</div>
-            <div className="contact-value">채용 지원용 A4 PDF 출력</div>
+            <div className="contact-value">{ui.contact.pdfValue}</div>
             <div
               className="contact-action"
               style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}
             >
               <button type="button" className="btn btn--navy btn--sm" onClick={onPrintPdf}>
                 <Printer size={14} aria-hidden="true" />
-                PDF 포트폴리오 저장
+                {ui.contact.savePdfBtn}
               </button>
               {contact.resumePdfUrl && (
                 <a href={contact.resumePdfUrl} download className="btn btn--outline btn--sm">
                   <Download size={14} aria-hidden="true" />
-                  이력서 PDF
+                  {ui.contact.resumePdfBtn}
                 </a>
               )}
             </div>

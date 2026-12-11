@@ -9,7 +9,7 @@ export const profileConfig: ProfileConfig = {
   // 지원자 성함 (입력 시 첫 화면, 헤더 및 PDF 첫 페이지 상단에 자동 표시)
   name: '조나래',
   // 영문 성함 (선택)
-  englishName: '',
+  englishName: 'Narae Jo',
   roleTitle: 'Java 백엔드 · 제조 IT 개발자',
   targetDomains: ['제조 IT', 'Engineering 시스템', 'DX · AX', 'Backend 개발'],
   headline:

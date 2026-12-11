@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { ExternalLink, Globe, X } from 'lucide-react';
-import { projectsList } from '../data/projects';
+import { useLanguage } from '../i18n/LanguageContext';
 import type { ProjectItem } from '../types/portfolio';
 
 /**
  * 개인 프로젝트 상세 보기 모달
- * - 11개 표준 항목 전체를 상세히 표시합니다.
  */
 function ProjectDetailModal({
   project,
@@ -14,6 +13,8 @@ function ProjectDetailModal({
   project: ProjectItem;
   onClose: () => void;
 }) {
+  const { ui } = useLanguage();
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -42,24 +43,24 @@ function ProjectDetailModal({
             type="button"
             className="btn btn--ghost-icon"
             onClick={onClose}
-            aria-label="프로젝트 상세 창 닫기"
+            aria-label={ui.projects.closeModalAria}
           >
             <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         <div className="modal-section">
-          <h4 className="modal-section-title">프로젝트 소개</h4>
+          <h4 className="modal-section-title">{ui.projects.summaryHeading}</h4>
           <p className="modal-text">{project.summary}</p>
         </div>
 
         <div className="modal-section">
-          <h4 className="modal-section-title">해결하고자 한 문제</h4>
+          <h4 className="modal-section-title">{ui.projects.problemHeading}</h4>
           <p className="modal-text">{project.problem}</p>
         </div>
 
         <div className="modal-section">
-          <h4 className="modal-section-title">주요 기능</h4>
+          <h4 className="modal-section-title">{ui.projects.featuresHeading}</h4>
           <ul className="bullet-list">
             {project.features.map((feature) => (
               <li key={feature}>{feature}</li>
@@ -68,20 +69,20 @@ function ProjectDetailModal({
         </div>
 
         <div className="modal-section">
-          <h4 className="modal-section-title">기술 스택</h4>
+          <h4 className="modal-section-title">{ui.projects.techHeading}</h4>
           <p className="meta-tech-line" style={{ marginTop: 0 }}>
             {project.techStack.join(' · ')}
           </p>
         </div>
 
         <div className="modal-section">
-          <h4 className="modal-section-title">시스템 아키텍처</h4>
+          <h4 className="modal-section-title">{ui.projects.architectureHeading}</h4>
           <p className="modal-text">{project.architecture.description}</p>
           {project.architecture.diagramImage && (
             <figure className="screenshot-figure" style={{ marginTop: '12px' }}>
               <img
                 src={project.architecture.diagramImage}
-                alt={`${project.title} 시스템 아키텍처`}
+                alt={`${project.title} ${ui.projects.architectureHeading}`}
               />
             </figure>
           )}
@@ -89,7 +90,7 @@ function ProjectDetailModal({
 
         {project.screenshots.length > 0 && (
           <div className="modal-section">
-            <h4 className="modal-section-title">구현 화면</h4>
+            <h4 className="modal-section-title">{ui.projects.screenshotsHeading}</h4>
             <div className="screenshot-grid">
               {project.screenshots.map((shot) => (
                 <figure key={shot.src} className="screenshot-figure">
@@ -103,13 +104,15 @@ function ProjectDetailModal({
 
         {project.troubleshooting.length > 0 && (
           <div className="modal-section">
-            <h4 className="modal-section-title">기술적 문제 및 해결 과정</h4>
+            <h4 className="modal-section-title">{ui.projects.troubleshootingHeading}</h4>
             {project.troubleshooting.map((item, index) => (
               <div key={index} className="troubleshooting-item">
                 <p className="modal-text" style={{ fontWeight: 700, marginBottom: '4px' }}>
-                  문제: {item.issue}
+                  {ui.projects.issuePrefix}: {item.issue}
                 </p>
-                <p className="modal-text">해결: {item.resolution}</p>
+                <p className="modal-text">
+                  {ui.projects.resolutionPrefix}: {item.resolution}
+                </p>
               </div>
             ))}
           </div>
@@ -123,7 +126,7 @@ function ProjectDetailModal({
               rel="noopener noreferrer"
               className="btn btn--outline btn--sm"
             >
-              GitHub 저장소
+              {ui.projects.githubModalBtn}
               <ExternalLink size={14} aria-hidden="true" />
             </a>
           )}
@@ -135,7 +138,7 @@ function ProjectDetailModal({
               className="btn btn--navy btn--sm"
             >
               <Globe size={14} aria-hidden="true" />
-              서비스 시연 링크
+              {ui.projects.demoModalBtn}
             </a>
           )}
         </div>
@@ -146,31 +149,32 @@ function ProjectDetailModal({
 
 /**
  * Projects 섹션
- * - 등록된 개인 프로젝트가 없으면 섹션 전체를 렌더링하지 않습니다.
- * - 웹에서는 썸네일 + 핵심 요약 + 상세 모달을, PDF 인쇄 시에는 상세 항목 전체를 출력합니다.
  */
 export function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const { ui, data } = useLanguage();
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
 
-  if (projectsList.length === 0) {
+  if (data.projects.length === 0) {
     return null;
   }
+
+  const selectedProject = selectedProjectId
+    ? data.projects.find((p) => p.id === selectedProjectId) ?? null
+    : null;
 
   return (
     <section id="projects" className="section" aria-labelledby="projects-heading">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">Projects</div>
+          <div className="section-eyebrow">{ui.projects.eyebrow}</div>
           <h2 id="projects-heading" className="section-title">
-            개인 프로젝트
+            {ui.projects.title}
           </h2>
-          <p className="section-desc">
-            직접 요구사항과 구현 방향을 설계하고 테스트·배포까지 완료한 개인 프로젝트입니다.
-          </p>
+          <p className="section-desc">{ui.projects.desc}</p>
         </div>
 
         <div className="projects-list">
-          {projectsList.map((project) => {
+          {data.projects.map((project) => {
             const coverShot = project.screenshots[0];
             return (
               <article key={project.id} className="project-row">
@@ -194,12 +198,12 @@ export function ProjectsSection() {
                   <p className="project-summary">{project.summary}</p>
 
                   <div className="project-inline-block">
-                    <div className="project-sub-heading">해결하고자 한 문제</div>
+                    <div className="project-sub-heading">{ui.projects.problemHeading}</div>
                     <p className="project-sub-text">{project.problem}</p>
                   </div>
 
                   <div className="project-inline-block">
-                    <div className="project-sub-heading">주요 기능</div>
+                    <div className="project-sub-heading">{ui.projects.featuresHeading}</div>
                     <ul className="bullet-list">
                       {project.features.map((feature) => (
                         <li key={feature}>{feature}</li>
@@ -207,15 +211,14 @@ export function ProjectsSection() {
                     </ul>
                   </div>
 
-                  {/* PDF 인쇄 시 모달을 열 수 없으므로 아키텍처 및 트러블슈팅을 본문에 함께 출력 */}
                   <div className="project-inline-block print-only-block">
-                    <div className="project-sub-heading">시스템 아키텍처</div>
+                    <div className="project-sub-heading">{ui.projects.architectureHeading}</div>
                     <p className="project-sub-text">{project.architecture.description}</p>
                   </div>
 
                   {project.troubleshooting.length > 0 && (
                     <div className="project-inline-block print-only-block">
-                      <div className="project-sub-heading">기술적 문제 및 해결 과정</div>
+                      <div className="project-sub-heading">{ui.projects.troubleshootingHeading}</div>
                       <ul className="bullet-list">
                         {project.troubleshooting.map((item, idx) => (
                           <li key={idx}>
@@ -232,9 +235,9 @@ export function ProjectsSection() {
                     <button
                       type="button"
                       className="btn btn--navy btn--sm"
-                      onClick={() => setSelectedProject(project)}
+                      onClick={() => setSelectedProjectId(project.id)}
                     >
-                      상세 보기 (아키텍처 · 화면 · 문제해결)
+                      {ui.projects.viewDetailBtn}
                     </button>
                     {project.demoUrl && (
                       <a
@@ -244,7 +247,7 @@ export function ProjectsSection() {
                         className="btn btn--outline btn--sm"
                       >
                         <Globe size={14} aria-hidden="true" />
-                        서비스 시연
+                        {ui.projects.demoBtn}
                       </a>
                     )}
                     {project.githubUrl && (
@@ -267,7 +270,10 @@ export function ProjectsSection() {
       </div>
 
       {selectedProject && (
-        <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <ProjectDetailModal
+          project={selectedProject}
+          onClose={() => setSelectedProjectId(null)}
+        />
       )}
     </section>
   );
