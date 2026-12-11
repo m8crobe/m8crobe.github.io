@@ -109,7 +109,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'ChatGPT', usage: 'project' },
       { name: 'Gemini', usage: 'project' },
-      { name: 'Claude', usage: 'project' },
+      { name: 'Claude', usage: 'work' },
       { name: 'Antigravity', usage: 'project' },
       { name: 'Codex', usage: 'project' },
       { name: 'AI CLI', usage: 'project' },
