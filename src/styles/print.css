@@ -172,10 +172,33 @@
   .career-row,
   .project-row {
     grid-template-columns: 155px minmax(0, 1fr) !important;
-    gap: 20px !important;
-    padding: 16px 0 !important;
+    gap: 18px !important;
+    padding: 12px 0 !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+
+  .career-summary {
+    margin-bottom: 10px !important;
+  }
+
+  .career-role-list {
+    margin-bottom: 10px !important;
+    padding: 8px 0 !important;
+    gap: 4px !important;
+  }
+
+  .career-role-item {
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    font-size: 0.86rem !important;
+  }
+
+  #career .bullet-list {
+    gap: 4px !important;
+  }
+
+  #career .meta-tech-line {
+    margin-top: 10px !important;
   }
 
   .skills-toolbar {

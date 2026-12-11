@@ -58,16 +58,14 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
     return () => observer.disconnect();
   }, [navItems]);
 
-  const brandText = profileConfig.name ? `${profileConfig.name} 포트폴리오` : '개발자 포트폴리오';
-
   return (
     <header className="site-header no-print">
       <div className="container header-inner">
         <a href="#home" className="brand-logo" aria-label="홈으로 이동">
-          <span className="brand-mark" aria-hidden="true">
-            DEV
+          <span>{profileConfig.name || 'Developer'}</span>
+          <span className="brand-sub" aria-hidden="true">
+            · Portfolio
           </span>
-          <span>{brandText}</span>
         </a>
 
         <nav className="desktop-nav" aria-label="주요 섹션 메뉴">

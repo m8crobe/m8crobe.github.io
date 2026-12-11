@@ -2,7 +2,7 @@ import { careerList } from '../data/career';
 
 /**
  * Career 섹션 (2단 클린 타임라인)
- * - 왼쪽 세로선 장식 없이, 좌측 기간 컬럼과 우측 프로젝트 내용 컬럼으로 정돈된 타임라인을 구성합니다.
+ * - 프로젝트별 기간·도메인·담당 역할·주요 수행 업무·활용 기술을 구조화하여 표시합니다.
  */
 export function CareerSection() {
   return (
@@ -30,6 +30,23 @@ export function CareerSection() {
               <div className="career-content-col">
                 <h3 className="career-title">{item.projectName}</h3>
                 <p className="career-summary">{item.summary}</p>
+
+                {item.roleDetails && (
+                  <dl className="career-role-list" aria-label="담당 역할 및 수행 범위">
+                    <div className="career-role-item">
+                      <dt className="career-role-label">담당 역할</dt>
+                      <dd className="career-role-value">{item.roleDetails.role}</dd>
+                    </div>
+                    <div className="career-role-item">
+                      <dt className="career-role-label">수행 범위</dt>
+                      <dd className="career-role-value">{item.roleDetails.scope}</dd>
+                    </div>
+                    <div className="career-role-item">
+                      <dt className="career-role-label">업무 수행 방식</dt>
+                      <dd className="career-role-value">{item.roleDetails.workStyle}</dd>
+                    </div>
+                  </dl>
+                )}
 
                 <ul className="bullet-list" aria-label={`${item.projectName} 주요 업무`}>
                   {item.responsibilities.map((task) => (

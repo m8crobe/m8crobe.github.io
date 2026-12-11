@@ -278,30 +278,20 @@ code {
 
 .brand-logo {
   display: inline-flex;
-  align-items: center;
-  gap: 9px;
+  align-items: baseline;
+  gap: 6px;
   font-weight: 800;
-  font-size: 0.96rem;
+  font-size: 1rem;
   color: var(--text-primary);
   letter-spacing: -0.02em;
   flex-shrink: 0;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px 7px;
-  border-radius: 3px;
-  background-color: #0f2544;
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-
-[data-theme='dark'] .brand-mark {
-  background-color: #1d4ed8;
+.brand-sub {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0;
 }
 
 .desktop-nav {
@@ -618,6 +608,35 @@ code {
   color: var(--text-secondary);
   margin-bottom: 16px;
   line-height: 1.68;
+}
+
+.career-role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.career-role-item {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  font-size: 0.89rem;
+  line-height: 1.55;
+}
+
+.career-role-label {
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.career-role-value {
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -1257,9 +1276,10 @@ code {
     gap: 24px;
   }
 
-  .ai-spec-row {
+  .ai-spec-row,
+  .career-role-item {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 4px;
   }
 
   .bridge-row {

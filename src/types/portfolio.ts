@@ -52,6 +52,16 @@ export interface AboutConfig {
   points: AboutPoint[];
 }
 
+/** 경력 항목 내 담당 역할 상세 (선택) */
+export interface CareerRoleDetails {
+  /** 담당 역할 */
+  role: string;
+  /** 수행 범위 */
+  scope: string;
+  /** 업무 수행 방식 */
+  workStyle: string;
+}
+
 /** 소프트웨어 개발 경력(Career) 항목 */
 export interface CareerItem {
   id: string;
@@ -59,6 +69,7 @@ export interface CareerItem {
   period: string;
   domain: string;
   summary: string;
+  roleDetails?: CareerRoleDetails;
   responsibilities: string[];
   techTags: string[];
 }

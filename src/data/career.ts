@@ -13,6 +13,11 @@ export const careerList: CareerItem[] = [
     domain: 'BOM(Bill of Materials) · 기준정보 · ERP 연계',
     summary:
       '제품정보 및 기준정보 체계 변경에 따라 BOM·기준정보 관리 영역과 연관 시스템을 개선하고, 외부 ERP 연동 및 기존·신규 체계 병행 운영 기능을 개발했습니다.',
+    roleDetails: {
+      role: '화면 및 관련 비즈니스 로직 개발 전담',
+      scope: '업무 화면, Java 서비스, SQL Mapper, 데이터 처리 및 외부 시스템 연계',
+      workStyle: '담당 개발 영역의 독립적인 개발 및 개선',
+    },
     responsibilities: [
       'BOM(Bill of Materials) 및 기준정보 관리 영역 개발과 체계 변경에 따른 연관 시스템 개선',
       '업무 오더 생성, 조회 및 현황 관리 기능 개발 및 제조 관련 업무 시스템 화면 개발 참여',
