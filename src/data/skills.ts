@@ -107,12 +107,12 @@ export const skillCategories: SkillCategory[] = [
     title: 'AI Tools',
     subtitle: '생성형 AI 기반 구현, 코드 수정 및 개발 환경 활용',
     skills: [
+      { name: 'Claude', usage: 'work' },
+      { name: 'AI CLI', usage: 'work' },
       { name: 'ChatGPT', usage: 'project' },
       { name: 'Gemini', usage: 'project' },
-      { name: 'Claude', usage: 'work' },
       { name: 'Antigravity', usage: 'project' },
       { name: 'Codex', usage: 'project' },
-      { name: 'AI CLI', usage: 'project' },
     ],
   },
   {
