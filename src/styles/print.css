@@ -132,11 +132,66 @@
     padding-top: 4px !important;
   }
 
+  /* PDF 인쇄 전용 블록 표시 */
+  .print-only-block {
+    display: block !important;
+  }
+
   /* AI & Automation 섹션 새 페이지에서 정갈하게 시작 */
   #ai-automation {
     break-before: page;
     page-break-before: always;
     padding-top: 4px !important;
+  }
+
+  /* 개인 프로젝트 섹션 새 페이지에서 독립 구성 */
+  #projects {
+    break-before: page;
+    page-break-before: always;
+    padding-top: 4px !important;
+  }
+
+  .project-row {
+    grid-template-columns: 185px minmax(0, 1fr) !important;
+    gap: 18px !important;
+    padding: 12px 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .project-period {
+    margin-bottom: 8px !important;
+  }
+
+  .project-print-links {
+    margin-top: 10px !important;
+    font-size: 0.76rem !important;
+    color: #334155 !important;
+    line-height: 1.55 !important;
+    word-break: break-all !important;
+  }
+
+  .project-summary {
+    margin-bottom: 10px !important;
+    line-height: 1.52 !important;
+  }
+
+  .project-inline-block {
+    margin-bottom: 9px !important;
+  }
+
+  .project-sub-text {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+  }
+
+  #projects .bullet-list {
+    gap: 3px !important;
+  }
+
+  #projects .bullet-list li {
+    font-size: 0.87rem !important;
+    line-height: 1.48 !important;
   }
 
   /* 제조 현장 경험 + 학력/자격증 마지막 페이지에 자연스럽게 배치 */

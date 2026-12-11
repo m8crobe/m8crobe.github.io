@@ -5,6 +5,7 @@ import type { ProjectItem } from '../types/portfolio';
 
 /**
  * 개인 프로젝트 상세 보기 모달
+ * - 11개 표준 항목 전체를 상세히 표시합니다.
  */
 function ProjectDetailModal({
   project,
@@ -146,7 +147,7 @@ function ProjectDetailModal({
 /**
  * Projects 섹션
  * - 등록된 개인 프로젝트가 없으면 섹션 전체를 렌더링하지 않습니다.
- * - 프로젝트 데이터를 추가하면 자동으로 섹션과 상세 보기가 표시됩니다.
+ * - 웹에서는 썸네일 + 핵심 요약 + 상세 모달을, PDF 인쇄 시에는 상세 항목 전체를 출력합니다.
  */
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -163,54 +164,105 @@ export function ProjectsSection() {
           <h2 id="projects-heading" className="section-title">
             개인 프로젝트
           </h2>
+          <p className="section-desc">
+            직접 요구사항과 구현 방향을 설계하고 테스트·배포까지 완료한 개인 프로젝트입니다.
+          </p>
         </div>
 
         <div className="projects-list">
-          {projectsList.map((project) => (
-            <article key={project.id} className="project-row">
-              <div className="project-meta-col">
-                <div className="project-period">{project.period}</div>
-              </div>
-
-              <div className="project-content-col">
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-summary">{project.summary}</p>
-                <div className="meta-tech-line">{project.techStack.join(' · ')}</div>
-
-                <div className="project-actions no-print">
-                  <button
-                    type="button"
-                    className="btn btn--navy btn--sm"
-                    onClick={() => setSelectedProject(project)}
-                  >
-                    상세 내용 보기
-                  </button>
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn--outline btn--sm"
-                    >
-                      GitHub
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
+          {projectsList.map((project) => {
+            const coverShot = project.screenshots[0];
+            return (
+              <article key={project.id} className="project-row">
+                <div className="project-meta-col">
+                  <div className="project-period">{project.period}</div>
+                  {coverShot && (
+                    <figure className="project-thumb">
+                      <img src={coverShot.src} alt={coverShot.alt} loading="lazy" />
+                    </figure>
                   )}
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn--outline btn--sm"
-                    >
-                      시연 링크
-                      <ExternalLink size={14} aria-hidden="true" />
-                    </a>
+                  {(project.githubUrl || project.demoUrl) && (
+                    <div className="project-print-links print-only-block">
+                      {project.demoUrl && <div>Demo: {project.demoUrl}</div>}
+                      {project.githubUrl && <div>GitHub: {project.githubUrl}</div>}
+                    </div>
                   )}
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className="project-content-col">
+                  <h3 className="project-title">{project.title}</h3>
+                  <p className="project-summary">{project.summary}</p>
+
+                  <div className="project-inline-block">
+                    <div className="project-sub-heading">해결하고자 한 문제</div>
+                    <p className="project-sub-text">{project.problem}</p>
+                  </div>
+
+                  <div className="project-inline-block">
+                    <div className="project-sub-heading">주요 기능</div>
+                    <ul className="bullet-list">
+                      {project.features.map((feature) => (
+                        <li key={feature}>{feature}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* PDF 인쇄 시 모달을 열 수 없으므로 아키텍처 및 트러블슈팅을 본문에 함께 출력 */}
+                  <div className="project-inline-block print-only-block">
+                    <div className="project-sub-heading">시스템 아키텍처</div>
+                    <p className="project-sub-text">{project.architecture.description}</p>
+                  </div>
+
+                  {project.troubleshooting.length > 0 && (
+                    <div className="project-inline-block print-only-block">
+                      <div className="project-sub-heading">기술적 문제 및 해결 과정</div>
+                      <ul className="bullet-list">
+                        {project.troubleshooting.map((item, idx) => (
+                          <li key={idx}>
+                            <strong>{item.issue}</strong> — {item.resolution}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  <div className="meta-tech-line">{project.techStack.join(' · ')}</div>
+
+                  <div className="project-actions no-print">
+                    <button
+                      type="button"
+                      className="btn btn--navy btn--sm"
+                      onClick={() => setSelectedProject(project)}
+                    >
+                      상세 보기 (아키텍처 · 화면 · 문제해결)
+                    </button>
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn--outline btn--sm"
+                      >
+                        <Globe size={14} aria-hidden="true" />
+                        서비스 시연
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn--outline btn--sm"
+                      >
+                        GitHub
+                        <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 

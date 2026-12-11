@@ -364,8 +364,9 @@ code {
   color: var(--brand-blue);
 }
 
-/* 인쇄 전용 인라인 연락처 (화면에서는 숨김) */
-.print-only-inline {
+/* 인쇄 전용 요소 (화면에서는 숨김) */
+.print-only-inline,
+.print-only-block {
   display: none;
 }
 
@@ -935,7 +936,7 @@ code {
 
 .project-row {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 36px;
   padding: 28px 0;
   border-bottom: 1px solid var(--line-light);
@@ -946,10 +947,25 @@ code {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.project-thumb {
+  margin: 0;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.project-thumb img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .project-title {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 8px;
@@ -959,6 +975,24 @@ code {
   font-size: 0.94rem;
   color: var(--text-secondary);
   line-height: 1.68;
+  margin-bottom: 16px;
+}
+
+.project-inline-block {
+  margin-bottom: 14px;
+}
+
+.project-sub-heading {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  margin-bottom: 5px;
+}
+
+.project-sub-text {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.66;
 }
 
 .project-actions {
