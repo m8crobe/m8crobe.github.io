@@ -86,7 +86,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: 'CVS', usage: 'work' },
       { name: 'SVN', usage: 'work' },
-      { name: 'Git', usage: 'project' },
+      { name: 'Git', usage: 'work' },
       { name: 'Jira', usage: 'work' },
       { name: 'Confluence', usage: 'work' },
     ],
