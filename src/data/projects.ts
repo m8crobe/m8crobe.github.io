@@ -6,6 +6,73 @@ import type { ProjectItem } from '../types/portfolio';
  */
 export const projectsList: ProjectItem[] = [
   {
+    id: 'fruit-archive',
+    title: 'Fruit Archive — 과일 아카이브',
+    period: '2026.12',
+    summary:
+      '국내에서 유통되는 50개 과일 종류·175개 세부 품종의 육종 계보, 대표 포장 규격 기준 시장 시세, 외부 검색 인기도, 관련 뉴스를 자동 축적하는 데이터 기반 과일 아카이브 웹 서비스입니다. 서비스 요구사항·DB 스키마·보안 경계·비용 제로 운영 전략을 직접 설계하고, 공공 API·네이버 검색광고 API·Google Antigravity AI Research Agent를 결합해 AWS Amplify Gen 3 Production 환경에 배포했습니다.',
+    problem:
+      '단순 최저가 비교 사이트가 아니라 소비자가 생소한 품종을 발견하고 품종별 특징과 장기 시세 추이를 탐색할 수 있으면서도, 회원가입 없이 접속 즉시 충분한 실데이터를 제공하고 월 운영비 0원으로 유지되는 자동화 아카이브를 구축하고자 했습니다.',
+    features: [
+      '50종·175품종 과일 도감 (외부 월간 검색량 인기순·제철순·가나다순·가격순 정렬, 실물 사진·시세 필터)',
+      '대표 판매 규격(1팩·1kg 등) 중심 비광고성 익명 시세 표시 및 100g/1kg/개당 단위 전환·90일 SVG 시세 변동 그래프',
+      'aT/KAMIS 90일 공식 평균 소매가(649건)·네이버 검색광고 월간 검색량(175종 100%)·국립종자원 품종코드(55,493건) 공공/외부 API 연동',
+      '동일 과일 내 세부 품종 비교(/compare), 신상 과일(/new), 월별 수확·판매 시즌 캘린더(/calendar)',
+      '실제 AWS PostgreSQL 17 축적 지표·수집 방식 비율·자동화 실행 이력을 투명하게 공개하는 Data Lab(/data-lab)',
+    ],
+    techStack: [
+      'Next.js 16',
+      'React 19',
+      'TypeScript',
+      'PostgreSQL 17',
+      'AWS Amplify Gen 3',
+      'Python',
+      'aT/KAMIS Open API',
+      'Naver Search Ad API',
+      'Antigravity',
+    ],
+    architecture: {
+      description:
+        'AWS Amplify Gen 3 Basic 무료 플랜(월 0원, eu-north-1) 위에서 Next.js 16 풀스택 앱과 27개 테이블 규모의 정규화 PostgreSQL 17 DB를 운영합니다. 전 테이블에 RLS(anon SELECT 전용)를 적용하고, 운영 에이전트·수집 모듈에는 DB 직접 접속·삭제·DDL 권한 대신 Bearer 인증·JSON Schema 검증·가공품 차단·멱등성 UPSERT가 내장된 단일 POST /api/ingest 경로만 허용했습니다. 공공 API 수집·단위 환산·대표 규격 선정은 결정론적 Python/TypeScript 코드로 처리하고, 비정형 품종 매칭·신규 품종 탐색·최초 실사 큐레이션에만 AI를 분리 투입합니다. Preview와 Production 두 환경을 무료 범위 내에서 병행 유지하며 12개 SQL 마이그레이션과 13개 실측 배치를 무손실 이관했습니다.',
+    },
+    screenshots: [
+      {
+        src: './images/projects/fruit-archive-catalog.png',
+        alt: 'Fruit Archive 과일 도감 인기순 목록 화면',
+        caption: '과일 도감 — 네이버 월간 검색량 기준 인기순 정렬 및 검증 실물 사진 카드(총 175품종)',
+      },
+      {
+        src: './images/projects/fruit-archive-price-chart.png',
+        alt: 'Fruit Archive 홍로 사과 90일 시세 변동 그래프 화면',
+        caption: '품종 상세 — aT/KAMIS 90일 공공 평균 소매가 추이 SVG 그래프 및 단위·기간 전환',
+      },
+      {
+        src: './images/projects/fruit-archive-datalab.png',
+        alt: 'Fruit Archive Data Lab 실시간 운영 현황 화면',
+        caption: 'Data Lab — AWS PostgreSQL 17 실시간 데이터 축적 지표 및 자동화 운영 현황',
+      },
+    ],
+    troubleshooting: [
+      {
+        issue: '한국어 가공품 필터의 지명 오탐("산청" → 과일청) 및 일반 과일명·동명이의어로 인한 검색량 인기 순위 오염',
+        resolution:
+          '접미사 문맥 정규식과 품종 보호 리스트를 적용해 가공품 판별 18/18 정확도를 확보했으며, 상위 45종 검색 키워드 전수 감사를 통해 오염 키워드 5건("바나나", "블랙베리" 등)을 세부 품종 검색어로 정화해 175종 전량을 재수집했습니다.',
+      },
+      {
+        issue: 'aT/KAMIS 90일 과거 시계열 적재 시 단일 관측일 덮어쓰기 및 공공 평균가와 소비자 실판매가 혼합 위험',
+        resolution:
+          'price_type과 데이터 계열을 스키마 수준에서 분리하고 /api/ingest가 관측치별 observed_date_kst 오름차순으로 멱등 적재하도록 확장해 20개 품종 649건 시계열을 무중복 반영했습니다.',
+      },
+      {
+        issue: '국내 고유 품종(감홍·루비에스·감황·황금배·추희 등)의 저작권 검증 실사 부족 및 타 품종 오매칭 위험',
+        resolution:
+          '농촌진흥청·정책브리핑 공공누리 제1유형 .hwpx 내부 XML 원본 파일명·캡션을 직접 파싱해 교차 검증(단감 감풍→태추 오매칭 차단 등)하고, 4:3 카드 크롭 전수 육안 검수를 거쳐 137종(인기 TOP 10 100%)을 확보했습니다.',
+      },
+    ],
+    githubUrl: 'https://github.com/m8crobe/fruit-archive',
+    demoUrl: 'https://fruit-archive.amplify.app/',
+  },
+  {
     id: 'paint-mixer',
     title: 'Paint Mixer',
     period: '2026.12',

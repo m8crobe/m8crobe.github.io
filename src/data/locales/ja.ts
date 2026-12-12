@@ -323,6 +323,73 @@ export const jaPortfolioData: PortfolioLocaleData = {
   },
   projects: [
     {
+      id: 'fruit-archive',
+      title: 'Fruit Archive — 果物アーカイブ',
+      period: '2026.12',
+      summary:
+        '韓国国内で流通する50種の果物・175品種の育種系統、代表販売規格に基づく市場相場、外部検索人気度、関連ニュースを自動蓄積するデータ基盤の果物アーカイブWebサービスです。要件定義・DBスキーマ・最小権限の書き込み境界・維持費0円クラウド構成を自ら設計し、公共API・Naver検索広告API・Google Antigravity AI Research Agentを組み合わせてAWS Amplify Gen 3 Production環境へ公開しました。',
+      problem:
+        '広告色の強い最安値比較サイトではなく、消費者が珍しい品種を発見し特徴や90日間の価格推移をログイン不要ですぐ探索でき、かつ仮想データを使わず月額0円で自動運用できるアーカイブの構築を目指しました。',
+      features: [
+        '50種・175品種の果物図鑑（外部月間検索数による人気順・旬順・価格順ソート、検証済み実物写真・相場フィルタ）',
+        '実際の購入規格（1パック・1kg等）を主軸とした非広告型の匿名相場表示および100g/1kg/個単価切替・90日SVG推移グラフ',
+        'aT/KAMIS 90日間公式小売平均価格（649件）・Naver検索広告月間検索数（全175品種100%）・国立種子院品種コード（55,493件）API連携',
+        '同一果物内の品種比較（/compare）、新着・新発売アーカイブ（/new）、月別収穫・販売シーズンカレンダー（/calendar）',
+        'AWS PostgreSQL 17の実蓄積指標・収集方式比率・自動化実行履歴を公開するData Lab（/data-lab）',
+      ],
+      techStack: [
+        'Next.js 16',
+        'React 19',
+        'TypeScript',
+        'PostgreSQL 17',
+        'AWS Amplify Gen 3',
+        'Python',
+        'aT/KAMIS Open API',
+        'Naver Search Ad API',
+        'Antigravity',
+      ],
+      architecture: {
+        description:
+          'AWS Amplify Gen 3 Basic無料プラン（月額0円・eu-north-1）上でNext.js 16フルスタックアプリと27テーブル構成の正規化PostgreSQL 17を運用しています。全テーブルにRLS（anon SELECT専用）を適用し、運用エージェント・収集モジュールにはDB直接接続や削除・DDL権限を付与せず、Bearer認証・JSON Schema検証・加工品遮断・冪等UPSERTを備えた単一のPOST /api/ingest経路のみを許可しました。公共API収集・単位換算・代表規格選定は決定論的なPython/TypeScriptコードで処理し、非定型な品種マッチング・新品種探索・初回写真キュレーションのみAIに分離委任しています。無料枠内でPreviewとProductionの2環境を併存させ、12件のSQLマイグレーションと13バッチの実測データを無損失で移行しました。',
+      },
+      screenshots: [
+        {
+          src: './images/projects/fruit-archive-catalog.png',
+          alt: 'Fruit Archive 果物図鑑の人気順一覧画面',
+          caption: '果物図鑑 — Naver月間検索数による人気順ソートと検証済み実物写真カード（全175品種）',
+        },
+        {
+          src: './images/projects/fruit-archive-price-chart.png',
+          alt: 'Fruit Archive 紅露リンゴの90日間相場推移グラフ画面',
+          caption: '品種詳細 — aT/KAMIS 90日間公共小売平均価格のSVG推移グラフおよび単位・期間切替',
+        },
+        {
+          src: './images/projects/fruit-archive-datalab.png',
+          alt: 'Fruit Archive Data Lab リアルタイム運用状況画面',
+          caption: 'Data Lab — AWS PostgreSQL 17のリアルタイム蓄積指標および自動化運用ステータス',
+        },
+      ],
+      troubleshooting: [
+        {
+          issue: '韓国語加工品フィルタの地名誤検知（「山清」→果物シロップ）および一般果物名・同音異義語による検索人気順位の汚染',
+          resolution:
+            '接尾辞の文脈正規表現と品種保護リストを導入して加工品判別18/18精度を達成し、上位45品種の検索キーワードを全数監査して汚染5件を品種固有キーワードへ浄化・全175品種を再収集しました。',
+        },
+        {
+          issue: 'aT/KAMIS 90日分過去データの登録時に単一日付へ上書きされる問題および公共平均価格と小売実売価格の混在リスク',
+          resolution:
+            'スキーマ上でprice_typeとデータ系列を分離し、/api/ingestが観測日（observed_date_kst）昇順に冪等登録するよう拡張して20品種649件の時系列を重複ゼロで反映しました。',
+        },
+        {
+          issue: '韓国育成品種（甘紅・ルビーS・甘黄・黄金梨・秋姫等）のオープンライセンス実物写真不足および他品種誤登録リスク',
+          resolution:
+            '農村振興庁・政策ブリーフィング公共ヌリ第1類型HWPX内部XMLの元ファイル名・キャプションを直接解析して交差検証（甘豊→太秋の誤紐付け遮断等）し、4:3カードクロップ全数目視検収を経て137品種（人気TOP 10は100%）を確保しました。',
+        },
+      ],
+      githubUrl: 'https://github.com/m8crobe/fruit-archive',
+      demoUrl: 'https://fruit-archive.amplify.app/',
+    },
+    {
       id: 'paint-mixer',
       title: 'Paint Mixer',
       period: '2026.12',

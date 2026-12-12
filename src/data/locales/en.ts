@@ -323,6 +323,73 @@ export const enPortfolioData: PortfolioLocaleData = {
   },
   projects: [
     {
+      id: 'fruit-archive',
+      title: 'Fruit Archive',
+      period: '2026.12',
+      summary:
+        'A data-driven Korean fruit archive that automatically collects and accumulates cultivar lineages, consumer pack-unit market prices, external search popularity, and verified news across 50 fruit categories and 175 cultivars. I designed the product scope, normalized PostgreSQL schema, least-privilege ingestion boundary, and $0/month cloud architecture, combining Korean public APIs, Naver Search Ad API, and Google Antigravity AI Research Agents deployed to AWS Amplify Gen 3 Production.',
+      problem:
+        'Aimed to move beyond ad-heavy lowest-price scrapers by building an editorial fruit discovery archive that lets visitors explore rare cultivars and 90-day price history immediately without login, while running continuously at $0/month with honest provenance and zero synthetic data.',
+      features: [
+        'Catalog of 50 fruit categories & 175 cultivars with external search-volume ranking, seasonal/price sorting, and verified photo filters',
+        'Non-ad anonymous pricing led by real consumer pack specs (e.g., 1 pack · 1 kg) with 100 g/1 kg/per-piece unit toggles and 90-day SVG price trend charts',
+        'Deterministic public & external API collectors: aT/KAMIS 90-day retail average prices (649 points), Naver Search Ad monthly volume (175/175 cultivars), and KSVS cultivar codes (55,493 records)',
+        'Side-by-side cultivar comparison (/compare), new releases archive (/new), and monthly harvest vs. retail season calendar (/calendar)',
+        'Public Data Lab (/data-lab) exposing live AWS PostgreSQL 17 accumulation metrics, source breakdown, and automated pipeline execution history',
+      ],
+      techStack: [
+        'Next.js 16',
+        'React 19',
+        'TypeScript',
+        'PostgreSQL 17',
+        'AWS Amplify Gen 3',
+        'Python',
+        'aT/KAMIS Open API',
+        'Naver Search Ad API',
+        'Antigravity',
+      ],
+      architecture: {
+        description:
+          'Runs a Next.js 16 full-stack application and a normalized 27-table PostgreSQL 17 database on the AWS Amplify Gen 3 Basic free tier ($0/month, eu-north-1). Row-Level Security (anon SELECT-only) protects every table, while automated agents and collectors write exclusively through a Bearer-authenticated POST /api/ingest boundary enforcing JSON Schema validation, processed-food blocking, and idempotent UPSERTs without direct DB or DDL access. Deterministic Python/TypeScript code handles public APIs, unit normalization, and representative pack-spec selection, isolating AI strictly to unstructured entity resolution, new cultivar discovery, and initial photo curation. Migrated all 12 SQL migrations and 13 verified data batches losslessly into Production while keeping Preview intact.',
+      },
+      screenshots: [
+        {
+          src: './images/projects/fruit-archive-catalog.png',
+          alt: 'Fruit Archive cultivar catalog sorted by external search popularity',
+          caption: 'Cultivar Catalog — ranked by Naver monthly search volume with verified real photos (175 cultivars)',
+        },
+        {
+          src: './images/projects/fruit-archive-price-chart.png',
+          alt: 'Fruit Archive Hongro apple 90-day public retail price trend chart',
+          caption: 'Cultivar Detail — aT/KAMIS 90-day public average retail price SVG chart with unit and period selectors',
+        },
+        {
+          src: './images/projects/fruit-archive-datalab.png',
+          alt: 'Fruit Archive Data Lab live operations overview',
+          caption: 'Data Lab — real-time AWS PostgreSQL 17 dataset metrics and automation schedule overview',
+        },
+      ],
+      troubleshooting: [
+        {
+          issue: 'Korean processed-food filter false positives ("Sancheong" region matched fruit-syrup keyword) and generic homonym contamination in search rankings',
+          resolution:
+            'Refined suffix-context regexes with cultivar allowlists (achieving 18/18 parser accuracy) and audited the top 45 search keywords to replace 5 generic/homonym terms with cultivar-specific queries before re-collecting all 175 cultivars.',
+        },
+        {
+          issue: 'Multi-day historical backfills overwriting latest price dates and risk of mixing public average prices with retail store listings',
+          resolution:
+            'Separated price_type series at the schema level and extended /api/ingest to process observations chronologically by observed_date_kst with idempotent upserts, ingesting 649 daily observations across 20 cultivars with zero duplicates.',
+        },
+        {
+          issue: 'Scarcity of clean open-license photos for Korean-bred cultivars and high risk of cultivar mislabeling',
+          resolution:
+            'Parsed original image filenames and captions directly from RDA KOGL Type 1 HWPX section XML to prevent cultivar mismatches (e.g., blocking Gampung persimmon from being mislabeled as Taishu), reaching 137 visually audited photos (100% of Top 10 popular cultivars).',
+        },
+      ],
+      githubUrl: 'https://github.com/m8crobe/fruit-archive',
+      demoUrl: 'https://fruit-archive.amplify.app/',
+    },
+    {
       id: 'paint-mixer',
       title: 'Paint Mixer',
       period: '2026.12',
