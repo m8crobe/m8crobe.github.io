@@ -1,14 +1,10 @@
-import { ExternalLink, Mail, Printer } from 'lucide-react';
+import { ExternalLink, Mail } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-
-interface HeroSectionProps {
-  onPrintPdf: () => void;
-}
 
 /**
  * Home(Hero) 섹션
  */
-export function HeroSection({ onPrintPdf }: HeroSectionProps) {
+export function HeroSection() {
   const { ui, data } = useLanguage();
   const {
     name,
@@ -60,12 +56,7 @@ export function HeroSection({ onPrintPdf }: HeroSectionProps) {
             </div>
 
             <div className="hero-actions no-print">
-              <button type="button" className="btn btn--navy" onClick={onPrintPdf}>
-                <Printer size={15} aria-hidden="true" />
-                {ui.hero.savePdfBtn}
-              </button>
-
-              <a href="#career" className="btn btn--outline">
+              <a href="#career" className="btn btn--navy">
                 {ui.hero.viewCareerBtn}
               </a>
 

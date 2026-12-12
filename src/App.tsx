@@ -29,7 +29,7 @@ function PortfolioContent() {
       <Header theme={theme} onToggleTheme={toggleTheme} onPrintPdf={handlePrintPdf} />
 
       <main id="main-content">
-        <HeroSection onPrintPdf={handlePrintPdf} />
+        <HeroSection />
         <AboutSection />
         <CareerSection />
         <SkillsSection />
@@ -37,7 +37,7 @@ function PortfolioContent() {
         <ProjectsSection />
         <ManufacturingSection />
         <EducationCertSection />
-        <ContactSection onPrintPdf={handlePrintPdf} />
+        <ContactSection />
       </main>
     </>
   );
