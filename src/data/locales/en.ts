@@ -340,6 +340,102 @@ export const enPortfolioData: PortfolioLocaleData = {
   },
   projects: [
     {
+      id: 'paint-mixer',
+      title: 'Paint Mixer — Paint Mixing Simulator',
+      period: '2026.12',
+      summary:
+        'A browser-based web application for visually exploring pigment mixing and color transitions. I defined the feature scope and visual direction, used Codex for iterative implementation and refinement, and published the service on GitHub Pages.',
+      userRoles: [
+        'Service concept and feature planning',
+        'Defining paint mixing interactions and visual direction',
+        'Feature implementation using generative AI',
+        'Inspecting results and requesting iterative refinements',
+        'Utilizing static web deployment workflows',
+      ],
+      features: [
+        'Weight-based pigment placement (0.1 g–100.0 g via Dropper and Paint tools)',
+        'Local spatula blending and full-batch agitation (Mix all)',
+        'Two-layer (top/bottom) layered paint mixing behavior',
+        'Surface color sampling and HEX/RGB inspection & copy',
+        'Mix recipe showing weight ratios and predicted blended color',
+        'Desktop pointer and mobile touch input support',
+      ],
+      system: {
+        overview:
+          'A static SPA running entirely in the browser with no backend or database, implemented and iterated with Codex and deployed via GitHub Actions and GitHub Pages. WebGL 2, Canvas 2D rendering, color-mixing algorithms, and Playwright tests were applied to the project through generative AI.',
+        architectureSteps: [
+          'User Input (Pointer · Touch)',
+          'Two-Layer Pigment Model',
+          'WebGL 2 / Canvas 2D Render',
+          'Unit & Playwright Tests',
+          'GitHub Actions → GitHub Pages',
+        ],
+        technicalHighlights: [
+          'WebGL 2 shader and Canvas 2D dual renderers with automatic fallback',
+          'Two-layer pigment model with weight-weighted color mixing approximation (Kubelka–Munk · Oklab)',
+          '21 unit tests and 14 Playwright Chromium E2E scenarios',
+          'Static deployment to GitHub Pages via manual release GitHub Actions workflow',
+        ],
+        techStack: [
+          'React',
+          'TypeScript',
+          'Vite',
+          'WebGL 2',
+          'Canvas 2D',
+          'Playwright',
+          'GitHub Actions',
+          'GitHub Pages',
+          'Codex',
+        ],
+        techNote:
+          'Includes technologies selected and implemented via generative AI (Codex); separated from personal core skills.',
+      },
+      screenshots: [
+        {
+          src: './images/projects/paint-mixer-workspace.png',
+          alt: 'Paint Mixer main studio workspace',
+          caption: 'WebGL 2 shader-rendered studio workspace showing layered pigment textures',
+        },
+        {
+          src: './images/projects/paint-mixer-interaction.jpg',
+          alt: 'Paint Mixer placement, local blending, and Mix all stages',
+          caption: 'Progressive stages: pigment placement → spatula local blend → full Mix all',
+        },
+        {
+          src: './images/projects/paint-mixer-dropper.png',
+          alt: 'Paint Mixer Dropper and Mix recipe panel',
+          caption: '0.1 g Dropper dispensing, surface Color picker, and Mix recipe weight ratios',
+        },
+      ],
+      troubleshooting: [
+        {
+          issue: 'Full-palette re-rendering on every spatula frame caused high frame latency',
+          aiApproach:
+            'Used Codex to apply dirty-region partial rendering updates instead of full redraws',
+          result:
+            'Reduced median processing time from 48.1 ms → 5.9 ms in Canvas 2D and 69.1 ms → 16.8 ms in WebGL 2 under matched test conditions with verified visual parity',
+        },
+        {
+          issue:
+            'Newly placed pigment averaged immediately with buried paint, and agitation merged layers in a single frame',
+          aiApproach:
+            'Used generative AI to split the pigment field into top/bottom layers and break agitation into 22 incremental steps',
+          result:
+            'Preserved fresh surface color on placement while allowing buried pigment to emerge gradually during mixing',
+        },
+        {
+          issue:
+            'Highlight bands darkened above luminance limits and browser E2E tests sampled stale pre-scroll coordinates',
+          aiApproach:
+            'Used generative AI to widen luminance encoding range and re-read click coordinates immediately before sampling in E2E tests',
+          result:
+            'Resolved highlight band clipping and passed all 21 unit tests and 14 Playwright Chromium E2E scenarios',
+        },
+      ],
+      demoUrl: 'https://m8crobe.github.io/paint-mixer/',
+      githubUrl: 'https://github.com/m8crobe/paint-mixer',
+    },
+    {
       id: 'fruit-archive',
       title: 'Fruit Archive — Data-Driven Fruit Archive',
       period: '2026.12',
@@ -439,102 +535,6 @@ export const enPortfolioData: PortfolioLocaleData = {
       ],
       demoUrl: 'https://fruit-archive.amplify.app/',
       githubUrl: 'https://github.com/m8crobe/fruit-archive',
-    },
-    {
-      id: 'paint-mixer',
-      title: 'Paint Mixer — Paint Mixing Simulator',
-      period: '2026.12',
-      summary:
-        'A browser-based web application for visually exploring pigment mixing and color transitions. I defined the feature scope and visual direction, used Codex for iterative implementation and refinement, and published the service on GitHub Pages.',
-      userRoles: [
-        'Service concept and feature planning',
-        'Defining paint mixing interactions and visual direction',
-        'Feature implementation using generative AI',
-        'Inspecting results and requesting iterative refinements',
-        'Utilizing static web deployment workflows',
-      ],
-      features: [
-        'Weight-based pigment placement (0.1 g–100.0 g via Dropper and Paint tools)',
-        'Local spatula blending and full-batch agitation (Mix all)',
-        'Two-layer (top/bottom) layered paint mixing behavior',
-        'Surface color sampling and HEX/RGB inspection & copy',
-        'Mix recipe showing weight ratios and predicted blended color',
-        'Desktop pointer and mobile touch input support',
-      ],
-      system: {
-        overview:
-          'A static SPA running entirely in the browser with no backend or database, implemented and iterated with Codex and deployed via GitHub Actions and GitHub Pages. WebGL 2, Canvas 2D rendering, color-mixing algorithms, and Playwright tests were applied to the project through generative AI.',
-        architectureSteps: [
-          'User Input (Pointer · Touch)',
-          'Two-Layer Pigment Model',
-          'WebGL 2 / Canvas 2D Render',
-          'Unit & Playwright Tests',
-          'GitHub Actions → GitHub Pages',
-        ],
-        technicalHighlights: [
-          'WebGL 2 shader and Canvas 2D dual renderers with automatic fallback',
-          'Two-layer pigment model with weight-weighted color mixing approximation (Kubelka–Munk · Oklab)',
-          '21 unit tests and 14 Playwright Chromium E2E scenarios',
-          'Static deployment to GitHub Pages via manual release GitHub Actions workflow',
-        ],
-        techStack: [
-          'React',
-          'TypeScript',
-          'Vite',
-          'WebGL 2',
-          'Canvas 2D',
-          'Playwright',
-          'GitHub Actions',
-          'GitHub Pages',
-          'Codex',
-        ],
-        techNote:
-          'Includes technologies selected and implemented via generative AI (Codex); separated from personal core skills.',
-      },
-      screenshots: [
-        {
-          src: './images/projects/paint-mixer-workspace.png',
-          alt: 'Paint Mixer main studio workspace',
-          caption: 'WebGL 2 shader-rendered studio workspace showing layered pigment textures',
-        },
-        {
-          src: './images/projects/paint-mixer-interaction.jpg',
-          alt: 'Paint Mixer placement, local blending, and Mix all stages',
-          caption: 'Progressive stages: pigment placement → spatula local blend → full Mix all',
-        },
-        {
-          src: './images/projects/paint-mixer-dropper.png',
-          alt: 'Paint Mixer Dropper and Mix recipe panel',
-          caption: '0.1 g Dropper dispensing, surface Color picker, and Mix recipe weight ratios',
-        },
-      ],
-      troubleshooting: [
-        {
-          issue: 'Full-palette re-rendering on every spatula frame caused high frame latency',
-          aiApproach:
-            'Used Codex to apply dirty-region partial rendering updates instead of full redraws',
-          result:
-            'Reduced median processing time from 48.1 ms → 5.9 ms in Canvas 2D and 69.1 ms → 16.8 ms in WebGL 2 under matched test conditions with verified visual parity',
-        },
-        {
-          issue:
-            'Newly placed pigment averaged immediately with buried paint, and agitation merged layers in a single frame',
-          aiApproach:
-            'Used generative AI to split the pigment field into top/bottom layers and break agitation into 22 incremental steps',
-          result:
-            'Preserved fresh surface color on placement while allowing buried pigment to emerge gradually during mixing',
-        },
-        {
-          issue:
-            'Highlight bands darkened above luminance limits and browser E2E tests sampled stale pre-scroll coordinates',
-          aiApproach:
-            'Used generative AI to widen luminance encoding range and re-read click coordinates immediately before sampling in E2E tests',
-          result:
-            'Resolved highlight band clipping and passed all 21 unit tests and 14 Playwright Chromium E2E scenarios',
-        },
-      ],
-      demoUrl: 'https://m8crobe.github.io/paint-mixer/',
-      githubUrl: 'https://github.com/m8crobe/paint-mixer',
     },
   ],
   manufacturing: {

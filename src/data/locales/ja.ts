@@ -340,6 +340,100 @@ export const jaPortfolioData: PortfolioLocaleData = {
   },
   projects: [
     {
+      id: 'paint-mixer',
+      title: 'Paint Mixer — 絵の具調合シミュレーター',
+      period: '2026.12',
+      summary:
+        'ブラウザ上で絵の具の配合プロセスと色変化を視覚的に探索できるWebアプリケーションです。サービスの機能範囲と視覚表現の方向性を定義し、Codexを活用して実装および反復改善を進め、GitHub Pagesを通じて公開しました。',
+      userRoles: [
+        'サービスアイデアおよび機能企画',
+        '絵の具の混合方式と視覚表現の方向性設定',
+        '生成AIを活用した機能実装',
+        '実装結果の確認および改善依頼',
+        '静的Web公開環境の活用',
+      ],
+      features: [
+        '重量単位（0.1 g〜100.0 g）での顔料投入（Dropper・Paint）',
+        'パレットナイフによる局所混合および全体撹拌（Mix all）',
+        '絵の具の上層・下層分離モデルによる層別混合表現',
+        '表面色の採取およびHEX・RGBカラー情報の確認・コピー',
+        '配合比率および予想調合色の確認（Mix recipe）',
+        'デスクトップポインタおよびモバイルタッチ操作対応',
+      ],
+      system: {
+        overview:
+          'バックエンドサーバーやDBを用いずブラウザ上で完結する静的SPA構成で、Codexを活用して実装・改善し、GitHub ActionsおよびGitHub Pagesで公開しました。WebGL 2、Canvas 2D描画、混色アルゴリズム、Playwrightテストは生成AIを活用して適用された技術です。',
+        architectureSteps: [
+          'ユーザー入力（ポインタ・タッチ）',
+          '層別顔料モデル',
+          'WebGL 2 / Canvas 2D描画',
+          '単体・Playwrightテスト',
+          'GitHub Actions → GitHub Pages',
+        ],
+        technicalHighlights: [
+          'WebGL 2シェーダーおよびCanvas 2Dデュアルレンダラー（非対応環境での自動切替）',
+          '上層・下層分離モデルおよび重量加重の混色近似（Kubelka–Munk・Oklab）',
+          '単体テスト21件およびPlaywright Chromium E2E 14シナリオの自動検証',
+          'GitHub Actions手動リリースワークフローによるGitHub Pages静的公開',
+        ],
+        techStack: [
+          'React',
+          'TypeScript',
+          'Vite',
+          'WebGL 2',
+          'Canvas 2D',
+          'Playwright',
+          'GitHub Actions',
+          'GitHub Pages',
+          'Codex',
+        ],
+        techNote:
+          '生成AI（Codex）により選定・実装された技術が含まれており、保有技術スタックとは明確に区分して表記しています。',
+      },
+      screenshots: [
+        {
+          src: './images/projects/paint-mixer-workspace.png',
+          alt: 'Paint Mixer メイン作業室画面',
+          caption: 'WebGL 2シェーダーによるメイン作業室 — 顔料配置と質感表現',
+        },
+        {
+          src: './images/projects/paint-mixer-interaction.jpg',
+          alt: 'Paint Mixer 配置・局所混合・全体撹拌の段階別変化',
+          caption: '顔料配置 → パレットナイフ局所混合 → Mix all全体撹拌の変化プロセス',
+        },
+        {
+          src: './images/projects/paint-mixer-dropper.png',
+          alt: 'Paint Mixer Dropperおよび調合分析パネル',
+          caption: 'Dropper 0.1 g配置、Color picker表面色採取、Mix recipe重量比パネル',
+        },
+      ],
+      troubleshooting: [
+        {
+          issue: 'ナイフ移動時にパレット全体を毎フレーム再描画していたことによる処理遅延',
+          aiApproach:
+            '生成AI（Codex）を活用し、変更領域のみを部分更新する描画最適化方式を適用',
+          result:
+            '同一測定環境での中央処理時間をCanvas 2D 48.1 ms → 5.9 ms、WebGL 2 69.1 ms → 16.8 msへ短縮し、全体再描画との一致を確認',
+        },
+        {
+          issue: '新規配置直後に下層と平均化される現象および全体撹拌初フレームでの一括統合',
+          aiApproach:
+            '生成AIを活用して顔料場を上層・下層に分離し、全体撹拌を22段階へ分割する処理へ改善',
+          result:
+            '配置直後の表面色を維持しつつ、撹拌時に下層顔料が段階的に浮かび上がる視覚表現を実現',
+        },
+        {
+          issue: '高輝度領域での反射帯の暗転およびE2Eテストにおけるスクロール座標の誤判定',
+          aiApproach:
+            '生成AIを活用して輝度エンコード範囲を拡張し、クリック直前の座標再取得へテストを修正',
+          result:
+            '反射帯の途切れを解消し、単体テスト21件およびPlaywright E2E 14シナリオすべてを通過',
+        },
+      ],
+      demoUrl: 'https://m8crobe.github.io/paint-mixer/',
+      githubUrl: 'https://github.com/m8crobe/paint-mixer',
+    },
+    {
       id: 'fruit-archive',
       title: 'Fruit Archive — データ基盤フルーツアーカイブ',
       period: '2026.12',
@@ -439,100 +533,6 @@ export const jaPortfolioData: PortfolioLocaleData = {
       ],
       demoUrl: 'https://fruit-archive.amplify.app/',
       githubUrl: 'https://github.com/m8crobe/fruit-archive',
-    },
-    {
-      id: 'paint-mixer',
-      title: 'Paint Mixer — 絵の具調合シミュレーター',
-      period: '2026.12',
-      summary:
-        'ブラウザ上で絵の具の配合プロセスと色変化を視覚的に探索できるWebアプリケーションです。サービスの機能範囲と視覚表現の方向性を定義し、Codexを活用して実装および反復改善を進め、GitHub Pagesを通じて公開しました。',
-      userRoles: [
-        'サービスアイデアおよび機能企画',
-        '絵の具の混合方式と視覚表現の方向性設定',
-        '生成AIを活用した機能実装',
-        '実装結果の確認および改善依頼',
-        '静的Web公開環境の活用',
-      ],
-      features: [
-        '重量単位（0.1 g〜100.0 g）での顔料投入（Dropper・Paint）',
-        'パレットナイフによる局所混合および全体撹拌（Mix all）',
-        '絵の具の上層・下層分離モデルによる層別混合表現',
-        '表面色の採取およびHEX・RGBカラー情報の確認・コピー',
-        '配合比率および予想調合色の確認（Mix recipe）',
-        'デスクトップポインタおよびモバイルタッチ操作対応',
-      ],
-      system: {
-        overview:
-          'バックエンドサーバーやDBを用いずブラウザ上で完結する静的SPA構成で、Codexを活用して実装・改善し、GitHub ActionsおよびGitHub Pagesで公開しました。WebGL 2、Canvas 2D描画、混色アルゴリズム、Playwrightテストは生成AIを活用して適用された技術です。',
-        architectureSteps: [
-          'ユーザー入力（ポインタ・タッチ）',
-          '層別顔料モデル',
-          'WebGL 2 / Canvas 2D描画',
-          '単体・Playwrightテスト',
-          'GitHub Actions → GitHub Pages',
-        ],
-        technicalHighlights: [
-          'WebGL 2シェーダーおよびCanvas 2Dデュアルレンダラー（非対応環境での自動切替）',
-          '上層・下層分離モデルおよび重量加重の混色近似（Kubelka–Munk・Oklab）',
-          '単体テスト21件およびPlaywright Chromium E2E 14シナリオの自動検証',
-          'GitHub Actions手動リリースワークフローによるGitHub Pages静的公開',
-        ],
-        techStack: [
-          'React',
-          'TypeScript',
-          'Vite',
-          'WebGL 2',
-          'Canvas 2D',
-          'Playwright',
-          'GitHub Actions',
-          'GitHub Pages',
-          'Codex',
-        ],
-        techNote:
-          '生成AI（Codex）により選定・実装された技術が含まれており、保有技術スタックとは明確に区分して表記しています。',
-      },
-      screenshots: [
-        {
-          src: './images/projects/paint-mixer-workspace.png',
-          alt: 'Paint Mixer メイン作業室画面',
-          caption: 'WebGL 2シェーダーによるメイン作業室 — 顔料配置と質感表現',
-        },
-        {
-          src: './images/projects/paint-mixer-interaction.jpg',
-          alt: 'Paint Mixer 配置・局所混合・全体撹拌の段階別変化',
-          caption: '顔料配置 → パレットナイフ局所混合 → Mix all全体撹拌の変化プロセス',
-        },
-        {
-          src: './images/projects/paint-mixer-dropper.png',
-          alt: 'Paint Mixer Dropperおよび調合分析パネル',
-          caption: 'Dropper 0.1 g配置、Color picker表面色採取、Mix recipe重量比パネル',
-        },
-      ],
-      troubleshooting: [
-        {
-          issue: 'ナイフ移動時にパレット全体を毎フレーム再描画していたことによる処理遅延',
-          aiApproach:
-            '生成AI（Codex）を活用し、変更領域のみを部分更新する描画最適化方式を適用',
-          result:
-            '同一測定環境での中央処理時間をCanvas 2D 48.1 ms → 5.9 ms、WebGL 2 69.1 ms → 16.8 msへ短縮し、全体再描画との一致を確認',
-        },
-        {
-          issue: '新規配置直後に下層と平均化される現象および全体撹拌初フレームでの一括統合',
-          aiApproach:
-            '生成AIを活用して顔料場を上層・下層に分離し、全体撹拌を22段階へ分割する処理へ改善',
-          result:
-            '配置直後の表面色を維持しつつ、撹拌時に下層顔料が段階的に浮かび上がる視覚表現を実現',
-        },
-        {
-          issue: '高輝度領域での反射帯の暗転およびE2Eテストにおけるスクロール座標の誤判定',
-          aiApproach:
-            '生成AIを活用して輝度エンコード範囲を拡張し、クリック直前の座標再取得へテストを修正',
-          result:
-            '反射帯の途切れを解消し、単体テスト21件およびPlaywright E2E 14シナリオすべてを通過',
-        },
-      ],
-      demoUrl: 'https://m8crobe.github.io/paint-mixer/',
-      githubUrl: 'https://github.com/m8crobe/paint-mixer',
     },
   ],
   manufacturing: {

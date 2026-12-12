@@ -7,6 +7,101 @@ import type { ProjectItem } from '../types/portfolio';
  */
 export const projectsList: ProjectItem[] = [
   {
+    id: 'paint-mixer',
+    title: 'Paint Mixer — 물감 혼합 시뮬레이터',
+    period: '2026.12',
+    summary:
+      '브라우저에서 물감의 배합 과정과 색상 변화를 시각적으로 탐색할 수 있는 웹 애플리케이션입니다. 서비스의 기능 범위와 시각적 표현 방향을 정의하고 Codex를 활용하여 구현 및 반복 개선을 진행했으며, GitHub Pages를 통해 서비스를 공개했습니다.',
+    userRoles: [
+      '서비스 아이디어 및 기능 기획',
+      '물감 혼합 방식과 시각적 표현 방향 설정',
+      '생성형 AI를 활용한 기능 구현',
+      '구현 결과 확인 및 개선 요청',
+      '서비스 배포 환경 활용',
+    ],
+    features: [
+      '중량 단위(0.1 g~100.0 g) 안료 투입(Dropper · Paint)',
+      '스파출라 국소 혼합 및 전체 교반(Mix all)',
+      '물감 위층·아래층 분리 모델 기반 층별 혼합 표현',
+      '표면색 추출 및 HEX·RGB 색상 정보 확인·복사',
+      '배합 비율 및 예상 혼합색 확인(Mix recipe)',
+      '데스크톱 포인터 및 모바일 터치 입력 지원',
+    ],
+    system: {
+      overview:
+        '별도의 백엔드 서버나 DB 없이 브라우저에서 실행되는 정적 SPA 구조로, Codex를 활용해 구현·개선하고 GitHub Actions 및 GitHub Pages를 통해 배포했습니다. WebGL 2, Canvas 2D 렌더링, 색상 혼합 알고리즘 및 Playwright 테스트는 생성형 AI를 활용해 프로젝트에 적용된 기술입니다.',
+      architectureSteps: [
+        '사용자 입력 (포인터·터치)',
+        '층별 안료장 모델',
+        'WebGL 2 / Canvas 2D 렌더링',
+        '단위·Playwright 테스트',
+        'GitHub Actions → GitHub Pages',
+      ],
+      technicalHighlights: [
+        'WebGL 2 셰이더 및 Canvas 2D 듀얼 렌더러(미지원 환경 자동 전환)',
+        '물감 위층·아래층 분리 모델 및 중량 가중 색상 혼합 근사(Kubelka–Munk · Oklab)',
+        '단위 테스트 21개 및 Playwright Chromium E2E 14개 시나리오 검증',
+        'GitHub Actions 수동 릴리즈 워크플로우 기반 GitHub Pages 정적 배포',
+      ],
+      techStack: [
+        'React',
+        'TypeScript',
+        'Vite',
+        'WebGL 2',
+        'Canvas 2D',
+        'Playwright',
+        'GitHub Actions',
+        'GitHub Pages',
+        'Codex',
+      ],
+      techNote:
+        '생성형 AI(Codex)를 통해 선정·구현된 기술이 포함되어 있으며, 지원자의 보유 기술 스택과 구분하여 표기합니다.',
+    },
+    screenshots: [
+      {
+        src: './images/projects/paint-mixer-workspace.png',
+        alt: 'Paint Mixer 메인 작업실 화면',
+        caption: 'WebGL 2 셰이더 기반 메인 작업실 — 안료 배치 및 질감 표현',
+      },
+      {
+        src: './images/projects/paint-mixer-interaction.jpg',
+        alt: 'Paint Mixer 투입·국소 혼합·전체 교반 단계별 변화',
+        caption: '안료 투입 → 스파출라 국소 혼합 → Mix all 전체 교반 변화 과정',
+      },
+      {
+        src: './images/projects/paint-mixer-dropper.png',
+        alt: 'Paint Mixer Dropper 및 배합 분석 패널',
+        caption: 'Dropper 0.1 g 투입, Color picker 표면색 추출 및 Mix recipe 배합 정보',
+      },
+    ],
+    troubleshooting: [
+      {
+        issue: '칼날 이동 시 팔레트 전체를 매 프레임 재렌더링하여 프레임 처리 시간이 길어지던 문제',
+        aiApproach:
+          '생성형 AI(Codex)를 활용해 변경된 영역만 부분 갱신하는 렌더링 최적화 방식을 적용',
+        result:
+          '동일 측정 환경 기준 중앙 처리 시간이 Canvas 2D 48.1 ms → 5.9 ms, WebGL 2 69.1 ms → 16.8 ms로 단축되었으며 전체 재렌더링 결과와의 일치 여부를 확인',
+      },
+      {
+        issue:
+          '새 물감을 놓는 즉시 아래층과 평균되거나 전체 교반 시 첫 프레임에서 두 층이 한꺼번에 합쳐지던 문제',
+        aiApproach:
+          '생성형 AI를 활용해 안료장을 위층·아래층으로 분리하고 전체 교반 과정을 22단계로 분할하도록 개선',
+        result:
+          '배치 직후 표면색이 유지되고 교반 시 아래층 안료가 점진적으로 섞여 올라오는 시각적 표현을 구현',
+      },
+      {
+        issue: '고휘도 구간에서 반사 띠가 어둡게 표현되던 문제 및 E2E 테스트의 스크롤 좌표 오판정',
+        aiApproach:
+          '생성형 AI를 활용해 휘도 인코딩 범위를 확장하고 클릭 직전 좌표를 재조회하도록 테스트를 보완',
+        result:
+          '반사 띠 끊김 현상을 해소하고 단위 테스트 21개 및 Playwright E2E 14개 시나리오를 모두 통과',
+      },
+    ],
+    demoUrl: 'https://m8crobe.github.io/paint-mixer/',
+    githubUrl: 'https://github.com/m8crobe/paint-mixer',
+  },
+  {
     id: 'fruit-archive',
     title: 'Fruit Archive — 데이터 기반 과일 아카이브',
     period: '2026.12',
@@ -106,100 +201,5 @@ export const projectsList: ProjectItem[] = [
     ],
     demoUrl: 'https://fruit-archive.amplify.app/',
     githubUrl: 'https://github.com/m8crobe/fruit-archive',
-  },
-  {
-    id: 'paint-mixer',
-    title: 'Paint Mixer — 물감 혼합 시뮬레이터',
-    period: '2026.12',
-    summary:
-      '브라우저에서 물감의 배합 과정과 색상 변화를 시각적으로 탐색할 수 있는 웹 애플리케이션입니다. 서비스의 기능 범위와 시각적 표현 방향을 정의하고 Codex를 활용하여 구현 및 반복 개선을 진행했으며, GitHub Pages를 통해 서비스를 공개했습니다.',
-    userRoles: [
-      '서비스 아이디어 및 기능 기획',
-      '물감 혼합 방식과 시각적 표현 방향 설정',
-      '생성형 AI를 활용한 기능 구현',
-      '구현 결과 확인 및 개선 요청',
-      '서비스 배포 환경 활용',
-    ],
-    features: [
-      '중량 단위(0.1 g~100.0 g) 안료 투입(Dropper · Paint)',
-      '스파출라 국소 혼합 및 전체 교반(Mix all)',
-      '물감 위층·아래층 분리 모델 기반 층별 혼합 표현',
-      '표면색 추출 및 HEX·RGB 색상 정보 확인·복사',
-      '배합 비율 및 예상 혼합색 확인(Mix recipe)',
-      '데스크톱 포인터 및 모바일 터치 입력 지원',
-    ],
-    system: {
-      overview:
-        '별도의 백엔드 서버나 DB 없이 브라우저에서 실행되는 정적 SPA 구조로, Codex를 활용해 구현·개선하고 GitHub Actions 및 GitHub Pages를 통해 배포했습니다. WebGL 2, Canvas 2D 렌더링, 색상 혼합 알고리즘 및 Playwright 테스트는 생성형 AI를 활용해 프로젝트에 적용된 기술입니다.',
-      architectureSteps: [
-        '사용자 입력 (포인터·터치)',
-        '층별 안료장 모델',
-        'WebGL 2 / Canvas 2D 렌더링',
-        '단위·Playwright 테스트',
-        'GitHub Actions → GitHub Pages',
-      ],
-      technicalHighlights: [
-        'WebGL 2 셰이더 및 Canvas 2D 듀얼 렌더러(미지원 환경 자동 전환)',
-        '물감 위층·아래층 분리 모델 및 중량 가중 색상 혼합 근사(Kubelka–Munk · Oklab)',
-        '단위 테스트 21개 및 Playwright Chromium E2E 14개 시나리오 검증',
-        'GitHub Actions 수동 릴리즈 워크플로우 기반 GitHub Pages 정적 배포',
-      ],
-      techStack: [
-        'React',
-        'TypeScript',
-        'Vite',
-        'WebGL 2',
-        'Canvas 2D',
-        'Playwright',
-        'GitHub Actions',
-        'GitHub Pages',
-        'Codex',
-      ],
-      techNote:
-        '생성형 AI(Codex)를 통해 선정·구현된 기술이 포함되어 있으며, 지원자의 보유 기술 스택과 구분하여 표기합니다.',
-    },
-    screenshots: [
-      {
-        src: './images/projects/paint-mixer-workspace.png',
-        alt: 'Paint Mixer 메인 작업실 화면',
-        caption: 'WebGL 2 셰이더 기반 메인 작업실 — 안료 배치 및 질감 표현',
-      },
-      {
-        src: './images/projects/paint-mixer-interaction.jpg',
-        alt: 'Paint Mixer 투입·국소 혼합·전체 교반 단계별 변화',
-        caption: '안료 투입 → 스파출라 국소 혼합 → Mix all 전체 교반 변화 과정',
-      },
-      {
-        src: './images/projects/paint-mixer-dropper.png',
-        alt: 'Paint Mixer Dropper 및 배합 분석 패널',
-        caption: 'Dropper 0.1 g 투입, Color picker 표면색 추출 및 Mix recipe 배합 정보',
-      },
-    ],
-    troubleshooting: [
-      {
-        issue: '칼날 이동 시 팔레트 전체를 매 프레임 재렌더링하여 프레임 처리 시간이 길어지던 문제',
-        aiApproach:
-          '생성형 AI(Codex)를 활용해 변경된 영역만 부분 갱신하는 렌더링 최적화 방식을 적용',
-        result:
-          '동일 측정 환경 기준 중앙 처리 시간이 Canvas 2D 48.1 ms → 5.9 ms, WebGL 2 69.1 ms → 16.8 ms로 단축되었으며 전체 재렌더링 결과와의 일치 여부를 확인',
-      },
-      {
-        issue:
-          '새 물감을 놓는 즉시 아래층과 평균되거나 전체 교반 시 첫 프레임에서 두 층이 한꺼번에 합쳐지던 문제',
-        aiApproach:
-          '생성형 AI를 활용해 안료장을 위층·아래층으로 분리하고 전체 교반 과정을 22단계로 분할하도록 개선',
-        result:
-          '배치 직후 표면색이 유지되고 교반 시 아래층 안료가 점진적으로 섞여 올라오는 시각적 표현을 구현',
-      },
-      {
-        issue: '고휘도 구간에서 반사 띠가 어둡게 표현되던 문제 및 E2E 테스트의 스크롤 좌표 오판정',
-        aiApproach:
-          '생성형 AI를 활용해 휘도 인코딩 범위를 확장하고 클릭 직전 좌표를 재조회하도록 테스트를 보완',
-        result:
-          '반사 띠 끊김 현상을 해소하고 단위 테스트 21개 및 Playwright E2E 14개 시나리오를 모두 통과',
-      },
-    ],
-    demoUrl: 'https://m8crobe.github.io/paint-mixer/',
-    githubUrl: 'https://github.com/m8crobe/paint-mixer',
   },
 ];
