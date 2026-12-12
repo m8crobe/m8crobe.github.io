@@ -125,9 +125,19 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
+    id: 'cloud-deployment',
+    title: 'Cloud & Deployment',
+    subtitle: '개인 웹서비스 배포 및 클라우드 호스팅 활용 (계정 연결 및 AI 활용 환경 구성)',
+    skills: [
+      { name: 'AWS Amplify', usage: 'project' },
+      { name: 'GitHub Pages', usage: 'project' },
+      { name: 'GitHub Actions', usage: 'project' },
+    ],
+  },
+  {
     id: 'personal-learning',
     title: '개인 학습 및 실습',
-    subtitle: '대학 강의 실습 및 클라우드 기초 역량 학습',
+    subtitle: '대학 강의 기반 클라우드 환경 구축 실습 경험',
     skills: [
       { name: 'Microsoft Azure', usage: 'learning' },
     ],

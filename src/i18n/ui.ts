@@ -54,6 +54,7 @@ export interface UiDictionary {
     filterWork: string;
     filterProject: string;
     filterLearning: string;
+    projectTechNotice: string;
     usageDesc: {
       work: string;
       project: string;
@@ -76,14 +77,18 @@ export interface UiDictionary {
     title: string;
     desc: string;
     summaryHeading: string;
-    problemHeading: string;
+    userRoleHeading: string;
     featuresHeading: string;
+    systemHeading: string;
+    appliedFeaturesLabel: string;
     techHeading: string;
-    architectureHeading: string;
     screenshotsHeading: string;
     troubleshootingHeading: string;
     issuePrefix: string;
-    resolutionPrefix: string;
+    aiApproachPrefix: string;
+    resultPrefix: string;
+    linksHeading: string;
+    screensCountLabel: string;
     viewDetailBtn: string;
     demoBtn: string;
     demoModalBtn: string;
@@ -166,14 +171,16 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     skills: {
       eyebrow: 'Skills',
       title: '기술 역량 및 개발 환경',
-      desc: '실무 프로젝트 활용 기술, 개인 프로젝트 활용 기술, 개인 학습 기술로 구분하여 정리했습니다.',
+      desc: '실무 프로젝트 활용 기술, 개인 프로젝트·배포 활용 기술, 개인 학습 기술로 구분하여 정리했습니다.',
       filterAll: '전체',
       filterWork: '실무 활용',
       filterProject: '개인 프로젝트 활용',
       filterLearning: '개인 학습',
+      projectTechNotice:
+        '※ 개인 프로젝트에 적용된 Next.js, React, TypeScript, Vite, PostgreSQL, Python, WebGL 2, Canvas 2D, Playwright 등의 기술은 보유 기술 목록에 일괄 포함하지 않고, 아래 각 개인 프로젝트 항목의 ‘프로젝트 적용 기술(생성형 AI 활용 구현 포함)’에 구분 표기했습니다.',
       usageDesc: {
         work: '기업 업무 시스템 개발 실무 프로젝트에서 사용한 기술',
-        project: '업무 개선 도구 제작 및 개인 프로젝트에 활용한 기술',
+        project: '업무 개선 도구 제작, 개인 프로젝트 및 클라우드 배포에 활용한 기술',
         learning: '대학 강의 실습 및 역량 확장을 위해 학습 중인 기술',
       },
     },
@@ -191,19 +198,23 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     projects: {
       eyebrow: 'Projects',
       title: '개인 프로젝트',
-      desc: '직접 요구사항과 구현 방향을 설계하고 테스트·배포까지 완료한 개인 프로젝트입니다.',
+      desc: '서비스 기획과 요구사항을 정의하고 생성형 AI를 활용해 구현·개선·배포한 개인 웹서비스입니다. 지원자가 수행한 역할과 프로젝트 적용 기술을 구분해 정리했습니다.',
       summaryHeading: '프로젝트 소개',
-      problemHeading: '해결하고자 한 문제',
-      featuresHeading: '주요 기능',
-      techHeading: '기술 스택',
-      architectureHeading: '시스템 아키텍처',
-      screenshotsHeading: '구현 화면',
-      troubleshootingHeading: '기술적 문제 및 해결 과정',
-      issuePrefix: '문제',
-      resolutionPrefix: '해결',
-      viewDetailBtn: '상세 보기 (아키텍처 · 화면 · 문제해결)',
-      demoBtn: '서비스 시연',
-      demoModalBtn: '서비스 시연 링크',
+      userRoleHeading: '사용자 수행 역할',
+      featuresHeading: '주요 구현 기능',
+      systemHeading: '시스템 구성 및 적용 기술',
+      appliedFeaturesLabel: '프로젝트에 적용된 주요 구성',
+      techHeading: '프로젝트 적용 기술',
+      screenshotsHeading: '실제 서비스 화면',
+      troubleshootingHeading: '기술적 문제 및 개선 결과',
+      issuePrefix: '발생 문제',
+      aiApproachPrefix: 'AI 활용 개선 방식',
+      resultPrefix: '개선 결과',
+      linksHeading: '서비스 및 저장소 링크',
+      screensCountLabel: '실제 화면 {count}장 보기',
+      viewDetailBtn: '화면 갤러리 · 전체 상세 보기',
+      demoBtn: '서비스 바로가기',
+      demoModalBtn: '라이브 서비스 열기',
       githubModalBtn: 'GitHub 저장소',
       closeModalAria: '프로젝트 상세 창 닫기',
     },
@@ -281,15 +292,17 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     skills: {
       eyebrow: 'Skills',
       title: 'Technical Skills & Environments',
-      desc: 'Categorized by production work experience, personal project usage, and ongoing learning—without arbitrary percentage ratings.',
+      desc: 'Categorized by production work experience, personal project & deployment usage, and ongoing learning—without arbitrary percentage ratings.',
       filterAll: 'All',
       filterWork: 'Production Work',
       filterProject: 'Personal Projects',
       filterLearning: 'Learning',
+      projectTechNotice:
+        'Note: Technologies applied in personal projects (Next.js, React, TypeScript, Vite, PostgreSQL, Python, WebGL 2, Canvas 2D, Playwright, etc.) are separated from core skills above and listed under each project’s "Applied Project Technologies" (including AI-assisted components).',
       usageDesc: {
         work: 'Used in production enterprise SI projects',
-        project: 'Used in productivity tools and personal projects',
-        learning: 'Studied through coursework and hands-on practice',
+        project: 'Used in productivity tools, personal projects, and cloud deployment',
+        learning: 'Studied through university coursework and hands-on lab practice',
       },
     },
     ai: {
@@ -306,19 +319,23 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     projects: {
       eyebrow: 'Projects',
       title: 'Personal Projects',
-      desc: 'Self-directed projects covering specification, iterative implementation, automated testing, and deployment.',
+      desc: 'Personal web services planned with clear requirements and built, refined, and deployed using generative AI. Direct contributions are clearly separated from applied project technologies.',
       summaryHeading: 'Overview',
-      problemHeading: 'Problem to Solve',
+      userRoleHeading: 'My Direct Role',
       featuresHeading: 'Key Features',
-      techHeading: 'Tech Stack',
-      architectureHeading: 'System Architecture',
-      screenshotsHeading: 'Screenshots',
-      troubleshootingHeading: 'Technical Challenges & Solutions',
+      systemHeading: 'System Architecture & Applied Technologies',
+      appliedFeaturesLabel: 'Applied System Components',
+      techHeading: 'Applied Project Technologies',
+      screenshotsHeading: 'Live Service Screens',
+      troubleshootingHeading: 'Technical Issues & AI-Assisted Improvements',
       issuePrefix: 'Issue',
-      resolutionPrefix: 'Resolution',
-      viewDetailBtn: 'View Project Details',
-      demoBtn: 'Live Demo',
-      demoModalBtn: 'Open Live Demo',
+      aiApproachPrefix: 'AI-Assisted Approach',
+      resultPrefix: 'Outcome',
+      linksHeading: 'Service & Repository',
+      screensCountLabel: 'View {count} Screens',
+      viewDetailBtn: 'View Screens & Full Details',
+      demoBtn: 'Live Service',
+      demoModalBtn: 'Open Live Service',
       githubModalBtn: 'GitHub Repository',
       closeModalAria: 'Close project details',
     },
@@ -396,14 +413,16 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     skills: {
       eyebrow: 'Skills',
       title: '技術スタック・開発環境',
-      desc: '実務活用、個人プロジェクト活用、個人学習の3区分で整理しています（主観的な熟練度表記は使用していません）。',
+      desc: '実務活用、個人プロジェクト・公開活用、個人学習の3区分で整理しています（主観的な熟練度表記は使用していません）。',
       filterAll: 'すべて',
       filterWork: '実務活用',
       filterProject: '個人開発活用',
       filterLearning: '個人学習',
+      projectTechNotice:
+        '※ 個人プロジェクトに適用された Next.js、React、TypeScript、Vite、PostgreSQL、Python、WebGL 2、Canvas 2D、Playwright 等の技術は保有スキル一覧へ一括計上せず、各プロジェクト内の「プロジェクト適用技術（生成AIによる選定・実装を含む）」として区分表記しています。',
       usageDesc: {
         work: '企業向けSI実務プロジェクトで使用した技術',
-        project: '業務改善ツールや個人開発プロジェクトで活用した技術',
+        project: '業務改善ツール・個人Webサービスおよび公開環境で活用した技術',
         learning: '大学講義の実習や自己研鑽で学習中の技術',
       },
     },
@@ -421,19 +440,23 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     projects: {
       eyebrow: 'Projects',
       title: '個人開発プロジェクト',
-      desc: '要件・実装方針の検討からテスト・公開までを一貫して行った個人プロジェクトです。',
+      desc: 'サービスの企画・要件定義を行い、生成AIを活用して実装・反復改善・公開した個人Webサービスです。自身の担当役割とプロジェクト適用技術を明確に区分しています。',
       summaryHeading: 'プロジェクト概要',
-      problemHeading: '解決したい課題',
-      featuresHeading: '主な機能',
-      techHeading: '技術スタック',
-      architectureHeading: 'システム構成',
-      screenshotsHeading: '実装画面',
-      troubleshootingHeading: '技術的な課題と解決プロセス',
-      issuePrefix: '課題',
-      resolutionPrefix: '解決',
-      viewDetailBtn: '詳細を見る（構成・画面・課題解決）',
-      demoBtn: 'デモを見る',
-      demoModalBtn: 'デモサイトを開く',
+      userRoleHeading: '自身の担当役割',
+      featuresHeading: '主な実装機能',
+      systemHeading: 'システム構成・適用技術',
+      appliedFeaturesLabel: '適用された主な構成要素',
+      techHeading: 'プロジェクト適用技術',
+      screenshotsHeading: '実サービス画面',
+      troubleshootingHeading: '技術的な課題と改善結果',
+      issuePrefix: '発生課題',
+      aiApproachPrefix: '生成AIを活用した改善方法',
+      resultPrefix: '改善結果',
+      linksHeading: 'サービス・リポジトリ',
+      screensCountLabel: '画面 {count}枚を見る',
+      viewDetailBtn: '画面ギャラリー・詳細を見る',
+      demoBtn: 'サービスを開く',
+      demoModalBtn: 'ライブサービスを開く',
       githubModalBtn: 'GitHubリポジトリ',
       closeModalAria: 'プロジェクト詳細を閉じる',
     },

@@ -35,6 +35,11 @@ export const profileConfig: ProfileConfig = {
       value: '업무 도구 기획·구현 및 자동화',
       detail: '인수인계 HTML 문서 도구, RSS 뉴스 수집·발송 파이프라인',
     },
+    {
+      label: '클라우드 및 서비스 배포',
+      value: '생성형 AI 활용 웹서비스 구축·배포',
+      detail: 'AWS Amplify · GitHub Pages · GitHub Actions',
+    },
   ],
   coreTechStack: [
     'Java',

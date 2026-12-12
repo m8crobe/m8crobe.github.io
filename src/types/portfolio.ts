@@ -49,6 +49,7 @@ export interface AboutPoint {
 /** About Me 전체 데이터 */
 export interface AboutConfig {
   leadParagraph: string;
+  secondaryParagraph?: string;
   points: AboutPoint[];
 }
 
@@ -118,10 +119,28 @@ export interface ProjectScreenshot {
   caption?: string;
 }
 
-/** 프로젝트 기술적 문제 및 해결 과정 */
+/** 프로젝트 기술적 문제 및 개선 과정 (문제 -> AI 활용 개선 방식 -> 개선 결과) */
 export interface ProjectTroubleshooting {
+  /** 프로젝트에서 발생한 문제 */
   issue: string;
-  resolution: string;
+  /** 생성형 AI를 활용하여 적용한 개선 방식 */
+  aiApproach: string;
+  /** 개선 결과 */
+  result: string;
+}
+
+/** 프로젝트 시스템 구성 및 적용 기술 */
+export interface ProjectSystemConfig {
+  /** 시스템 구성 요약 (생성형 AI 활용 구현 명시) */
+  overview: string;
+  /** 실제 시스템 구성 기반 간결한 아키텍처 흐름 단계 */
+  architectureSteps?: string[];
+  /** 프로젝트에 적용된 기술적 특징 */
+  technicalHighlights?: string[];
+  /** 프로젝트 적용 기술 목록 */
+  techStack: string[];
+  /** 프로젝트 적용 기술 성격 안내 (생성형 AI 선정·구현 포함 명시) */
+  techNote: string;
 }
 
 /** 개인 프로젝트 항목 (데이터 추가 시 Projects 섹션 자동 표시) */
@@ -129,16 +148,19 @@ export interface ProjectItem {
   id: string;
   title: string;
   period: string;
+  /** 1. 프로젝트 소개 */
   summary: string;
-  problem: string;
+  /** 2. 사용자 수행 역할 */
+  userRoles: string[];
+  /** 3. 주요 구현 기능 */
   features: string[];
-  techStack: string[];
-  architecture: {
-    description: string;
-    diagramImage?: string;
-  };
+  /** 4. 시스템 구성 및 적용 기술 */
+  system: ProjectSystemConfig;
+  /** 실제 서비스 구현 화면 */
   screenshots: ProjectScreenshot[];
+  /** 5. 기술적 문제 및 개선 결과 */
   troubleshooting: ProjectTroubleshooting[];
+  /** 6. 서비스 및 GitHub 링크 */
   githubUrl?: string;
   demoUrl?: string;
 }

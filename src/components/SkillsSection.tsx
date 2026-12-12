@@ -99,6 +99,8 @@ export function SkillsSection() {
             ))}
           </div>
         )}
+
+        <p className="skills-scope-note">{ui.skills.projectTechNotice}</p>
       </div>
     </section>
   );

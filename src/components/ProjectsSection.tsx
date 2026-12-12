@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, Globe, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, Globe, Images, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { ProjectItem } from '../types/portfolio';
 
 /**
- * 개인 프로젝트 상세 보기 모달
+ * 개인 프로젝트 상세 보기 모달 (구현 화면 갤러리 및 전체 6단 구조 확인)
  */
 function ProjectDetailModal({
   project,
@@ -49,16 +49,23 @@ function ProjectDetailModal({
           </button>
         </div>
 
+        {/* 1. 프로젝트 소개 */}
         <div className="modal-section">
           <h4 className="modal-section-title">{ui.projects.summaryHeading}</h4>
           <p className="modal-text">{project.summary}</p>
         </div>
 
-        <div className="modal-section">
-          <h4 className="modal-section-title">{ui.projects.problemHeading}</h4>
-          <p className="modal-text">{project.problem}</p>
+        {/* 2. 사용자 수행 역할 */}
+        <div className="modal-section project-role-surface">
+          <h4 className="modal-section-title">{ui.projects.userRoleHeading}</h4>
+          <ul className="bullet-list project-two-col-list">
+            {project.userRoles.map((role) => (
+              <li key={role}>{role}</li>
+            ))}
+          </ul>
         </div>
 
+        {/* 3. 주요 구현 기능 */}
         <div className="modal-section">
           <h4 className="modal-section-title">{ui.projects.featuresHeading}</h4>
           <ul className="bullet-list">
@@ -68,26 +75,43 @@ function ProjectDetailModal({
           </ul>
         </div>
 
+        {/* 4. 시스템 구성 및 적용 기술 */}
         <div className="modal-section">
-          <h4 className="modal-section-title">{ui.projects.techHeading}</h4>
-          <p className="meta-tech-line" style={{ marginTop: 0 }}>
-            {project.techStack.join(' · ')}
-          </p>
-        </div>
+          <h4 className="modal-section-title">{ui.projects.systemHeading}</h4>
+          <p className="modal-text">{project.system.overview}</p>
 
-        <div className="modal-section">
-          <h4 className="modal-section-title">{ui.projects.architectureHeading}</h4>
-          <p className="modal-text">{project.architecture.description}</p>
-          {project.architecture.diagramImage && (
-            <figure className="screenshot-figure" style={{ marginTop: '12px' }}>
-              <img
-                src={project.architecture.diagramImage}
-                alt={`${project.title} ${ui.projects.architectureHeading}`}
-              />
-            </figure>
+          {project.system.architectureSteps && project.system.architectureSteps.length > 0 && (
+            <div className="flow-diagram flow-diagram--compact" style={{ marginTop: '12px' }}>
+              {project.system.architectureSteps.map((step, idx) => (
+                <span key={step} className="flow-step-group">
+                  <span className="flow-node flow-node--compact">{step}</span>
+                  {idx < project.system.architectureSteps!.length - 1 && (
+                    <ArrowRight size={13} className="flow-arrow" aria-hidden="true" />
+                  )}
+                </span>
+              ))}
+            </div>
           )}
+
+          {project.system.technicalHighlights && project.system.technicalHighlights.length > 0 && (
+            <div style={{ marginTop: '12px' }}>
+              <div className="project-mini-label">{ui.projects.appliedFeaturesLabel}</div>
+              <ul className="bullet-list">
+                {project.system.technicalHighlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="project-tech-box">
+            <div className="project-mini-label">{ui.projects.techHeading}</div>
+            <p className="project-tech-list">{project.system.techStack.join(' · ')}</p>
+            <p className="project-tech-note">{project.system.techNote}</p>
+          </div>
         </div>
 
+        {/* 구현 화면 갤러리 */}
         {project.screenshots.length > 0 && (
           <div className="modal-section">
             <h4 className="modal-section-title">{ui.projects.screenshotsHeading}</h4>
@@ -102,6 +126,7 @@ function ProjectDetailModal({
           </div>
         )}
 
+        {/* 5. 기술적 문제 및 개선 결과 */}
         {project.troubleshooting.length > 0 && (
           <div className="modal-section">
             <h4 className="modal-section-title">{ui.projects.troubleshootingHeading}</h4>
@@ -110,26 +135,19 @@ function ProjectDetailModal({
                 <p className="modal-text" style={{ fontWeight: 700, marginBottom: '4px' }}>
                   {ui.projects.issuePrefix}: {item.issue}
                 </p>
-                <p className="modal-text">
-                  {ui.projects.resolutionPrefix}: {item.resolution}
+                <p className="modal-text" style={{ marginBottom: '3px' }}>
+                  {ui.projects.aiApproachPrefix}: {item.aiApproach}
+                </p>
+                <p className="modal-text troubleshooting-result">
+                  {ui.projects.resultPrefix}: {item.result}
                 </p>
               </div>
             ))}
           </div>
         )}
 
+        {/* 6. 서비스 및 GitHub 링크 */}
         <div className="project-actions">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--outline btn--sm"
-            >
-              {ui.projects.githubModalBtn}
-              <ExternalLink size={14} aria-hidden="true" />
-            </a>
-          )}
           {project.demoUrl && (
             <a
               href={project.demoUrl}
@@ -141,6 +159,17 @@ function ProjectDetailModal({
               {ui.projects.demoModalBtn}
             </a>
           )}
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--outline btn--sm"
+            >
+              {ui.projects.githubModalBtn}
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -149,6 +178,7 @@ function ProjectDetailModal({
 
 /**
  * Projects 섹션
+ * - 각 프로젝트를 통일된 6단 구조(소개 · 수행 역할 · 주요 기능 · 시스템 구성 및 적용 기술 · 문제 및 개선 결과 · 링크)로 표시합니다.
  */
 export function ProjectsSection() {
   const { ui, data } = useLanguage();
@@ -180,28 +210,86 @@ export function ProjectsSection() {
               <article key={project.id} className="project-row">
                 <div className="project-meta-col">
                   <div className="project-period">{project.period}</div>
+
                   {coverShot && (
-                    <figure className="project-thumb">
-                      <img src={coverShot.src} alt={coverShot.alt} loading="lazy" />
-                    </figure>
+                    <button
+                      type="button"
+                      className="project-thumb-btn"
+                      onClick={() => setSelectedProjectId(project.id)}
+                      aria-label={`${project.title} ${ui.projects.screenshotsHeading}`}
+                    >
+                      <figure className="project-thumb">
+                        <img src={coverShot.src} alt={coverShot.alt} loading="lazy" />
+                      </figure>
+                      {project.screenshots.length > 1 && (
+                        <span className="project-thumb-count no-print">
+                          <Images size={13} aria-hidden="true" />
+                          {ui.projects.screensCountLabel.replace(
+                            '{count}',
+                            String(project.screenshots.length),
+                          )}
+                        </span>
+                      )}
+                    </button>
                   )}
-                  {(project.githubUrl || project.demoUrl) && (
-                    <div className="project-print-links print-only-block">
-                      {project.demoUrl && <div>Demo: {project.demoUrl}</div>}
-                      {project.githubUrl && <div>GitHub: {project.githubUrl}</div>}
+
+                  {/* 서비스 및 GitHub 링크 (좌측 고정 요약 + PDF 가독성 확보) */}
+                  {(project.demoUrl || project.githubUrl) && (
+                    <div className="project-links-stack">
+                      <div className="project-links-heading">{ui.projects.linksHeading}</div>
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link-item"
+                        >
+                          <span className="project-link-label">
+                            <Globe size={13} aria-hidden="true" />
+                            {ui.projects.demoBtn}
+                          </span>
+                          <span className="project-link-url">
+                            {project.demoUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                          </span>
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-link-item"
+                        >
+                          <span className="project-link-label">
+                            <ExternalLink size={13} aria-hidden="true" />
+                            GitHub
+                          </span>
+                          <span className="project-link-url">
+                            {project.githubUrl.replace(/^https?:\/\//, '')}
+                          </span>
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>
 
                 <div className="project-content-col">
                   <h3 className="project-title">{project.title}</h3>
+
+                  {/* 1. 프로젝트 소개 */}
                   <p className="project-summary">{project.summary}</p>
 
-                  <div className="project-inline-block">
-                    <div className="project-sub-heading">{ui.projects.problemHeading}</div>
-                    <p className="project-sub-text">{project.problem}</p>
+                  {/* 2. 사용자 수행 역할 (적용 기술과 시각적 명확 구분) */}
+                  <div className="project-role-surface">
+                    <div className="project-sub-heading">{ui.projects.userRoleHeading}</div>
+                    <ul className="bullet-list project-two-col-list">
+                      {project.userRoles.map((role) => (
+                        <li key={role}>{role}</li>
+                      ))}
+                    </ul>
                   </div>
 
+                  {/* 3. 주요 구현 기능 */}
                   <div className="project-inline-block">
                     <div className="project-sub-heading">{ui.projects.featuresHeading}</div>
                     <ul className="bullet-list">
@@ -211,32 +299,85 @@ export function ProjectsSection() {
                     </ul>
                   </div>
 
-                  <div className="project-inline-block print-only-block">
-                    <div className="project-sub-heading">{ui.projects.architectureHeading}</div>
-                    <p className="project-sub-text">{project.architecture.description}</p>
+                  {/* 4. 시스템 구성 및 적용 기술 */}
+                  <div className="project-inline-block project-system-block">
+                    <div className="project-sub-heading">{ui.projects.systemHeading}</div>
+                    <p className="project-sub-text">{project.system.overview}</p>
+
+                    {project.system.architectureSteps &&
+                      project.system.architectureSteps.length > 0 && (
+                        <div className="flow-diagram flow-diagram--compact project-arch-flow">
+                          {project.system.architectureSteps.map((step, idx) => (
+                            <span key={step} className="flow-step-group">
+                              <span className="flow-node flow-node--compact">{step}</span>
+                              {idx < project.system.architectureSteps!.length - 1 && (
+                                <ArrowRight
+                                  size={13}
+                                  className="flow-arrow"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                    {project.system.technicalHighlights &&
+                      project.system.technicalHighlights.length > 0 && (
+                        <div className="project-highlights-wrap">
+                          <div className="project-mini-label">
+                            {ui.projects.appliedFeaturesLabel}
+                          </div>
+                          <ul className="bullet-list">
+                            {project.system.technicalHighlights.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                    <div className="project-tech-box">
+                      <div className="project-mini-label">{ui.projects.techHeading}</div>
+                      <p className="project-tech-list">{project.system.techStack.join(' · ')}</p>
+                      <p className="project-tech-note">{project.system.techNote}</p>
+                    </div>
                   </div>
 
+                  {/* 5. 기술적 문제 및 개선 결과 (인쇄 시 전체 표시 + 웹에서는 간결 요약 및 모달 연동) */}
                   {project.troubleshooting.length > 0 && (
-                    <div className="project-inline-block print-only-block">
-                      <div className="project-sub-heading">{ui.projects.troubleshootingHeading}</div>
-                      <ul className="bullet-list">
+                    <div className="project-inline-block">
+                      <div className="project-sub-heading">
+                        {ui.projects.troubleshootingHeading}
+                      </div>
+                      <ul className="project-trouble-list">
                         {project.troubleshooting.map((item, idx) => (
-                          <li key={idx}>
-                            <strong>{item.issue}</strong> — {item.resolution}
+                          <li key={idx} className="project-trouble-item">
+                            <div className="project-trouble-issue">
+                              <strong>{ui.projects.issuePrefix}:</strong> {item.issue}
+                            </div>
+                            <div className="project-trouble-detail">
+                              <span>
+                                <strong>{ui.projects.aiApproachPrefix}:</strong> {item.aiApproach}
+                              </span>
+                              <span className="project-trouble-sep"> · </span>
+                              <span className="project-trouble-res">
+                                <strong>{ui.projects.resultPrefix}:</strong> {item.result}
+                              </span>
+                            </div>
                           </li>
                         ))}
                       </ul>
                     </div>
                   )}
 
-                  <div className="meta-tech-line">{project.techStack.join(' · ')}</div>
-
+                  {/* 6. 액션 버튼 (웹 전용: 구현 화면 갤러리 및 상세 모달 / 외부 링크) */}
                   <div className="project-actions no-print">
                     <button
                       type="button"
                       className="btn btn--navy btn--sm"
                       onClick={() => setSelectedProjectId(project.id)}
                     >
+                      <Images size={14} aria-hidden="true" />
                       {ui.projects.viewDetailBtn}
                     </button>
                     {project.demoUrl && (

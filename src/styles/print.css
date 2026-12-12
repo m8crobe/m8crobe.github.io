@@ -94,11 +94,23 @@
   }
 
   .hero-section {
-    padding: 4px 0 22px !important;
+    padding: 4px 0 18px !important;
+  }
+
+  .summary-item {
+    padding: 6.5px 0 !important;
+  }
+
+  .summary-value {
+    font-size: 0.9rem !important;
+  }
+
+  .summary-detail {
+    font-size: 0.8rem !important;
   }
 
   .section {
-    padding: 22px 0 !important;
+    padding: 18px 0 !important;
   }
 
   /* 섹션 제목만 페이지 하단에 남지 않도록 방지 */
@@ -144,54 +156,144 @@
     padding-top: 4px !important;
   }
 
-  /* 개인 프로젝트 섹션 새 페이지에서 독립 구성 */
+  /* 개인 프로젝트 섹션: 각 프로젝트를 독립 페이지로 분리하여 잘림 방지 */
   #projects {
     break-before: page;
     page-break-before: always;
     padding-top: 4px !important;
   }
 
+  #projects .section-header {
+    margin-bottom: 6px !important;
+  }
+
+  #projects .section-desc {
+    margin-top: 4px !important;
+    font-size: 0.86rem !important;
+    line-height: 1.44 !important;
+  }
+
   .project-row {
-    grid-template-columns: 185px minmax(0, 1fr) !important;
-    gap: 18px !important;
-    padding: 12px 0 !important;
+    grid-template-columns: 168px minmax(0, 1fr) !important;
+    gap: 15px !important;
+    padding: 6px 0 !important;
+    border-bottom: none !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
 
-  .project-period {
-    margin-bottom: 8px !important;
+  .project-row + .project-row {
+    break-before: page !important;
+    page-break-before: always !important;
+    padding-top: 4px !important;
   }
 
-  .project-print-links {
-    margin-top: 10px !important;
-    font-size: 0.76rem !important;
-    color: #334155 !important;
-    line-height: 1.55 !important;
-    word-break: break-all !important;
+  .project-period {
+    margin-bottom: 5px !important;
+  }
+
+  .project-links-stack {
+    margin-top: 8px !important;
+    padding-top: 6px !important;
+    gap: 5px !important;
+  }
+
+  .project-link-label {
+    font-size: 0.78rem !important;
+  }
+
+  .project-link-url {
+    font-size: 0.74rem !important;
+  }
+
+  .project-title {
+    font-size: 1.1rem !important;
+    margin-bottom: 4px !important;
   }
 
   .project-summary {
-    margin-bottom: 10px !important;
-    line-height: 1.52 !important;
+    font-size: 0.86rem !important;
+    margin-bottom: 5px !important;
+    line-height: 1.4 !important;
+  }
+
+  .project-role-surface {
+    padding: 5px 9px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .project-two-col-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5px 12px !important;
   }
 
   .project-inline-block {
-    margin-bottom: 9px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .project-sub-heading {
+    margin-bottom: 3px !important;
+    font-size: 0.79rem !important;
   }
 
   .project-sub-text {
-    font-size: 0.88rem !important;
-    line-height: 1.5 !important;
+    font-size: 0.84rem !important;
+    line-height: 1.4 !important;
   }
 
-  #projects .bullet-list {
+  .project-system-block {
+    padding-top: 5px !important;
+  }
+
+  .project-arch-flow {
+    margin-top: 4px !important;
+  }
+
+  .project-highlights-wrap {
+    margin-top: 4px !important;
+  }
+
+  .project-mini-label {
+    font-size: 0.75rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .project-tech-box {
+    margin-top: 4px !important;
+    padding-top: 4px !important;
+  }
+
+  .project-tech-list {
+    font-size: 0.81rem !important;
+    line-height: 1.38 !important;
+  }
+
+  .project-tech-note {
+    font-size: 0.73rem !important;
+    margin-top: 1.5px !important;
+  }
+
+  .project-trouble-list {
     gap: 3px !important;
   }
 
+  .project-trouble-item {
+    padding-top: 3px !important;
+    font-size: 0.82rem !important;
+    line-height: 1.37 !important;
+  }
+
+  .project-trouble-issue {
+    margin-bottom: 1.5px !important;
+  }
+
+  #projects .bullet-list {
+    gap: 1.5px !important;
+  }
+
   #projects .bullet-list li {
-    font-size: 0.87rem !important;
-    line-height: 1.48 !important;
+    font-size: 0.83rem !important;
+    line-height: 1.37 !important;
   }
 
   /* 제조 현장 경험 + 학력/자격증 마지막 페이지에 자연스럽게 배치 */
@@ -214,18 +316,27 @@
     margin-bottom: 0 !important;
   }
 
+  .about-lead-group {
+    margin-bottom: 14px !important;
+    gap: 7px !important;
+  }
+
   .about-lead {
-    margin-bottom: 20px !important;
+    font-size: 0.94rem !important;
+    line-height: 1.58 !important;
   }
 
   .about-grid,
   .edu-cert-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px 24px !important;
+    gap: 12px 22px !important;
   }
 
-  .career-row,
-  .project-row {
+  .about-item {
+    padding-top: 10px !important;
+  }
+
+  .career-row {
     grid-template-columns: 142px minmax(0, 1fr) !important;
     gap: 14px !important;
     padding: 8px 0 !important;
@@ -261,9 +372,14 @@
     margin-bottom: 4px !important;
   }
 
-  .flow-diagram--compact {
+  #career .flow-diagram--compact {
     gap: 4px !important;
     flex-wrap: nowrap !important;
+  }
+
+  #projects .flow-diagram--compact {
+    gap: 4px !important;
+    flex-wrap: wrap !important;
   }
 
   .flow-diagram--compact .flow-step-group {
@@ -300,9 +416,15 @@
   .skill-row {
     grid-template-columns: 190px minmax(0, 1fr) !important;
     gap: 18px !important;
-    padding: 12px 0 !important;
+    padding: 9.5px 0 !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
+  }
+
+  .skills-scope-note {
+    margin-top: 10px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.48 !important;
   }
 
   .ai-list {

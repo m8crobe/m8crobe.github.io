@@ -34,6 +34,11 @@ export const jaPortfolioData: PortfolioLocaleData = {
         value: '業務ツールの企画実装および自動化',
         detail: '引き継ぎ用HTML作成ツール、RSSニュース収集・自動配信',
       },
+      {
+        label: 'クラウド・サービス公開',
+        value: '生成AI活用Webサービスの構築・公開',
+        detail: 'AWS Amplify · GitHub Pages · GitHub Actions',
+      },
     ],
     coreTechStack: [
       'Java',
@@ -54,7 +59,9 @@ export const jaPortfolioData: PortfolioLocaleData = {
   },
   about: {
     leadParagraph:
-      '2023年9月よりJavaベースの企業業務システム開発に従事しています。BOM（Bill of Materials）・マスタデータ管理、購買システムコンバージョン、外部ERP連携など製造業を中心とした業務システム開発を担当してきました。また、ソフトウェア開発経歴とは別に、開発転向前に約3年間の製造現場実務経験を有しています。これらの実務経験と生成AI・自動化活用の取り組みを土台に、製造IT・Engineering・DX/AX・バックエンド開発分野へと専門性を広げています。',
+      '2023年9月よりJavaベースの企業業務システムを開発してきました。BOM（Bill of Materials）・マスタデータ管理、購買システムコンバージョン、外部ERP連携など製造業を中心とした業務システム開発経験に加え、開発転向前に約3年間の製造現場実務経験を有しています。',
+    secondaryParagraph:
+      '生成AIを活用した業務ツール開発や自動化にとどまらず、個人Webサービスの企画・実装・公開を経験し、AWS AmplifyやGitHub Pagesなどのクラウド・Webホスティングサービスを活用しながら技術領域を広げています。',
     points: [
       {
         id: 'backend-db-work',
@@ -76,9 +83,9 @@ export const jaPortfolioData: PortfolioLocaleData = {
       },
       {
         id: 'ai-and-growth',
-        title: '生成AIを活用した業務改善と専門性の拡張方向',
+        title: '生成AIを活用した業務改善およびクラウド公開経験',
         description:
-          '業務引き継ぎ用HTMLドキュメント作成ツールを自ら企画・実装して実務に活用し、海外ニュース収集・翻訳・自動配信を構築しました。製造IT・Engineering・DX/AX領域への拡張を目指しています。',
+          '引き継ぎ用HTMLツールやニュース収集自動化に加え、生成AIを活用した個人Webサービスの企画・実装・AWS Amplify／GitHub Pagesでの公開を経験し、製造IT・Engineering・DX/AX領域へ専門性を広げています。',
       },
     ],
   },
@@ -259,9 +266,19 @@ export const jaPortfolioData: PortfolioLocaleData = {
       ],
     },
     {
+      id: 'cloud-deployment',
+      title: 'Cloud & Deployment',
+      subtitle: '個人Webサービスの公開・クラウドホスティング活用（アカウント連携・AI活用設定）',
+      skills: [
+        { name: 'AWS Amplify', usage: 'project' },
+        { name: 'GitHub Pages', usage: 'project' },
+        { name: 'GitHub Actions', usage: 'project' },
+      ],
+    },
+    {
       id: 'personal-learning',
       title: '個人学習・実習',
-      subtitle: '大学講義での実習およびクラウド基礎学習',
+      subtitle: '大学講義に基づくクラウド環境構築の実習経験',
       skills: [{ name: 'Microsoft Azure', usage: 'learning' }],
     },
   ],
@@ -323,34 +340,156 @@ export const jaPortfolioData: PortfolioLocaleData = {
   },
   projects: [
     {
-      id: 'paint-mixer',
-      title: 'Paint Mixer',
+      id: 'fruit-archive',
+      title: 'Fruit Archive — データ基盤フルーツアーカイブ',
       period: '2026.12',
       summary:
-        '絵の具の質感と調合プロセスをブラウザ上で探索できる静的Webアプリケーションです。0.1 g単位で顔料を配置し、パレットナイフで局所混合または全体撹拌を行いながら色変化を確認・カラーコードを抽出できます。機能範囲・ビジュアル方針・改善基準・公開フローを自ら定義し、OpenAI Codexを活用して実装・ブラウザテスト・ドキュメント化を反復しました。',
-      problem:
-        '単純なRGB平均混合ではなく、実際の絵の具のように上層・下層が分かれて重なり、ナイフが触れた箇所から徐々に混ざり合い、重量比に基づく予想調合色と表面色を1画面で探索できるブラウザツールを目指しました。',
+        '韓国内で流通する果物の種類や詳細品種、品種ごとの特徴、市場相場、検索人気度および関連情報を探索できるデータ基盤Webサービスです。サービスの目的と要件を定義し、生成AIを活用してWebサービス実装、データ収集構成およびAWS Amplifyでの公開を行いました。',
+      userRoles: [
+        'サービス企画および要件定義',
+        '主要機能とユーザー体験の方向性設定',
+        '生成AIを活用した機能実装および反復改善',
+        '実装結果の確認および改善依頼',
+        '運用コストを考慮したサービス構成方針の設定',
+        'AWSアカウント作成およびサービス連携',
+        '生成AIを活用したサービス公開',
+      ],
       features: [
-        'Dropper（0.1 g単位配置）およびPaint（0.1～100.0 g座標指定配置）による顔料配置',
-        '絵の具の上層・下層分離モデルに基づくSpatula局所混合およびMix all全体撹拌',
-        'カラーホイール・彩度/明度調整・HEX/RGB入力、直近使用色およびユーザー保存色のローカル保持',
-        'Color pickerによる表面顔料色の採取、Mix recipeでの全体予想色・重量比確認およびコードコピー',
-        'デスクトップポインタ・モバイルタッチ操作、WebGL 2 / Canvas 2Dデュアルレンダラー自動切替',
+        '国内流通果物（50種）および詳細品種（175種）情報・実物写真（135種）の提供',
+        '品種ごとの特徴・育種系譜および市場相場情報の照会',
+        'Naver Search Ad APIベースの外部検索人気度並び替え（175種）',
+        '代表包装規格基準の価格表示、100g・1kg・1個あたり換算および90日相場推移グラフ',
+        '公共API（aT/KAMIS・国立種子院）および外部APIからのデータ収集',
+        '同一果物内の詳細品種比較および月別の旬カレンダー',
+        'リアルタイムのデータ収集状況および自動化履歴確認（Data Lab）',
       ],
-      techStack: [
-        'React',
-        'TypeScript',
-        'Vite',
-        'WebGL 2',
-        'Canvas 2D',
-        'Playwright',
-        'GitHub Actions',
-        'GitHub Pages',
-        'Codex',
+      system: {
+        overview:
+          'Next.js、Serverless PostgreSQL 17、AWS Amplify Gen 3（Basic無料プラン、eu-north-1）基盤で生成AIを活用して実装・公開したWebサービスです。現在の利用条件および使用量範囲（DB 1 GB・転送量100 GB/月・超過課金デフォルト無効）内で追加インフラ費用なく運用しており（恒久無料保証ではありません）、下記の構成・技術は生成AIを通じて適用されました。',
+        architectureSteps: [
+          '公共・外部API',
+          'Python収集器・AI Agent',
+          'POST /api/ingest',
+          'PostgreSQL 17 (RLS)',
+          'Next.js・AWS Amplify Gen 3',
+        ],
+        technicalHighlights: [
+          '27テーブル規模のリレーショナルデータベーススキーマ（Serverless PostgreSQL 17）',
+          '全テーブルRLS（anon SELECT専用）によるデータアクセス権限制御',
+          'Bearer認証およびJSON Schema検証を備えた制限書き込みAPI（/api/ingest）',
+          'データ重複を防ぐ冪等UPSERTおよびSQLマイグレーション（12種）によるデータ移行',
+          '外部APIデータ収集・加工およびPreview／Production環境構成',
+        ],
+        techStack: [
+          'Next.js',
+          'React',
+          'TypeScript',
+          'PostgreSQL',
+          'Python',
+          'AWS Amplify',
+          '公共API',
+          'Naver Search Ad API',
+          'Antigravity',
+        ],
+        techNote:
+          '生成AIにより選定・実装された技術が含まれており、保有技術スタックとは明確に区分して表記しています。',
+      },
+      screenshots: [
+        {
+          src: './images/projects/fruit-archive-home.png',
+          alt: 'Fruit Archive メイン画面',
+          caption: 'メイン画面 — スポットライト、175品種の図鑑および直近相場の果物',
+        },
+        {
+          src: './images/projects/fruit-archive-price.png',
+          alt: 'Fruit Archive 品種相場推移グラフ画面',
+          caption: '品種詳細の相場推移 — 90日グラフおよび100g・1kg・1個あたり価格換算',
+        },
+        {
+          src: './images/projects/fruit-archive-datalab.png',
+          alt: 'Fruit Archive Data Lab リアルタイム運用状況',
+          caption: 'Data Lab — PostgreSQL 17リアルタイム集計指標（50種・175品種・682件相場）',
+        },
       ],
-      architecture: {
-        description:
-          'バックエンド・DBを用いず、すべての物理・色彩計算と描画をブラウザ側で完結する静的SPA構成です。WebGL 2シェーダー（厚み・法線に基づく反射計算）とCanvas 2Dが同一の顔料場データを共有し、WebGL非対応環境ではCanvas 2Dへ自動フォールバックします。上層・下層ごとの顔料質量分率を保持し、重量加重Kubelka–Munk近似で調合色を算出、Oklab距離で独自色見本から近似色名を検索します。GitHub Actionsの手動リリースワークフローでGitHub Pagesへ公開（維持費0円）し、ESLint、単体テスト21件、Playwright Chromium E2E 14シナリオで検証しました。',
+      troubleshooting: [
+        {
+          issue:
+            '初期加工品フィルタで地名（「山清」）を誤検知し、一般果物名やブランド同音異義語が人気順位を汚染していた課題',
+          aiApproach:
+            '生成AIを活用して接尾辞文脈正規表現・品種保護リストを適用し、上位検索キーワードを詳細品種名へ整理して再収集を実施',
+          result:
+            '加工品フィルタ検証18/18の精度を確認し、全175品種の検索量データを精製基準で確保',
+        },
+        {
+          issue:
+            '公共平均小売価格（aT/KAMIS）と実販売価格の混在リスクおよび複数日付の時系列登録時の重複・上書き課題',
+          aiApproach:
+            '生成AIを活用して価格種別をスキーマレベルで分離し、観測日基準の冪等UPSERT方式へ取り込みロジックを拡張',
+          result:
+            '28品種682件（aT/KAMIS 90日小売価格649件含む）の相場記録を重複なく蓄積し、90日推移グラフを実装',
+        },
+        {
+          issue:
+            '韓国固有品種の著作権・実物一致写真の確保およびPreview環境からProduction環境へのデータ移行課題',
+          aiApproach:
+            '生成AIを活用して公共ヌリ第1類型フィルタリング・文書メタデータ照合と12種のSQLマイグレーション移行手順を構成',
+          result:
+            '実物写真135種（人気TOP 10は100%）を確保し、PreviewとProduction間のデータ一致状態で本番公開を完了',
+        },
+      ],
+      demoUrl: 'https://fruit-archive.amplify.app/',
+      githubUrl: 'https://github.com/m8crobe/fruit-archive',
+    },
+    {
+      id: 'paint-mixer',
+      title: 'Paint Mixer — 絵の具調合シミュレーター',
+      period: '2026.12',
+      summary:
+        'ブラウザ上で絵の具の配合プロセスと色変化を視覚的に探索できるWebアプリケーションです。サービスの機能範囲と視覚表現の方向性を定義し、Codexを活用して実装および反復改善を進め、GitHub Pagesを通じて公開しました。',
+      userRoles: [
+        'サービスアイデアおよび機能企画',
+        '絵の具の混合方式と視覚表現の方向性設定',
+        '生成AIを活用した機能実装',
+        '実装結果の確認および改善依頼',
+        '静的Web公開環境の活用',
+      ],
+      features: [
+        '重量単位（0.1 g〜100.0 g）での顔料投入（Dropper・Paint）',
+        'パレットナイフによる局所混合および全体撹拌（Mix all）',
+        '絵の具の上層・下層分離モデルによる層別混合表現',
+        '表面色の採取およびHEX・RGBカラー情報の確認・コピー',
+        '配合比率および予想調合色の確認（Mix recipe）',
+        'デスクトップポインタおよびモバイルタッチ操作対応',
+      ],
+      system: {
+        overview:
+          'バックエンドサーバーやDBを用いずブラウザ上で完結する静的SPA構成で、Codexを活用して実装・改善し、GitHub ActionsおよびGitHub Pagesで公開しました。WebGL 2、Canvas 2D描画、混色アルゴリズム、Playwrightテストは生成AIを活用して適用された技術です。',
+        architectureSteps: [
+          'ユーザー入力（ポインタ・タッチ）',
+          '層別顔料モデル',
+          'WebGL 2 / Canvas 2D描画',
+          '単体・Playwrightテスト',
+          'GitHub Actions → GitHub Pages',
+        ],
+        technicalHighlights: [
+          'WebGL 2シェーダーおよびCanvas 2Dデュアルレンダラー（非対応環境での自動切替）',
+          '上層・下層分離モデルおよび重量加重の混色近似（Kubelka–Munk・Oklab）',
+          '単体テスト21件およびPlaywright Chromium E2E 14シナリオの自動検証',
+          'GitHub Actions手動リリースワークフローによるGitHub Pages静的公開',
+        ],
+        techStack: [
+          'React',
+          'TypeScript',
+          'Vite',
+          'WebGL 2',
+          'Canvas 2D',
+          'Playwright',
+          'GitHub Actions',
+          'GitHub Pages',
+          'Codex',
+        ],
+        techNote:
+          '生成AI（Codex）により選定・実装された技術が含まれており、保有技術スタックとは明確に区分して表記しています。',
       },
       screenshots: [
         {
@@ -372,22 +511,28 @@ export const jaPortfolioData: PortfolioLocaleData = {
       troubleshooting: [
         {
           issue: 'ナイフ移動時にパレット全体を毎フレーム再描画していたことによる処理遅延',
-          resolution:
-            '変更領域のみを部分更新する方式へ改善し、同一実験環境における中央処理時間をCanvas 2Dで48.1 ms → 5.9 ms、WebGL 2で69.1 ms → 16.8 msへ短縮し、全体再描画との画面一致を検証しました。',
+          aiApproach:
+            '生成AI（Codex）を活用し、変更領域のみを部分更新する描画最適化方式を適用',
+          result:
+            '同一測定環境での中央処理時間をCanvas 2D 48.1 ms → 5.9 ms、WebGL 2 69.1 ms → 16.8 msへ短縮し、全体再描画との一致を確認',
         },
         {
-          issue: '新規配置直後に下層と平均化される現象および撹拌開始フレームでの急激な層統合',
-          resolution:
-            '顔料場を上層・下層に分離して各層の質量分率を保持するモデルへ刷新し、撹拌処理を22段階に分割して下層顔料が段階的に混ざる挙動を実装しました。',
+          issue: '新規配置直後に下層と平均化される現象および全体撹拌初フレームでの一括統合',
+          aiApproach:
+            '生成AIを活用して顔料場を上層・下層に分離し、全体撹拌を22段階へ分割する処理へ改善',
+          result:
+            '配置直後の表面色を維持しつつ、撹拌時に下層顔料が段階的に浮かび上がる視覚表現を実現',
         },
         {
-          issue: '高輝度領域でのハイライト帯の暗転およびE2Eテストにおける採取座標の誤判定',
-          resolution:
-            '輝度エンコード範囲を拡張して反射帯の途切れを解消し、スクロール前座標を参照していたE2Eテストをクリック直前の座標取得へ修正して全14シナリオを通過させました。',
+          issue: '高輝度領域での反射帯の暗転およびE2Eテストにおけるスクロール座標の誤判定',
+          aiApproach:
+            '生成AIを活用して輝度エンコード範囲を拡張し、クリック直前の座標再取得へテストを修正',
+          result:
+            '反射帯の途切れを解消し、単体テスト21件およびPlaywright E2E 14シナリオすべてを通過',
         },
       ],
-      githubUrl: 'https://github.com/m8crobe/paint-mixer',
       demoUrl: 'https://m8crobe.github.io/paint-mixer/',
+      githubUrl: 'https://github.com/m8crobe/paint-mixer',
     },
   ],
   manufacturing: {

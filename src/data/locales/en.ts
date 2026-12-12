@@ -34,6 +34,11 @@ export const enPortfolioData: PortfolioLocaleData = {
         value: 'Workflow Tooling & Automation',
         detail: 'Handover HTML document builder, automated RSS news pipeline',
       },
+      {
+        label: 'Cloud & Deployment',
+        value: 'AI-Assisted Web Service Build & Deployment',
+        detail: 'AWS Amplify · GitHub Pages · GitHub Actions',
+      },
     ],
     coreTechStack: [
       'Java',
@@ -54,7 +59,9 @@ export const enPortfolioData: PortfolioLocaleData = {
   },
   about: {
     leadParagraph:
-      'Since September 2023, I have developed enterprise business systems in Java across manufacturing domains including BOM (Bill of Materials) and master data management, procurement system conversion, and external ERP integration. Prior to software engineering, I worked for approximately three years on manufacturing shop floors. Combining hands-on domain familiarity with practical generative AI and automation experience, I am expanding my expertise toward Manufacturing IT, Engineering systems, DX/AX, and backend development.',
+      'Since September 2023, I have developed enterprise business systems in Java across manufacturing domains including BOM (Bill of Materials) and master data management, procurement system conversion, and external ERP integration, alongside approximately three years of prior manufacturing shop-floor experience.',
+    secondaryParagraph:
+      'Beyond building internal workflow tools and automation with generative AI, I have planned, built, and deployed personal web services using cloud and web hosting platforms such as AWS Amplify and GitHub Pages as I expand my engineering capabilities.',
     points: [
       {
         id: 'backend-db-work',
@@ -76,9 +83,9 @@ export const enPortfolioData: PortfolioLocaleData = {
       },
       {
         id: 'ai-and-growth',
-        title: 'Generative AI Workflow Improvement & Growth Direction',
+        title: 'Generative AI Workflow Improvement & Cloud Service Deployment',
         description:
-          'Planned and built an HTML handover documentation tool applied in real work, automated overseas news collection and translation delivery, and continue expanding into Manufacturing IT, Engineering, and DX/AX.',
+          'Built an internal handover HTML builder and automated news pipeline, and expanded into planning, iterating, and deploying personal web services via AWS Amplify and GitHub Pages while growing toward Manufacturing IT, Engineering, and DX/AX.',
       },
     ],
   },
@@ -259,9 +266,19 @@ export const enPortfolioData: PortfolioLocaleData = {
       ],
     },
     {
+      id: 'cloud-deployment',
+      title: 'Cloud & Deployment',
+      subtitle: 'Personal web service hosting & deployment (direct account setup with AI-assisted configuration)',
+      skills: [
+        { name: 'AWS Amplify', usage: 'project' },
+        { name: 'GitHub Pages', usage: 'project' },
+        { name: 'GitHub Actions', usage: 'project' },
+      ],
+    },
+    {
       id: 'personal-learning',
       title: 'Coursework & Self-Study',
-      subtitle: 'University lab coursework & cloud fundamentals',
+      subtitle: 'University coursework-based cloud environment lab practice',
       skills: [{ name: 'Microsoft Azure', usage: 'learning' }],
     },
   ],
@@ -323,34 +340,156 @@ export const enPortfolioData: PortfolioLocaleData = {
   },
   projects: [
     {
-      id: 'paint-mixer',
-      title: 'Paint Mixer',
+      id: 'fruit-archive',
+      title: 'Fruit Archive — Data-Driven Fruit Archive',
       period: '2026.12',
       summary:
-        'A browser-based static web studio for exploring paint texture and pigment mixing. Users dispense pigments in 0.1 g increments, blend locally with a spatula or mix the entire batch, inspect color shifts, and copy color codes. I defined the feature scope, visual direction, iteration criteria, and release workflow, utilizing OpenAI Codex for iterative implementation, browser testing, and documentation.',
-      problem:
-        'Aimed to go beyond simple RGB color averaging by simulating layered top/bottom paint films that blend progressively where a spatula passes, while showing both sampled surface color and weight-based mixed color predictions in one interface.',
+        'A data-driven web service for exploring domestically distributed fruits, specific varieties, variety traits, market prices, search popularity, and related information. I defined the service purpose and requirements and utilized generative AI to implement the web application, structure data collection, and deploy on AWS Amplify.',
+      userRoles: [
+        'Service planning and requirements definition',
+        'Setting core feature scope and user experience direction',
+        'Iterative feature implementation and refinement using generative AI',
+        'Reviewing outputs and requesting targeted improvements',
+        'Setting cost-conscious service operation direction',
+        'AWS account registration and service connection',
+        'Deploying the service using generative AI',
+      ],
       features: [
-        'Measured pigment placement via Dropper (0.1 g increments) and Paint (0.1–100.0 g at target coordinates)',
-        'Two-layer (mobile/buried) pigment film model supporting Spatula local blending and Mix all agitation',
-        'Color wheel, saturation/lightness controls, HEX/RGB input, and persistent recent/saved swatches in browser storage',
-        'Color picker surface sampling, Mix recipe weight ratios and predicted mix color, and one-click code copy',
-        'Desktop pointer & mobile touch input with WebGL 2 / Canvas 2D dual renderers and automatic fallback',
+        'Directory of 50 fruit kinds and 175 varieties with 135 verified real photos',
+        'Variety characteristics, breeding lineage, and market price inquiry',
+        'Search popularity sorting powered by Naver Search Ad API (175 varieties)',
+        'Price unit conversion (standard pack, 100 g, 1 kg, per unit) and 90-day price trend graph',
+        'Data collection from public APIs (aT/KAMIS, KSVS) and external APIs',
+        'Side-by-side variety comparison and monthly seasonal fruit calendar',
+        'Live data collection status and automation history dashboard (Data Lab)',
       ],
-      techStack: [
-        'React',
-        'TypeScript',
-        'Vite',
-        'WebGL 2',
-        'Canvas 2D',
-        'Playwright',
-        'GitHub Actions',
-        'GitHub Pages',
-        'Codex',
+      system: {
+        overview:
+          'Implemented and deployed with generative AI on Next.js, Serverless PostgreSQL 17, and AWS Amplify Gen 3 (Basic free plan, eu-north-1). Currently operating without additional infrastructure fees within the plan’s usage thresholds (1 GB DB, 100 GB/month transfer, overages disabled by default; not guaranteed free permanently). The technical architecture below was applied through generative AI.',
+        architectureSteps: [
+          'Public & External APIs',
+          'Python Collectors · AI Agent',
+          'POST /api/ingest',
+          'PostgreSQL 17 (RLS)',
+          'Next.js · AWS Amplify Gen 3',
+        ],
+        technicalHighlights: [
+          'Relational database schema across 27 tables (Serverless PostgreSQL 17)',
+          'Row-Level Security (RLS) restricting public access to read-only SELECT',
+          'Restricted write API (/api/ingest) with Bearer authentication and JSON Schema validation',
+          'Idempotent UPSERT to prevent duplicate time-series records and SQL migration-based data transfer (12 migrations)',
+          'External API data collection/normalization and Preview/Production environment setup',
+        ],
+        techStack: [
+          'Next.js',
+          'React',
+          'TypeScript',
+          'PostgreSQL',
+          'Python',
+          'AWS Amplify',
+          'Public APIs',
+          'Naver Search Ad API',
+          'Antigravity',
+        ],
+        techNote:
+          'Includes technologies selected and implemented via generative AI; separated from personal core skills.',
+      },
+      screenshots: [
+        {
+          src: './images/projects/fruit-archive-home.png',
+          alt: 'Fruit Archive main page',
+          caption: 'Main page — archive spotlight, 175-variety catalog, and recently priced fruits',
+        },
+        {
+          src: './images/projects/fruit-archive-price.png',
+          alt: 'Fruit Archive 90-day variety price trend chart',
+          caption: 'Variety price trend — 90-day graph with 100 g, 1 kg, and per-unit conversion',
+        },
+        {
+          src: './images/projects/fruit-archive-datalab.png',
+          alt: 'Fruit Archive Data Lab live operations dashboard',
+          caption: 'Data Lab — live PostgreSQL 17 metrics (50 kinds, 175 varieties, 682 price records)',
+        },
       ],
-      architecture: {
-        description:
-          'A static SPA performing all pigment physics, color math, and rendering directly in the browser with no backend or database. WebGL 2 shaders (computing reflections from film thickness and surface normals) and Canvas 2D read the same pigment field, automatically falling back to Canvas 2D when WebGL is unavailable. Per-layer pigment mass fractions are tracked using weight-weighted Kubelka–Munk approximation, with nearest color names matched via Oklab distance against a custom bilingual palette. Deployed to GitHub Pages ($0 hosting) via manual release-gated GitHub Actions and verified with ESLint, 21 unit tests, and 14 Playwright Chromium E2E scenarios.',
+      troubleshooting: [
+        {
+          issue:
+            'Processed-product filter misclassified a region name ("Sancheong") as fruit syrup, and generic/brand homonyms polluted search popularity rankings',
+          aiApproach:
+            'Used generative AI to apply suffix context regex and a protected variety list, and cleaned top search keywords to specific variety names for re-collection',
+          result:
+            'Verified 18/18 accuracy on the processed-product filter and obtained clean search volume metrics across all 175 varieties',
+        },
+        {
+          issue:
+            'Risk of mixing public average retail prices (aT/KAMIS) with consumer retail listings and duplicate/overwritten multi-date time-series imports',
+          aiApproach:
+            'Used generative AI to separate price types at the schema level and extend ingestion with date-keyed idempotent UPSERT logic',
+          result:
+            'Stored 682 price records across 28 varieties (including 649 aT/KAMIS 90-day retail entries) without duplicates to power the 90-day trend chart',
+        },
+        {
+          issue:
+            'Securing copyright-verified photos matching Korean-native varieties and migrating data cleanly from Preview to Production',
+          aiApproach:
+            'Used generative AI to filter KOGL Type 1 sources with document metadata cross-checks and run a 12-migration SQL transfer workflow',
+          result:
+            'Curated 135 verified real photos (100% of Top 10 popular varieties) and deployed Production with exact data parity against Preview',
+        },
+      ],
+      demoUrl: 'https://fruit-archive.amplify.app/',
+      githubUrl: 'https://github.com/m8crobe/fruit-archive',
+    },
+    {
+      id: 'paint-mixer',
+      title: 'Paint Mixer — Paint Mixing Simulator',
+      period: '2026.12',
+      summary:
+        'A browser-based web application for visually exploring pigment mixing and color transitions. I defined the feature scope and visual direction, used Codex for iterative implementation and refinement, and published the service on GitHub Pages.',
+      userRoles: [
+        'Service concept and feature planning',
+        'Defining paint mixing interactions and visual direction',
+        'Feature implementation using generative AI',
+        'Inspecting results and requesting iterative refinements',
+        'Utilizing static web deployment workflows',
+      ],
+      features: [
+        'Weight-based pigment placement (0.1 g–100.0 g via Dropper and Paint tools)',
+        'Local spatula blending and full-batch agitation (Mix all)',
+        'Two-layer (top/bottom) layered paint mixing behavior',
+        'Surface color sampling and HEX/RGB inspection & copy',
+        'Mix recipe showing weight ratios and predicted blended color',
+        'Desktop pointer and mobile touch input support',
+      ],
+      system: {
+        overview:
+          'A static SPA running entirely in the browser with no backend or database, implemented and iterated with Codex and deployed via GitHub Actions and GitHub Pages. WebGL 2, Canvas 2D rendering, color-mixing algorithms, and Playwright tests were applied to the project through generative AI.',
+        architectureSteps: [
+          'User Input (Pointer · Touch)',
+          'Two-Layer Pigment Model',
+          'WebGL 2 / Canvas 2D Render',
+          'Unit & Playwright Tests',
+          'GitHub Actions → GitHub Pages',
+        ],
+        technicalHighlights: [
+          'WebGL 2 shader and Canvas 2D dual renderers with automatic fallback',
+          'Two-layer pigment model with weight-weighted color mixing approximation (Kubelka–Munk · Oklab)',
+          '21 unit tests and 14 Playwright Chromium E2E scenarios',
+          'Static deployment to GitHub Pages via manual release GitHub Actions workflow',
+        ],
+        techStack: [
+          'React',
+          'TypeScript',
+          'Vite',
+          'WebGL 2',
+          'Canvas 2D',
+          'Playwright',
+          'GitHub Actions',
+          'GitHub Pages',
+          'Codex',
+        ],
+        techNote:
+          'Includes technologies selected and implemented via generative AI (Codex); separated from personal core skills.',
       },
       screenshots: [
         {
@@ -371,23 +510,31 @@ export const enPortfolioData: PortfolioLocaleData = {
       ],
       troubleshooting: [
         {
-          issue: 'Full-palette re-rendering per spatula frame caused high frame latency',
-          resolution:
-            'Refactored rendering to update only dirty regions, reducing median processing time from 48.1 ms → 5.9 ms in Canvas 2D and 69.1 ms → 16.8 ms in WebGL 2 under matched test conditions while verifying visual parity with full redraws.',
+          issue: 'Full-palette re-rendering on every spatula frame caused high frame latency',
+          aiApproach:
+            'Used Codex to apply dirty-region partial rendering updates instead of full redraws',
+          result:
+            'Reduced median processing time from 48.1 ms → 5.9 ms in Canvas 2D and 69.1 ms → 16.8 ms in WebGL 2 under matched test conditions with verified visual parity',
         },
         {
-          issue: 'Newly placed pigment immediately averaged with buried paint, and agitation merged layers in a single frame',
-          resolution:
-            'Separated the pigment field into mobile and buried layers preserving mass fractions, and split agitation into 22 incremental steps so buried pigment gradually rises during mixing.',
+          issue:
+            'Newly placed pigment averaged immediately with buried paint, and agitation merged layers in a single frame',
+          aiApproach:
+            'Used generative AI to split the pigment field into top/bottom layers and break agitation into 22 incremental steps',
+          result:
+            'Preserved fresh surface color on placement while allowing buried pigment to emerge gradually during mixing',
         },
         {
-          issue: 'Highlight bands darkened above encoding limits and E2E sampling read stale pre-scroll coordinates',
-          resolution:
-            'Expanded luminance encoding range to eliminate highlight clipping, and updated browser tests to read coordinates immediately prior to click, passing all 14 Chromium E2E scenarios.',
+          issue:
+            'Highlight bands darkened above luminance limits and browser E2E tests sampled stale pre-scroll coordinates',
+          aiApproach:
+            'Used generative AI to widen luminance encoding range and re-read click coordinates immediately before sampling in E2E tests',
+          result:
+            'Resolved highlight band clipping and passed all 21 unit tests and 14 Playwright Chromium E2E scenarios',
         },
       ],
-      githubUrl: 'https://github.com/m8crobe/paint-mixer',
       demoUrl: 'https://m8crobe.github.io/paint-mixer/',
+      githubUrl: 'https://github.com/m8crobe/paint-mixer',
     },
   ],
   manufacturing: {

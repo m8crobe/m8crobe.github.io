@@ -3,37 +3,160 @@ import type { ProjectItem } from '../types/portfolio';
 /**
  * 개인 프로젝트(Projects) 데이터 설정 파일
  * - 등록된 프로젝트가 1건 이상 있으면 Projects 섹션과 상단 메뉴가 자동으로 표시됩니다.
+ * - 사용자 수행 역할과 생성형 AI를 활용해 적용된 시스템·기술을 명확히 구분하여 작성합니다.
  */
 export const projectsList: ProjectItem[] = [
   {
-    id: 'paint-mixer',
-    title: 'Paint Mixer',
+    id: 'fruit-archive',
+    title: 'Fruit Archive — 데이터 기반 과일 아카이브',
     period: '2026.12',
     summary:
-      '물감의 질감과 배합 과정을 브라우저에서 직접 탐색하는 정적 웹 애플리케이션입니다. 0.1 g 단위로 안료를 투입해 스파출라로 국소 혼합하거나 전체 교반하며 색 변화를 확인하고 색상 코드를 추출할 수 있습니다. 기능 범위·시각 방향·개선 기준·배포 방식을 직접 정의하고 OpenAI Codex를 활용해 구현·테스트·문서화를 반복했습니다.',
-    problem:
-      '단순 RGB 평균 혼합이 아니라 실제 물감처럼 윗층·아랫층이 나뉘어 쌓이고, 스파출라가 닿은 위치부터 점진적으로 섞이며, 중량 비율에 따른 예상 배합색과 표면색을 한 화면에서 탐색할 수 있는 브라우저 기반 도구를 구현하고자 했습니다.',
+      '국내에서 유통되는 과일의 종류와 세부 품종, 품종별 특징, 시장 시세, 검색 인기도 및 관련 정보를 탐색할 수 있는 데이터 기반 웹서비스입니다. 서비스의 목적과 요구사항을 정의하고 생성형 AI를 활용하여 웹서비스 구현, 데이터 수집 구조 구성 및 AWS Amplify 기반 배포를 진행했습니다.',
+    userRoles: [
+      '서비스 기획 및 요구사항 정의',
+      '주요 기능과 사용자 경험 방향 설정',
+      '생성형 AI를 활용한 기능 구현 및 반복 개선',
+      '구현 결과 확인 및 개선 요청',
+      '운영 비용을 고려한 서비스 구성 방향 설정',
+      'AWS 계정 생성 및 서비스 연결',
+      '생성형 AI를 활용한 서비스 배포',
+    ],
     features: [
-      'Dropper(0.1 g 단위 투입) 및 Paint(0.1~100.0 g 좌표 지정 투입) 안료 배치',
-      '물감 위층·아래층 분리 모델 기반 Spatula 국소 혼합 및 Mix all 전체 교반',
-      '색상환·채도/밝기 조절·HEX/RGB 입력, 최근 투입색 및 사용자 저장 색 로컬 유지',
-      'Color picker 표면 안료색 추출, Mix recipe 전체 배합 예상색·중량 비율 확인 및 코드 복사',
-      '데스크톱 포인터·모바일 터치 입력 및 WebGL 2 / Canvas 2D 듀얼 렌더러 자동 전환',
+      '국내 유통 과일(50종) 및 세부 품종(175종) 정보·실물 사진(135종) 제공',
+      '품종별 특징·계보 및 시장 시세 정보 조회',
+      '네이버 검색광고 API 기반 외부 검색 인기도 정렬(175종)',
+      '과일 가격 단위 환산(대표 규격·100g·1kg·개당) 및 90일 시세 변동 그래프',
+      '공공 API(aT/KAMIS·국립종자원) 및 외부 API 기반 데이터 수집',
+      '동일 과일 내 세부 품종 비교 및 월별 제철 과일 캘린더',
+      '실시간 데이터 수집 현황 및 자동화 이력 확인(Data Lab)',
     ],
-    techStack: [
-      'React',
-      'TypeScript',
-      'Vite',
-      'WebGL 2',
-      'Canvas 2D',
-      'Playwright',
-      'GitHub Actions',
-      'GitHub Pages',
-      'Codex',
+    system: {
+      overview:
+        'Next.js, Serverless PostgreSQL 17, AWS Amplify Gen 3(Basic 무료 플랜, eu-north-1) 기반으로 생성형 AI를 활용하여 구현·배포한 웹서비스입니다. 현재 이용 조건 및 사용량 범위(DB 1 GB·트래픽 100 GB/월·초과 과금 기본 차단) 내에서 추가 인프라 비용 없이 운영 중이며, 아래 시스템 구성과 기술은 생성형 AI를 활용해 적용되었습니다.',
+      architectureSteps: [
+        '공공·외부 API',
+        'Python 수집기 · AI Agent',
+        'POST /api/ingest',
+        'PostgreSQL 17 (RLS)',
+        'Next.js · AWS Amplify Gen 3',
+      ],
+      technicalHighlights: [
+        '27개 테이블 규모의 관계형 데이터베이스 스키마(Serverless PostgreSQL 17)',
+        '전 테이블 RLS(anon SELECT 전용) 기반 데이터 접근 권한 제한',
+        'Bearer 인증 및 JSON Schema 검증을 거치는 제한 쓰기 API(/api/ingest)',
+        '데이터 중복 방지를 위한 멱등성 UPSERT 및 SQL 마이그레이션(12종) 기반 데이터 이관',
+        '외부 API 데이터 수집·가공 및 Preview·Production 환경 구성',
+      ],
+      techStack: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'PostgreSQL',
+        'Python',
+        'AWS Amplify',
+        '공공 API',
+        'Naver Search Ad API',
+        'Antigravity',
+      ],
+      techNote:
+        '생성형 AI를 통해 선정·구현된 기술이 포함되어 있으며, 지원자의 보유 기술 스택과 구분하여 표기합니다.',
+    },
+    screenshots: [
+      {
+        src: './images/projects/fruit-archive-home.png',
+        alt: 'Fruit Archive 메인 화면',
+        caption: '메인 화면 — 아카이브 스포트라이트, 175개 품종 도감 및 최근 시세 과일',
+      },
+      {
+        src: './images/projects/fruit-archive-price.png',
+        alt: 'Fruit Archive 품종 시세 변동 추이 그래프',
+        caption: '품종 상세 시세 변동 추이 — 90일 그래프 및 100g·1kg·개당 가격 단위 환산',
+      },
+      {
+        src: './images/projects/fruit-archive-datalab.png',
+        alt: 'Fruit Archive Data Lab 실시간 운영 현황',
+        caption: 'Data Lab — PostgreSQL 17 실시간 집계 지표(50종·175품종·682건 시세) 및 자동화 이력',
+      },
     ],
-    architecture: {
-      description:
-        '백엔드와 DB 없이 모든 물리·색상 계산과 화면 렌더링을 브라우저에서 처리하는 정적 SPA 구조입니다. WebGL 2 셰이더(두께·법선 기반 반사 계산)와 Canvas 2D가 동일한 안료장 데이터를 공유하며 WebGL 미지원 시 Canvas 2D로 자동 전환됩니다. 위층·아래층별 안료 질량분율을 보존해 중량 가중 Kubelka–Munk 근사로 배합색을 산출하고 Oklab 거리로 자체 색 표본에서 근접 색명을 조회합니다. GitHub Actions 수동 릴리즈 워크플로우로 GitHub Pages에 정적 배포(호스팅 비용 0원)하며 ESLint, 단위 테스트 21개, Playwright Chromium E2E 14개 시나리오로 검증했습니다.',
+    troubleshooting: [
+      {
+        issue:
+          '초기 가공품 필터에서 지명("산청")이 과일청으로 오탐되고, 일반 과일명·브랜드 동명이의어가 검색 인기도 순위를 오염시키던 문제',
+        aiApproach:
+          '생성형 AI를 활용해 접미사 문맥 정규식과 품종 보호 목록을 적용하고, 상위 검색 키워드를 세부 품종명 기준으로 정비해 재수집하도록 보완',
+        result:
+          '가공품 필터 검증 18/18 정확도를 확인하고 175종 전체 품종의 검색량 데이터를 정제된 기준으로 확보',
+      },
+      {
+        issue:
+          '공공 평균 소매가(aT/KAMIS)와 소비자 실판매가 혼재 우려 및 다중 날짜 시계열 적재 시 데이터 중복·덮어쓰기 문제',
+        aiApproach:
+          '생성형 AI를 활용해 가격 유형(공공 평균가·실판매가)을 분리하고 관측일 기준 멱등성 UPSERT 방식으로 적재 로직을 확장',
+        result:
+          '28종 품목 682건(aT/KAMIS 90일 소매가 649건 포함)의 시세 기록을 중복 없이 축적하고 90일 시세 변동 그래프 구현',
+      },
+      {
+        issue:
+          '국내 고유 품종의 저작권·실물 일치 사진 확보 및 Preview에서 Production 환경으로의 데이터 이관 문제',
+        aiApproach:
+          '생성형 AI를 활용해 공공누리 제1유형 출처 필터링·문서 메타데이터 교차 검증과 SQL 마이그레이션(12종) 기반 이관 절차를 구성',
+        result:
+          '실물 사진 135종(인기 TOP 10 100%)을 확보하고 Preview와 Production 환경 간 데이터 일치 상태로 서비스 배포',
+      },
+    ],
+    demoUrl: 'https://fruit-archive.amplify.app/',
+    githubUrl: 'https://github.com/m8crobe/fruit-archive',
+  },
+  {
+    id: 'paint-mixer',
+    title: 'Paint Mixer — 물감 혼합 시뮬레이터',
+    period: '2026.12',
+    summary:
+      '브라우저에서 물감의 배합 과정과 색상 변화를 시각적으로 탐색할 수 있는 웹 애플리케이션입니다. 서비스의 기능 범위와 시각적 표현 방향을 정의하고 Codex를 활용하여 구현 및 반복 개선을 진행했으며, GitHub Pages를 통해 서비스를 공개했습니다.',
+    userRoles: [
+      '서비스 아이디어 및 기능 기획',
+      '물감 혼합 방식과 시각적 표현 방향 설정',
+      '생성형 AI를 활용한 기능 구현',
+      '구현 결과 확인 및 개선 요청',
+      '서비스 배포 환경 활용',
+    ],
+    features: [
+      '중량 단위(0.1 g~100.0 g) 안료 투입(Dropper · Paint)',
+      '스파출라 국소 혼합 및 전체 교반(Mix all)',
+      '물감 위층·아래층 분리 모델 기반 층별 혼합 표현',
+      '표면색 추출 및 HEX·RGB 색상 정보 확인·복사',
+      '배합 비율 및 예상 혼합색 확인(Mix recipe)',
+      '데스크톱 포인터 및 모바일 터치 입력 지원',
+    ],
+    system: {
+      overview:
+        '별도의 백엔드 서버나 DB 없이 브라우저에서 실행되는 정적 SPA 구조로, Codex를 활용해 구현·개선하고 GitHub Actions 및 GitHub Pages를 통해 배포했습니다. WebGL 2, Canvas 2D 렌더링, 색상 혼합 알고리즘 및 Playwright 테스트는 생성형 AI를 활용해 프로젝트에 적용된 기술입니다.',
+      architectureSteps: [
+        '사용자 입력 (포인터·터치)',
+        '층별 안료장 모델',
+        'WebGL 2 / Canvas 2D 렌더링',
+        '단위·Playwright 테스트',
+        'GitHub Actions → GitHub Pages',
+      ],
+      technicalHighlights: [
+        'WebGL 2 셰이더 및 Canvas 2D 듀얼 렌더러(미지원 환경 자동 전환)',
+        '물감 위층·아래층 분리 모델 및 중량 가중 색상 혼합 근사(Kubelka–Munk · Oklab)',
+        '단위 테스트 21개 및 Playwright Chromium E2E 14개 시나리오 검증',
+        'GitHub Actions 수동 릴리즈 워크플로우 기반 GitHub Pages 정적 배포',
+      ],
+      techStack: [
+        'React',
+        'TypeScript',
+        'Vite',
+        'WebGL 2',
+        'Canvas 2D',
+        'Playwright',
+        'GitHub Actions',
+        'GitHub Pages',
+        'Codex',
+      ],
+      techNote:
+        '생성형 AI(Codex)를 통해 선정·구현된 기술이 포함되어 있으며, 지원자의 보유 기술 스택과 구분하여 표기합니다.',
     },
     screenshots: [
       {
@@ -54,22 +177,29 @@ export const projectsList: ProjectItem[] = [
     ],
     troubleshooting: [
       {
-        issue: '칼날 이동 시 팔레트 전체를 매 프레임 재렌더링하여 처리 시간이 길어지던 문제',
-        resolution:
-          '변경된 영역만 부분 갱신하도록 구조를 개선해 동일 실험 환경 기준 중앙 처리 시간을 Canvas 2D 48.1 ms → 5.9 ms, WebGL 2 69.1 ms → 16.8 ms로 단축하고 전체 재구성 결과와의 화면 일치 여부를 검증했습니다.',
+        issue: '칼날 이동 시 팔레트 전체를 매 프레임 재렌더링하여 프레임 처리 시간이 길어지던 문제',
+        aiApproach:
+          '생성형 AI(Codex)를 활용해 변경된 영역만 부분 갱신하는 렌더링 최적화 방식을 적용',
+        result:
+          '동일 측정 환경 기준 중앙 처리 시간이 Canvas 2D 48.1 ms → 5.9 ms, WebGL 2 69.1 ms → 16.8 ms로 단축되었으며 전체 재렌더링 결과와의 일치 여부를 확인',
       },
       {
-        issue: '새 물감을 놓는 즉시 아래 물감과 평균되거나 교반 시작 프레임에서 두 층이 한꺼번에 합쳐지던 문제',
-        resolution:
-          '안료장을 위층·아래층으로 분리해 각 층의 질량분율을 보존하도록 변경하고, 교반 과정을 22단계로 분할해 아래층 안료가 점진적으로 섞여 올라오도록 구현했습니다.',
+        issue:
+          '새 물감을 놓는 즉시 아래층과 평균되거나 전체 교반 시 첫 프레임에서 두 층이 한꺼번에 합쳐지던 문제',
+        aiApproach:
+          '생성형 AI를 활용해 안료장을 위층·아래층으로 분리하고 전체 교반 과정을 22단계로 분할하도록 개선',
+        result:
+          '배치 직후 표면색이 유지되고 교반 시 아래층 안료가 점진적으로 섞여 올라오는 시각적 표현을 구현',
       },
       {
-        issue: '높은 휘도 구간에서 반사 띠가 어둡게 표현되던 문제 및 E2E 테스트 좌표 오판정',
-        resolution:
-          '휘도 인코딩 범위를 확장해 반사 띠 끊김 현상을 해결했으며, 스크롤 이전 좌표로 색을 채취하던 브라우저 테스트는 클릭 직전 좌표를 다시 읽도록 수정해 14개 시나리오를 통과시켰습니다.',
+        issue: '고휘도 구간에서 반사 띠가 어둡게 표현되던 문제 및 E2E 테스트의 스크롤 좌표 오판정',
+        aiApproach:
+          '생성형 AI를 활용해 휘도 인코딩 범위를 확장하고 클릭 직전 좌표를 재조회하도록 테스트를 보완',
+        result:
+          '반사 띠 끊김 현상을 해소하고 단위 테스트 21개 및 Playwright E2E 14개 시나리오를 모두 통과',
       },
     ],
-    githubUrl: 'https://github.com/m8crobe/paint-mixer',
     demoUrl: 'https://m8crobe.github.io/paint-mixer/',
+    githubUrl: 'https://github.com/m8crobe/paint-mixer',
   },
 ];

@@ -16,7 +16,12 @@ export function AboutSection() {
           </h2>
         </div>
 
-        <p className="about-lead">{data.about.leadParagraph}</p>
+        <div className="about-lead-group">
+          <p className="about-lead">{data.about.leadParagraph}</p>
+          {data.about.secondaryParagraph && (
+            <p className="about-lead about-lead--secondary">{data.about.secondaryParagraph}</p>
+          )}
+        </div>
 
         <div className="about-grid">
           {data.about.points.map((point, index) => (

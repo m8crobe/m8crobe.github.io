@@ -550,7 +550,7 @@ code {
 }
 
 .summary-item {
-  padding: 13px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line-light);
 }
 
@@ -582,12 +582,22 @@ code {
    About Me 섹션
    ========================================================================== */
 
-.about-lead {
-  font-size: 1.05rem;
-  line-height: 1.85;
-  color: var(--text-primary);
+.about-lead-group {
   max-width: 840px;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-lead {
+  font-size: 1.03rem;
+  line-height: 1.82;
+  color: var(--text-primary);
+}
+
+.about-lead--secondary {
+  color: var(--text-secondary);
 }
 
 .about-grid {
@@ -862,6 +872,13 @@ code {
   border-bottom: 1px solid var(--line-light);
 }
 
+.skills-scope-note {
+  margin-top: 16px;
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
 /* ==========================================================================
    AI & Automation 섹션 (문서형 구조)
    ========================================================================== */
@@ -998,7 +1015,7 @@ code {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 36px;
-  padding: 28px 0;
+  padding: 32px 0;
   border-bottom: 1px solid var(--line-light);
 }
 
@@ -1010,12 +1027,26 @@ code {
   margin-bottom: 12px;
 }
 
+.project-thumb-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
 .project-thumb {
   margin: 0;
   border: 1px solid var(--line-light);
   border-radius: var(--radius-sm);
   overflow: hidden;
   background-color: var(--bg-subtle);
+  transition: border-color var(--transition-fast);
+}
+
+.project-thumb-btn:hover .project-thumb {
+  border-color: var(--brand-blue);
 }
 
 .project-thumb img {
@@ -1024,29 +1055,100 @@ code {
   display: block;
 }
 
+.project-thumb-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brand-blue);
+}
+
+.project-links-stack {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-links-heading {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.project-link-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: color var(--transition-fast);
+}
+
+.project-link-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.project-link-url {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  word-break: break-all;
+  line-height: 1.45;
+}
+
+.project-link-item:hover .project-link-url {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .project-title {
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-weight: 800;
   color: var(--text-primary);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .project-summary {
   font-size: 0.94rem;
   color: var(--text-secondary);
-  line-height: 1.68;
-  margin-bottom: 16px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* 사용자 수행 역할 강조 영역 (적용 기술과 시각적으로 명확히 구분) */
+.project-role-surface {
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--line-muted);
+  border-bottom: 1px solid var(--line-light);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.project-two-col-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
 }
 
 .project-inline-block {
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .project-sub-heading {
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--brand-blue);
-  margin-bottom: 5px;
+  margin-bottom: 7px;
 }
 
 .project-sub-text {
@@ -1055,8 +1157,81 @@ code {
   line-height: 1.66;
 }
 
+.project-system-block {
+  padding-top: 14px;
+  border-top: 1px solid var(--line-light);
+}
+
+.project-arch-flow {
+  margin-top: 12px;
+}
+
+.project-highlights-wrap {
+  margin-top: 12px;
+}
+
+.project-mini-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.project-tech-box {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-light);
+}
+
+.project-tech-list {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.project-tech-note {
+  margin-top: 4px;
+  font-size: 0.79rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.project-trouble-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-trouble-item {
+  padding-top: 10px;
+  border-top: 1px solid var(--line-light);
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+.project-trouble-item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.project-trouble-issue {
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.project-trouble-detail {
+  color: var(--text-secondary);
+}
+
+.project-trouble-res,
+.troubleshooting-result {
+  color: var(--text-primary);
+}
+
 .project-actions {
-  margin-top: 16px;
+  margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -1412,7 +1587,8 @@ code {
     gap: 6px;
   }
 
-  .career-scope-list {
+  .career-scope-list,
+  .project-two-col-list {
     grid-template-columns: 1fr;
     gap: 6px;
   }
