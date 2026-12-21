@@ -94,6 +94,13 @@ export interface UiDictionary {
     demoModalBtn: string;
     githubModalBtn: string;
     closeModalAria: string;
+    clickToEnlarge: string;
+    enlargeImageAria: string;
+    closeLightboxAria: string;
+    prevScreenAria: string;
+    nextScreenAria: string;
+    zoomInLabel: string;
+    zoomOutLabel: string;
   };
   manufacturing: {
     eyebrow: string;
@@ -217,6 +224,13 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       demoModalBtn: '라이브 서비스 열기',
       githubModalBtn: 'GitHub 저장소',
       closeModalAria: '프로젝트 상세 창 닫기',
+      clickToEnlarge: '클릭하여 확대 보기',
+      enlargeImageAria: '화면 확대 보기',
+      closeLightboxAria: '확대 화면 닫기',
+      prevScreenAria: '이전 화면',
+      nextScreenAria: '다음 화면',
+      zoomInLabel: '원본 크기',
+      zoomOutLabel: '화면에 맞춤',
     },
     manufacturing: {
       eyebrow: 'Manufacturing Experience',
@@ -338,6 +352,13 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       demoModalBtn: 'Open Live Service',
       githubModalBtn: 'GitHub Repository',
       closeModalAria: 'Close project details',
+      clickToEnlarge: 'Click to enlarge',
+      enlargeImageAria: 'Enlarge screenshot',
+      closeLightboxAria: 'Close enlarged image',
+      prevScreenAria: 'Previous screen',
+      nextScreenAria: 'Next screen',
+      zoomInLabel: 'Actual Size',
+      zoomOutLabel: 'Fit Screen',
     },
     manufacturing: {
       eyebrow: 'Manufacturing Experience',
@@ -459,6 +480,13 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       demoModalBtn: 'ライブサービスを開く',
       githubModalBtn: 'GitHubリポジトリ',
       closeModalAria: 'プロジェクト詳細を閉じる',
+      clickToEnlarge: 'クリックで拡大表示',
+      enlargeImageAria: '画面を拡大表示',
+      closeLightboxAria: '拡大表示を閉じる',
+      prevScreenAria: '前の画面',
+      nextScreenAria: '次の画面',
+      zoomInLabel: '原寸表示',
+      zoomOutLabel: '画面に合わせる',
     },
     manufacturing: {
       eyebrow: 'Manufacturing Experience',

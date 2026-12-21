@@ -1,7 +1,174 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ExternalLink, Globe, Images, X } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Globe,
+  Images,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import type { ProjectItem } from '../types/portfolio';
+import type { ProjectItem, ProjectScreenshot } from '../types/portfolio';
+
+/**
+ * 프로젝트 구현 화면 확대 보기 라이트박스
+ * - 텍스트·표·대화 UI가 많은 화면을 크게 읽을 수 있도록 화면 맞춤 / 원본 크기 전환 및 좌·우 탐색을 제공합니다.
+ */
+function ScreenshotLightbox({
+  projectTitle,
+  screenshots,
+  activeIndex,
+  onSelectIndex,
+  onClose,
+}: {
+  projectTitle: string;
+  screenshots: ProjectScreenshot[];
+  activeIndex: number;
+  onSelectIndex: (index: number) => void;
+  onClose: () => void;
+}) {
+  const { ui } = useLanguage();
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  const total = screenshots.length;
+  const safeIndex = Math.max(0, Math.min(activeIndex, total - 1));
+  const current = screenshots[safeIndex];
+
+  useEffect(() => {
+    setIsZoomed(false);
+  }, [safeIndex]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        onClose();
+      } else if (total > 1 && e.key === 'ArrowLeft') {
+        e.preventDefault();
+        onSelectIndex((safeIndex - 1 + total) % total);
+      } else if (total > 1 && e.key === 'ArrowRight') {
+        e.preventDefault();
+        onSelectIndex((safeIndex + 1) % total);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [onClose, onSelectIndex, safeIndex, total]);
+
+  if (!current) return null;
+
+  const goPrev = () => onSelectIndex((safeIndex - 1 + total) % total);
+  const goNext = () => onSelectIndex((safeIndex + 1) % total);
+
+  return (
+    <div
+      className="lightbox-backdrop no-print"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${projectTitle} ${ui.projects.screenshotsHeading}`}
+      onClick={onClose}
+    >
+      <div className="lightbox-shell" onClick={(e) => e.stopPropagation()}>
+        <div className="lightbox-topbar">
+          <div className="lightbox-meta">
+            <span className="lightbox-title">{projectTitle}</span>
+            <span className="lightbox-counter">
+              {safeIndex + 1} / {total}
+            </span>
+          </div>
+          <div className="lightbox-controls">
+            <button
+              type="button"
+              className="lightbox-btn"
+              onClick={() => setIsZoomed((prev) => !prev)}
+            >
+              {isZoomed ? (
+                <>
+                  <ZoomOut size={15} aria-hidden="true" />
+                  <span>{ui.projects.zoomOutLabel}</span>
+                </>
+              ) : (
+                <>
+                  <ZoomIn size={15} aria-hidden="true" />
+                  <span>{ui.projects.zoomInLabel}</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              className="lightbox-icon-btn"
+              onClick={onClose}
+              aria-label={ui.projects.closeLightboxAria}
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="lightbox-stage-wrap">
+          {total > 1 && (
+            <button
+              type="button"
+              className="lightbox-nav lightbox-nav--prev"
+              onClick={goPrev}
+              aria-label={ui.projects.prevScreenAria}
+            >
+              <ChevronLeft size={22} aria-hidden="true" />
+            </button>
+          )}
+
+          <div
+            className={isZoomed ? 'lightbox-stage is-zoomed' : 'lightbox-stage'}
+            onClick={() => setIsZoomed((prev) => !prev)}
+          >
+            <img
+              src={current.src}
+              alt={current.alt}
+              className={isZoomed ? 'lightbox-img is-zoomed' : 'lightbox-img'}
+            />
+          </div>
+
+          {total > 1 && (
+            <button
+              type="button"
+              className="lightbox-nav lightbox-nav--next"
+              onClick={goNext}
+              aria-label={ui.projects.nextScreenAria}
+            >
+              <ChevronRight size={22} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <div className="lightbox-footer">
+          {current.caption && <p className="lightbox-caption">{current.caption}</p>}
+          {total > 1 && (
+            <div className="lightbox-thumbs" role="tablist" aria-label={ui.projects.screenshotsHeading}>
+              {screenshots.map((shot, idx) => (
+                <button
+                  key={shot.src}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === safeIndex}
+                  aria-label={`${idx + 1}. ${shot.alt}`}
+                  className={
+                    idx === safeIndex ? 'lightbox-thumb is-active' : 'lightbox-thumb'
+                  }
+                  onClick={() => onSelectIndex(idx)}
+                >
+                  <img src={shot.src} alt="" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /**
  * 개인 프로젝트 상세 보기 모달 (구현 화면 갤러리 및 전체 6단 구조 확인)
@@ -9,19 +176,23 @@ import type { ProjectItem } from '../types/portfolio';
 function ProjectDetailModal({
   project,
   onClose,
+  onOpenLightbox,
+  isLightboxOpen,
 }: {
   project: ProjectItem;
   onClose: () => void;
+  onOpenLightbox: (index: number) => void;
+  isLightboxOpen: boolean;
 }) {
   const { ui } = useLanguage();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !isLightboxOpen) onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [onClose, isLightboxOpen]);
 
   return (
     <div
@@ -146,14 +317,29 @@ function ProjectDetailModal({
           </div>
         </div>
 
-        {/* 구현 화면 갤러리 */}
+        {/* 구현 화면 갤러리 (클릭 시 확대 라이트박스 실행) */}
         {project.screenshots.length > 0 && (
           <div className="modal-section">
-            <h4 className="modal-section-title">{ui.projects.screenshotsHeading}</h4>
+            <div className="screenshot-section-head">
+              <h4 className="modal-section-title" style={{ marginBottom: 0 }}>
+                {ui.projects.screenshotsHeading}
+              </h4>
+              <span className="screenshot-hint">{ui.projects.clickToEnlarge}</span>
+            </div>
             <div className="screenshot-grid">
-              {project.screenshots.map((shot) => (
+              {project.screenshots.map((shot, idx) => (
                 <figure key={shot.src} className="screenshot-figure">
-                  <img src={shot.src} alt={shot.alt} />
+                  <button
+                    type="button"
+                    className="screenshot-trigger"
+                    onClick={() => onOpenLightbox(idx)}
+                    aria-label={`${shot.alt} - ${ui.projects.enlargeImageAria}`}
+                  >
+                    <img src={shot.src} alt={shot.alt} />
+                    <span className="screenshot-zoom-badge" aria-hidden="true">
+                      <ZoomIn size={14} />
+                    </span>
+                  </button>
                   {shot.caption && <figcaption>{shot.caption}</figcaption>}
                 </figure>
               ))}
@@ -218,6 +404,19 @@ function ProjectDetailModal({
 export function ProjectsSection() {
   const { ui, data } = useLanguage();
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    projectId: string;
+    index: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!selectedProjectId && !lightboxState) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedProjectId, lightboxState]);
 
   if (data.projects.length === 0) {
     return null;
@@ -225,6 +424,10 @@ export function ProjectsSection() {
 
   const selectedProject = selectedProjectId
     ? data.projects.find((p) => p.id === selectedProjectId) ?? null
+    : null;
+
+  const lightboxProject = lightboxState
+    ? data.projects.find((p) => p.id === lightboxState.projectId) ?? null
     : null;
 
   return (
@@ -255,11 +458,14 @@ export function ProjectsSection() {
                     <button
                       type="button"
                       className="project-thumb-btn"
-                      onClick={() => setSelectedProjectId(project.id)}
-                      aria-label={`${project.title} ${ui.projects.screenshotsHeading}`}
+                      onClick={() => setLightboxState({ projectId: project.id, index: 0 })}
+                      aria-label={`${project.title} ${ui.projects.enlargeImageAria}`}
                     >
                       <figure className="project-thumb">
                         <img src={coverShot.src} alt={coverShot.alt} loading="lazy" />
+                        <span className="screenshot-zoom-badge no-print" aria-hidden="true">
+                          <ZoomIn size={14} />
+                        </span>
                       </figure>
                       {project.screenshots.length > 1 && (
                         <span className="project-thumb-count no-print">
@@ -497,6 +703,22 @@ export function ProjectsSection() {
         <ProjectDetailModal
           project={selectedProject}
           onClose={() => setSelectedProjectId(null)}
+          onOpenLightbox={(index) =>
+            setLightboxState({ projectId: selectedProject.id, index })
+          }
+          isLightboxOpen={Boolean(lightboxState)}
+        />
+      )}
+
+      {lightboxProject && lightboxState && (
+        <ScreenshotLightbox
+          projectTitle={lightboxProject.title}
+          screenshots={lightboxProject.screenshots}
+          activeIndex={lightboxState.index}
+          onSelectIndex={(index) =>
+            setLightboxState({ projectId: lightboxProject.id, index })
+          }
+          onClose={() => setLightboxState(null)}
         />
       )}
     </section>
