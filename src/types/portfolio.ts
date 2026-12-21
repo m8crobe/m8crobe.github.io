@@ -143,13 +143,32 @@ export interface ProjectSystemConfig {
   techNote: string;
 }
 
+/** 프로젝트 내 AI 챗봇 멀티턴 대화 사례 항목 */
+export interface ProjectDialogueTurn {
+  question: string;
+  answer: string;
+  routeBadge?: string;
+}
+
+/** 프로젝트 대표 AI 대화 분석 사례 블록 (선택) */
+export interface ProjectDialogueCase {
+  title: string;
+  subtitle?: string;
+  turns: ProjectDialogueTurn[];
+  takeaway: string;
+}
+
 /** 개인 프로젝트 항목 (데이터 추가 시 Projects 섹션 자동 표시) */
 export interface ProjectItem {
   id: string;
   title: string;
   period: string;
+  /** 대표 핵심 문구 (선택) */
+  tagline?: string;
   /** 1. 프로젝트 소개 */
   summary: string;
+  /** 대표 AI 챗봇 대화 분석 사례 (선택) */
+  spotlightDialogue?: ProjectDialogueCase;
   /** 2. 사용자 수행 역할 */
   userRoles: string[];
   /** 3. 주요 구현 기능 */

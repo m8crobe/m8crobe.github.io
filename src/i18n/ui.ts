@@ -177,7 +177,7 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       filterProject: '개인 프로젝트 활용',
       filterLearning: '개인 학습',
       projectTechNotice:
-        '※ 개인 프로젝트에 적용된 Next.js, React, TypeScript, Vite, PostgreSQL, Python, WebGL 2, Canvas 2D, Playwright 등의 기술은 보유 기술 목록에 일괄 포함하지 않고, 아래 각 개인 프로젝트 항목의 ‘프로젝트 적용 기술(생성형 AI 활용 구현 포함)’에 구분 표기했습니다.',
+        '※ 개인 프로젝트에 적용된 Spring AI, Spring Boot, Next.js, React, TypeScript, PostgreSQL, Python, Docker Compose, WebGL 2, Playwright 등의 기술은 보유 기술 목록에 일괄 포함하지 않고, 아래 각 개인 프로젝트 항목의 ‘프로젝트 적용 기술(생성형 AI 활용 구현 포함)’에 구분 표기했습니다.',
       usageDesc: {
         work: '기업 업무 시스템 개발 실무 프로젝트에서 사용한 기술',
         project: '업무 개선 도구 제작, 개인 프로젝트 및 클라우드 배포에 활용한 기술',
@@ -298,7 +298,7 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       filterProject: 'Personal Projects',
       filterLearning: 'Learning',
       projectTechNotice:
-        'Note: Technologies applied in personal projects (Next.js, React, TypeScript, Vite, PostgreSQL, Python, WebGL 2, Canvas 2D, Playwright, etc.) are separated from core skills above and listed under each project’s "Applied Project Technologies" (including AI-assisted components).',
+        'Note: Technologies applied in personal projects (Spring AI, Spring Boot, Next.js, React, TypeScript, PostgreSQL, Python, Docker Compose, WebGL 2, Playwright, etc.) are separated from core skills above and listed under each project’s "Applied Project Technologies" (including AI-assisted components).',
       usageDesc: {
         work: 'Used in production enterprise SI projects',
         project: 'Used in productivity tools, personal projects, and cloud deployment',
@@ -419,7 +419,7 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       filterProject: '個人開発活用',
       filterLearning: '個人学習',
       projectTechNotice:
-        '※ 個人プロジェクトに適用された Next.js、React、TypeScript、Vite、PostgreSQL、Python、WebGL 2、Canvas 2D、Playwright 等の技術は保有スキル一覧へ一括計上せず、各プロジェクト内の「プロジェクト適用技術（生成AIによる選定・実装を含む）」として区分表記しています。',
+        '※ 個人プロジェクトに適用された Spring AI、Spring Boot、Next.js、React、TypeScript、PostgreSQL、Python、Docker Compose、WebGL 2、Playwright 等の技術は保有スキル一覧へ一括計上せず、各プロジェクト内の「プロジェクト適用技術（生成AIによる選定・実装を含む）」として区分表記しています。',
       usageDesc: {
         work: '企業向けSI実務プロジェクトで使用した技術',
         project: '業務改善ツール・個人Webサービスおよび公開環境で活用した技術',

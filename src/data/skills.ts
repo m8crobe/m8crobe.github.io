@@ -129,6 +129,7 @@ export const skillCategories: SkillCategory[] = [
     title: 'Cloud & Deployment',
     subtitle: '개인 웹서비스 배포 및 클라우드 호스팅 활용 (계정 연결 및 AI 활용 환경 구성)',
     skills: [
+      { name: 'AWS EC2', usage: 'project' },
       { name: 'AWS Amplify', usage: 'project' },
       { name: 'GitHub Pages', usage: 'project' },
       { name: 'GitHub Actions', usage: 'project' },

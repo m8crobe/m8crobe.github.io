@@ -52,8 +52,43 @@ function ProjectDetailModal({
         {/* 1. 프로젝트 소개 */}
         <div className="modal-section">
           <h4 className="modal-section-title">{ui.projects.summaryHeading}</h4>
+          {project.tagline && <p className="project-tagline">{project.tagline}</p>}
           <p className="modal-text">{project.summary}</p>
         </div>
+
+        {/* 대표 AI 대화 분석 사례 (선택) */}
+        {project.spotlightDialogue && (
+          <div className="modal-section project-dialogue-box">
+            <div className="project-dialogue-head">
+              <h4 className="modal-section-title" style={{ marginBottom: 0 }}>
+                {project.spotlightDialogue.title}
+              </h4>
+              {project.spotlightDialogue.subtitle && (
+                <span className="project-dialogue-sub">{project.spotlightDialogue.subtitle}</span>
+              )}
+            </div>
+            <div className="project-dialogue-turns">
+              {project.spotlightDialogue.turns.map((turn, idx) => (
+                <div key={idx} className="project-dialogue-turn">
+                  <div className="project-dialogue-q">
+                    <span className="project-dialogue-badge project-dialogue-badge--q">Q{idx + 1}</span>
+                    <div className="project-dialogue-q-main">
+                      <span>{turn.question}</span>
+                      {turn.routeBadge && (
+                        <span className="project-dialogue-route">{turn.routeBadge}</span>
+                      )}
+                    </div>
+                  </div>
+                  <div className="project-dialogue-a">
+                    <span className="project-dialogue-badge project-dialogue-badge--a">AI</span>
+                    <span>{turn.answer}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="project-dialogue-takeaway">{project.spotlightDialogue.takeaway}</p>
+          </div>
+        )}
 
         {/* 2. 사용자 수행 역할 */}
         <div className="modal-section project-role-surface">
@@ -207,7 +242,12 @@ export function ProjectsSection() {
           {data.projects.map((project) => {
             const coverShot = project.screenshots[0];
             return (
-              <article key={project.id} className="project-row">
+              <article
+                key={project.id}
+                className={
+                  project.spotlightDialogue ? 'project-row project-row--has-dialogue' : 'project-row'
+                }
+              >
                 <div className="project-meta-col">
                   <div className="project-period">{project.period}</div>
 
@@ -277,7 +317,50 @@ export function ProjectsSection() {
                   <h3 className="project-title">{project.title}</h3>
 
                   {/* 1. 프로젝트 소개 */}
+                  {project.tagline && <p className="project-tagline">{project.tagline}</p>}
                   <p className="project-summary">{project.summary}</p>
+
+                  {/* 대표 AI 대화 분석 사례 (선택: AI 챗봇 프로젝트 핵심 강조) */}
+                  {project.spotlightDialogue && (
+                    <div className="project-dialogue-box">
+                      <div className="project-dialogue-head">
+                        <div className="project-sub-heading" style={{ marginBottom: 0 }}>
+                          {project.spotlightDialogue.title}
+                        </div>
+                        {project.spotlightDialogue.subtitle && (
+                          <span className="project-dialogue-sub">
+                            {project.spotlightDialogue.subtitle}
+                          </span>
+                        )}
+                      </div>
+                      <div className="project-dialogue-turns">
+                        {project.spotlightDialogue.turns.map((turn, idx) => (
+                          <div key={idx} className="project-dialogue-turn">
+                            <div className="project-dialogue-q">
+                              <span className="project-dialogue-badge project-dialogue-badge--q">
+                                Q{idx + 1}
+                              </span>
+                              <div className="project-dialogue-q-main">
+                                <span>{turn.question}</span>
+                                {turn.routeBadge && (
+                                  <span className="project-dialogue-route">{turn.routeBadge}</span>
+                                )}
+                              </div>
+                            </div>
+                            <div className="project-dialogue-a">
+                              <span className="project-dialogue-badge project-dialogue-badge--a">
+                                AI
+                              </span>
+                              <span>{turn.answer}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="project-dialogue-takeaway">
+                        {project.spotlightDialogue.takeaway}
+                      </p>
+                    </div>
+                  )}
 
                   {/* 2. 사용자 수행 역할 (적용 기술과 시각적 명확 구분) */}
                   <div className="project-role-surface">

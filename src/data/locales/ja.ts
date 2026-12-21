@@ -37,7 +37,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
       {
         label: 'クラウド・サービス公開',
         value: '生成AI活用Webサービスの構築・公開',
-        detail: 'AWS Amplify · GitHub Pages · GitHub Actions',
+        detail: 'AWS EC2 · AWS Amplify · GitHub Pages · GitHub Actions',
       },
     ],
     coreTechStack: [
@@ -61,7 +61,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
     leadParagraph:
       '2023年9月よりJavaベースの企業業務システムを開発してきました。BOM（Bill of Materials）・マスタデータ管理、購買システムコンバージョン、外部ERP連携など製造業を中心とした業務システム開発経験に加え、開発転向前に約3年間の製造現場実務経験を有しています。',
     secondaryParagraph:
-      '生成AIを活用した業務ツール開発や自動化にとどまらず、個人Webサービスの企画・実装・公開を経験し、AWS AmplifyやGitHub Pagesなどのクラウド・Webホスティングサービスを活用しながら技術領域を広げています。',
+      '生成AIを活用した業務ツール開発や自動化にとどまらず、AI業務分析チャットボットなどの個人Webサービスの企画・実装・公開を経験し、AWS EC2・AWS Amplify・GitHub Pagesを活用しながら技術領域を広げています。',
     points: [
       {
         id: 'backend-db-work',
@@ -85,7 +85,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
         id: 'ai-and-growth',
         title: '生成AIを活用した業務改善およびクラウド公開経験',
         description:
-          '引き継ぎ用HTMLツールやニュース収集自動化に加え、生成AIを活用した個人Webサービスの企画・実装・AWS Amplify／GitHub Pagesでの公開を経験し、製造IT・Engineering・DX/AX領域へ専門性を広げています。',
+          '引き継ぎ用HTMLツールやニュース収集自動化に加え、生成AIを活用したAI業務分析チャットボットなど個人Webサービスの企画・実装とAWS EC2／AWS Amplify／GitHub Pagesでの公開を経験し、製造IT・Engineering・DX/AX領域へ専門性を広げています。',
       },
     ],
   },
@@ -270,6 +270,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
       title: 'Cloud & Deployment',
       subtitle: '個人Webサービスの公開・クラウドホスティング活用（アカウント連携・AI活用設定）',
       skills: [
+        { name: 'AWS EC2', usage: 'project' },
         { name: 'AWS Amplify', usage: 'project' },
         { name: 'GitHub Pages', usage: 'project' },
         { name: 'GitHub Actions', usage: 'project' },
@@ -339,6 +340,135 @@ export const jaPortfolioData: PortfolioLocaleData = {
     ],
   },
   projects: [
+    {
+      id: 'hotelflow-ax',
+      title: 'HotelFlow AX — AI業務分析チャットボット搭載システム（AX）',
+      period: '2026.12',
+      tagline:
+        '「なぜ昨日より売上が下がったのか？」— ひとことの質問から始まるリアルタイム業務データ照会・比較・要因分析',
+      summary:
+        '複数画面を行き来してデータを比較・解釈する企業業務システムの負担を、自然言語対話で簡素化したAX（AI Transformation）事例です。リアルタイム稼働の25室仮想ホテル環境を構築し、AIチャットボットが予約・客室・決済・売上・清掃・スタッフデータを直接照会・比較・説明できるよう生成AIで実装し、AWS EC2へ公開しました。',
+      spotlightDialogue: {
+        title: 'AIチャットボット実マルチターン分析事例 — クリスマスイブ売上減少の要因追跡',
+        subtitle: '実サービス検証ログに基づく構成（現行指標名およびサーバー検証済みの増減額を反映）',
+        turns: [
+          {
+            question: '12月24日の売上',
+            answer:
+              '12月24日の純収納額は2,481,600ウォンです（総決済額3,035,600ウォン − 返金額554,000ウォン）。',
+            routeBadge: '期間統計の直接照会 · 104ms',
+          },
+          {
+            question: '前日と比較して',
+            answer:
+              '前日12月23日（4,743,000ウォン）より2,261,400ウォン（47.7%）減少しました。',
+            routeBadge: 'Gemini API · 文脈引き継ぎ',
+          },
+          {
+            question: 'なぜ？クリスマスイブなのに。',
+            answer:
+              '12月24日の客室稼働率は88%で前日（76%）より上昇しました。ただし宿泊日と決済日が異なるため、稼働率が高くても当日決済額は低く表れることがあります。',
+            routeBadge: 'Gemini API · 要因分析',
+          },
+        ],
+        takeaway:
+          '改善インサイト：実テストを通じて集計基準の違いが分析精度に直結することを発見し、宿泊日基準の客室売上と取引日基準の純収納額を分離してAIが両指標を区別し分析できるよう改善しました。',
+      },
+      userRoles: [
+        '業務システムの照会・分析課題の定義およびAXサービス企画',
+        'AIチャットボットとバックエンド業務ロジックの役割分担設定',
+        '実対話テストによる制約・指標定義課題の発見と改善依頼',
+        'APIコスト上限・フォールバック切替およびデータ隔離要件定義',
+        '生成AIを活用した反復実装・検証およびAWS EC2公開',
+      ],
+      features: [
+        'Spring AI Tool Callingによる12種の読み取り専用業務ツールで稼働率・予約・売上・清掃ボトルネック・チェックイン遅延リスク・Policy RAGをリアルタイム照会',
+        '文脈を引き継ぐマルチターン対話およびAI（意図把握・ツール選択・説明）とバックエンド（業務ルール・金額計算・権限制御）の役割分離',
+        '単純照会はサーバー直接応答（外部呼出0円）、複合分析はGemini API利用、並列リクエスト時の予算先取り精算と無料API・ルールフォールバック自動切替',
+        'ユーザー別独立サンドボックス隔離、プロンプトインジェクション・機密情報防御、ツール呼出監査ログおよび利用回数制限',
+        '7商品・25室・1年分の初期統計を備えた離散事象シミュレーション（DES）およびSSEによるリアルタイム画面更新',
+      ],
+      system: {
+        overview:
+          'Spring AI 1.1、Gemini API、Java 21・Spring Boot、React・TypeScript、PostgreSQL（Flyway）、AWS EC2・Docker Compose・Caddy基盤で生成AIを活用して実装・公開しました。バックエンド自動テスト176件、読み取り専用ツール12種、過去統計3,620件照合（不一致0件）、セキュリティ・隔離・コスト切替検証を通過しています。',
+        architectureSteps: [
+          '自然言語質問',
+          'サーバー直接 / Spring AI·Gemini',
+          '12種 Tool Calling',
+          '計算・権限・コスト制御',
+          'PostgreSQL・DES/SSE・EC2',
+        ],
+        technicalHighlights: [
+          'AI（自然言語理解・ツール選択・解説）とバックエンド（金額計算・統計集計・権限強制）の明確な責任分離',
+          'モデル別トークン・推定費用リアルタイム記録、予算超過防止の先取り精算、有料→無料API→ルールフォールバック多段切替',
+          '読み取り専用業務ツール12種、ユーザー別サンドボックス隔離、プロンプトインジェクション防御および監査ログ',
+          '検証結果：バックエンド自動テスト176件通過、過去仮想統計3,620件照合で不一致0件、ブラウザ統合テスト通過',
+        ],
+        techStack: [
+          'Spring AI 1.1',
+          'Gemini API',
+          'Java 21',
+          'Spring Boot',
+          'Spring Security',
+          'MyBatis',
+          'React',
+          'TypeScript',
+          'PostgreSQL',
+          'Flyway',
+          'SSE',
+          'AWS EC2',
+          'Docker Compose',
+          'Caddy',
+        ],
+        techNote:
+          '生成AIにより選定・実装された技術が含まれており、実務保有技術スタックとは明確に区分して表記しています。',
+      },
+      screenshots: [
+        {
+          src: './images/projects/hotelflow-chatbot.png',
+          alt: 'HotelFlow AX AI分析チャットボット対話画面',
+          caption: 'AI分析チャットボット — 自然言語QA、応答経路（リアルタイム照会・フォールバック）、応答時間・推定費用を表示',
+        },
+        {
+          src: './images/projects/hotelflow-dashboard.png',
+          alt: 'HotelFlow AX リアルタイム仮想ホテル運営ダッシュボード',
+          caption: 'リアルタイム運営状況 — 25室稼働率推移、客室状態分布、DES時間制御および下部AI質問バー',
+        },
+        {
+          src: './images/projects/hotelflow-usage.png',
+          alt: 'HotelFlow AX AI API状況およびコスト・フォールバック制御画面',
+          caption: 'AI API状況 — 月間予算切替基準、モデル単価同期、フォールバック制御および呼出履歴ログ',
+        },
+      ],
+      troubleshooting: [
+        {
+          issue:
+            '初期の厳格なサーバー側キーワード検査・出力形式制限により自然な後続質問が遮断され、表記揺れで結果が変わったり形式検証失敗で有料応答が破棄される課題',
+          aiApproach:
+            '生成AIを活用して明確な単純照会のみサーバー直接処理とし、多様な表現・複合質問はAIへ委任する一方、アクセス権限・金額計算・費用制限はサーバー強制へ再設計',
+          result:
+            '自然なマルチターン後続質問の応答性を改善し、不要なレポート生成や有料応答の破棄を抑えつつデータ信頼性と対話柔軟性を両立',
+        },
+        {
+          issue:
+            'クリスマスイブ（12月24日）に稼働率が88%へ上昇（前日76%）したにもかかわらず当日純収納額が47.7%減少し、売上解釈に混乱が生じた課題',
+          aiApproach:
+            '実テストで発見した集計基準の差異を定義し、生成AIを活用して宿泊日基準の客室売上と取引日基準の純収納額を分離（過去統計3,620件を照合検証）',
+          result:
+            'AIが両指標の違いを踏まえて要因説明できるよう改善し、実務AI適用には業務ドメインとデータ構造理解が不可欠であることを実証',
+        },
+        {
+          issue:
+            '外部公開体験時の並列リクエストによるAI API予算超過、プロンプトインジェクションおよびユーザー間データ混在のリスク',
+          aiApproach:
+            '生成AIを活用して予算先取り精算、有料→無料API→ルールフォールバック自動切替、ユーザー別サンドボックス・12種読み取り専用ツール・監査ログを適用',
+          result:
+            'セキュリティ・隔離・コスト切替検証およびバックエンド自動テスト176件を通過し、AWS EC2上で公開体験サービスを運用',
+        },
+      ],
+      demoUrl: 'https://hotelflow-ax.duckdns.org',
+      githubUrl: 'https://github.com/m8crobe/hotel-flow',
+    },
     {
       id: 'paint-mixer',
       title: 'Paint Mixer — 絵の具調合シミュレーター',

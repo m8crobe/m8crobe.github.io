@@ -37,7 +37,7 @@ export const enPortfolioData: PortfolioLocaleData = {
       {
         label: 'Cloud & Deployment',
         value: 'AI-Assisted Web Service Build & Deployment',
-        detail: 'AWS Amplify · GitHub Pages · GitHub Actions',
+        detail: 'AWS EC2 · AWS Amplify · GitHub Pages · GitHub Actions',
       },
     ],
     coreTechStack: [
@@ -61,7 +61,7 @@ export const enPortfolioData: PortfolioLocaleData = {
     leadParagraph:
       'Since September 2023, I have developed enterprise business systems in Java across manufacturing domains including BOM (Bill of Materials) and master data management, procurement system conversion, and external ERP integration, alongside approximately three years of prior manufacturing shop-floor experience.',
     secondaryParagraph:
-      'Beyond building internal workflow tools and automation with generative AI, I have planned, built, and deployed personal web services using cloud and web hosting platforms such as AWS Amplify and GitHub Pages as I expand my engineering capabilities.',
+      'Beyond building internal workflow tools and automation with generative AI, I have planned, built, and deployed personal web services—including an AI-powered operational analysis chatbot—using AWS EC2, AWS Amplify, and GitHub Pages as I expand my engineering capabilities.',
     points: [
       {
         id: 'backend-db-work',
@@ -85,7 +85,7 @@ export const enPortfolioData: PortfolioLocaleData = {
         id: 'ai-and-growth',
         title: 'Generative AI Workflow Improvement & Cloud Service Deployment',
         description:
-          'Built an internal handover HTML builder and automated news pipeline, and expanded into planning, iterating, and deploying personal web services via AWS Amplify and GitHub Pages while growing toward Manufacturing IT, Engineering, and DX/AX.',
+          'Built an internal handover HTML builder and automated news pipeline, and expanded into planning, iterating, and deploying personal web services (including an AI operational chatbot) via AWS EC2, AWS Amplify, and GitHub Pages while growing toward Manufacturing IT, Engineering, and DX/AX.',
       },
     ],
   },
@@ -270,6 +270,7 @@ export const enPortfolioData: PortfolioLocaleData = {
       title: 'Cloud & Deployment',
       subtitle: 'Personal web service hosting & deployment (direct account setup with AI-assisted configuration)',
       skills: [
+        { name: 'AWS EC2', usage: 'project' },
         { name: 'AWS Amplify', usage: 'project' },
         { name: 'GitHub Pages', usage: 'project' },
         { name: 'GitHub Actions', usage: 'project' },
@@ -339,6 +340,135 @@ export const enPortfolioData: PortfolioLocaleData = {
     ],
   },
   projects: [
+    {
+      id: 'hotelflow-ax',
+      title: 'HotelFlow AX — AI Operational Analysis Chatbot & Business System (AX)',
+      period: '2026.12',
+      tagline:
+        '“Why was revenue lower than yesterday?” — Real-time operational data inquiry, comparison, and root-cause analysis from a single sentence.',
+      summary:
+        'An AX (AI Transformation) case study exploring how natural-language dialogue can simplify enterprise workflows that normally require navigating multiple menus and manually cross-checking reports. Built a live 25-room virtual hotel simulator and used generative AI to implement an operational chatbot that queries, compares, and explains reservations, rooms, payments, revenue, housekeeping, and staff operations—deployed on AWS EC2.',
+      spotlightDialogue: {
+        title: 'Live Multi-Turn AI Chatbot Case — Christmas Eve Revenue Drop Analysis',
+        subtitle: 'Based on real service test logs (reflecting updated metric names and server-verified deltas)',
+        turns: [
+          {
+            question: 'Dec 24 revenue',
+            answer:
+              'Net collected amount on Dec 24 was 2,481,600 KRW (gross payments 3,035,600 KRW minus refunds 554,000 KRW).',
+            routeBadge: 'Direct Period Stats · 104 ms',
+          },
+          {
+            question: 'Compare with the previous day',
+            answer:
+              'Decreased by 2,261,400 KRW (47.7%) compared with Dec 23 (4,743,000 KRW).',
+            routeBadge: 'Gemini API · Multi-Turn Context',
+          },
+          {
+            question: 'Why? It’s Christmas Eve.',
+            answer:
+              'Occupancy on Dec 24 was 88%, higher than the prior day (76%). However, because stay dates and payment dates differ, same-day cash collection can be lower even when room utilization is high.',
+            routeBadge: 'Gemini API · Root-Cause Analysis',
+          },
+        ],
+        takeaway:
+          'Key Improvement: Real testing revealed that aggregation basis directly affects analysis accuracy. Separated stay-date room revenue from payment-date net collection so the AI distinguishes both metrics clearly.',
+      },
+      userRoles: [
+        'Defined enterprise lookup/analysis bottlenecks and planned the AX service scenario',
+        'Set role boundaries between the AI chatbot and backend business rules',
+        'Conducted live dialogue testing, uncovering chatbot rule limits and metric definition gaps to drive refinements',
+        'Defined AI API budget caps, free-tier/rule fallback policies, and per-user data isolation requirements',
+        'Iteratively built, verified, and deployed the service on AWS EC2 using generative AI',
+      ],
+      features: [
+        '12 read-only Spring AI Tool Calling functions for live occupancy, reservations, revenue, housekeeping bottlenecks, check-in delay risks, and Policy RAG',
+        'Context-preserving multi-turn dialogue with strict separation between AI (intent, tool choice, explanation) and backend (rules, exact math, access control)',
+        'Cost optimization: zero-cost server responses for simple lookups, Gemini API for complex analysis, concurrency-safe budget reservation/settlement, and automatic paid → free API → rule fallback',
+        'Per-user isolated virtual hotel sandboxes, prompt-injection & sensitive-data safeguards, tool audit logs, and per-user rate limits',
+        'Discrete Event Simulation (DES) with 7 room types, 25 rooms, 1-year baseline stats, crisis triggers, and live SSE dashboard updates',
+      ],
+      system: {
+        overview:
+          'Implemented and deployed via generative AI on Spring AI 1.1, Gemini API, Java 21 / Spring Boot, React / TypeScript, PostgreSQL (Flyway), and AWS EC2 with Docker Compose & Caddy. Verified with 176 passing backend automated tests, 12 read-only tools, 3,620 historical statistics parity checks (0 mismatches), and security/isolation/fallback tests.',
+        architectureSteps: [
+          'Natural-Language Query',
+          'Direct Server / Spring AI · Gemini',
+          '12 Read-Only Tool Calls',
+          'Backend Math · Auth · Cost Guard',
+          'PostgreSQL · DES/SSE · AWS EC2',
+        ],
+        technicalHighlights: [
+          'Strict AI vs. backend responsibility split: backend computes all monetary totals and enforces permissions while AI handles intent and explanation',
+          'Real-time token/cost tracking, budget reservation against concurrent spikes, model price sync, and multi-stage paid/free/rule fallback',
+          '12 read-only operational tools, per-user sandbox isolation, prompt-injection defense, and security audit logging',
+          'Verification: 176 backend automated tests passed, 3,620 historical stats matched with 0 discrepancies, and browser E2E checks passed',
+        ],
+        techStack: [
+          'Spring AI 1.1',
+          'Gemini API',
+          'Java 21',
+          'Spring Boot',
+          'Spring Security',
+          'MyBatis',
+          'React',
+          'TypeScript',
+          'PostgreSQL',
+          'Flyway',
+          'SSE',
+          'AWS EC2',
+          'Docker Compose',
+          'Caddy',
+        ],
+        techNote:
+          'Includes technologies selected and implemented via generative AI; separated from personal core enterprise SI skills.',
+      },
+      screenshots: [
+        {
+          src: './images/projects/hotelflow-chatbot.png',
+          alt: 'HotelFlow AX AI operational analysis chatbot view',
+          caption: 'AI Analysis Chatbot — natural-language Q&A showing response route, latency, and estimated cost',
+        },
+        {
+          src: './images/projects/hotelflow-dashboard.png',
+          alt: 'HotelFlow AX live virtual hotel operations dashboard',
+          caption: 'Live Operations Dashboard — 25-room occupancy trend, status donut, DES clock controls, and quick AI bar',
+        },
+        {
+          src: './images/projects/hotelflow-usage.png',
+          alt: 'HotelFlow AX AI API usage, budget cap, and fallback screen',
+          caption: 'AI API Status — monthly budget threshold, synced model pricing, fallback mode controls, and audit log',
+        },
+      ],
+      troubleshooting: [
+        {
+          issue:
+            'Strict server keyword checks and rigid output validation blocked natural follow-ups (e.g., short phrasing), made answers sensitive to spacing, and discarded paid LLM responses on schema mismatch',
+          aiApproach:
+            'Used generative AI to route only clear simple lookups directly in the server while delegating varied phrasing and complex questions to AI, keeping permissions, calculations, and cost limits enforced server-side',
+          result:
+            'Improved natural multi-turn follow-up handling and reduced discarded paid responses while preserving numerical reliability and conversational flexibility',
+        },
+        {
+          issue:
+            'On Christmas Eve (Dec 24), occupancy rose to 88% (from 76%), yet same-day net collection fell 47.7%, creating ambiguity in revenue analysis',
+          aiApproach:
+            'Identified the metric aggregation discrepancy during live tests and used generative AI to separate stay-date room revenue from payment-date net collection (verified across 3,620 historical records)',
+          result:
+            'Enabled the AI to distinguish stay-date vs. payment-date metrics cleanly, confirming that domain data modeling underpins accurate AI analysis',
+        },
+        {
+          issue:
+            'Risk of concurrent API budget overruns, prompt injection, and cross-user data leakage in a public interactive demo',
+          aiApproach:
+            'Used generative AI to add concurrency-safe budget reservation/settlement, automatic paid → free API → rule fallback, per-user sandboxes, 12 read-only tools, and audit logs',
+          result:
+            'Passed all 176 backend automated tests and security/isolation/fallback verification, running live as a public experience on AWS EC2',
+        },
+      ],
+      demoUrl: 'https://hotelflow-ax.duckdns.org',
+      githubUrl: 'https://github.com/m8crobe/hotel-flow',
+    },
     {
       id: 'paint-mixer',
       title: 'Paint Mixer — Paint Mixing Simulator',

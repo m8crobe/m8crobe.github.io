@@ -38,7 +38,7 @@ export const profileConfig: ProfileConfig = {
     {
       label: '클라우드 및 서비스 배포',
       value: '생성형 AI 활용 웹서비스 구축·배포',
-      detail: 'AWS Amplify · GitHub Pages · GitHub Actions',
+      detail: 'AWS EC2 · AWS Amplify · GitHub Pages · GitHub Actions',
     },
   ],
   coreTechStack: [

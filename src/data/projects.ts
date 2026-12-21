@@ -7,6 +7,135 @@ import type { ProjectItem } from '../types/portfolio';
  */
 export const projectsList: ProjectItem[] = [
   {
+    id: 'hotelflow-ax',
+    title: 'HotelFlow AX — AI 운영 분석 챗봇 기반 업무 시스템 (AX)',
+    period: '2026.12',
+    tagline:
+      '“왜 어제보다 매출이 줄었을까?” — 한 문장의 질문으로 시작하는 실시간 업무 데이터 조회·비교·원인 분석',
+    summary:
+      '여러 메뉴를 오가며 데이터를 비교·해석해야 하는 기업 업무 시스템의 불편함을 자연어 대화로 간소화한 AX(AI Transformation) 사례입니다. 실시간 25실 가상 호텔 환경을 구축하고, AI 챗봇이 예약·객실·결제·매출·청소·직원 데이터를 직접 조회·비교·설명하도록 생성형 AI로 구현해 AWS EC2에 배포했습니다.',
+    spotlightDialogue: {
+      title: 'AI 챗봇 실제 멀티턴 분석 사례 — 크리스마스이브 매출 하락 원인 추적',
+      subtitle: '실제 서비스 테스트 기록 기반 (현재 지표 명칭 및 서버 검증 증감액 반영)',
+      turns: [
+        {
+          question: '12월 24일 매출',
+          answer:
+            '12월 24일 순수납액은 2,481,600원입니다. 총결제액 3,035,600원, 환불액 554,000원입니다.',
+          routeBadge: '기간 통계 직접 조회 · 104ms',
+        },
+        {
+          question: '이전 날짜와 비교',
+          answer:
+            '전날인 12월 23일(4,743,000원) 대비 2,261,400원(47.7%) 감소했습니다.',
+          routeBadge: 'Gemini API · 멀티턴 맥락 유지',
+        },
+        {
+          question: '왜 그렇지? 크리스마스이브잖아.',
+          answer:
+            '12월 24일은 객실 점유율이 88%로 전날(76%)보다 높았습니다. 다만 숙박일과 결제일이 다르기 때문에 객실 이용률이 높더라도 당일 결제액은 낮게 나타날 수 있습니다.',
+          routeBadge: 'Gemini API · 원인 분석',
+        },
+      ],
+      takeaway:
+        '개선 인사이트: 이 테스트에서 집계 기준의 차이가 분석 정확도에 영향을 준다는 점을 발견해, 이후 숙박일 기준 객실 매출과 거래일 기준 순수납액을 분리하고 AI가 두 지표의 의미를 구분해 분석하도록 개선했습니다.',
+    },
+    userRoles: [
+      '업무 시스템 조회·분석 불편 정의 및 AX 서비스 기획',
+      'AI 챗봇과 백엔드 간 역할 분리 및 시나리오 설정',
+      '실제 대화 테스트로 챗봇 한계·집계 기준 오류 발견 및 개선 요청',
+      'AI API 비용 제한·무료 폴백 및 사용자별 데이터 격리 요구사항 정의',
+      '생성형 AI 활용 반복 구현·검증 및 AWS EC2 배포 진행',
+    ],
+    features: [
+      'Spring AI Tool Calling 기반 12종 읽기 전용 업무 도구로 객실·예약·매출·청소 병목·입실 지연 위험·운영 정책(Policy RAG) 실시간 조회',
+      '대화 맥락을 이어받는 멀티턴 질의 및 AI(의도 파악·도구 선택·설명)와 백엔드(업무 규칙·금액 계산·권한 검증)의 역할 분리',
+      '단순 조회 서버 직접 응답(외부 호출 0원), 복합 분석 Gemini API 호출, 비용 선점·정산 및 예산 소진 시 무료 API·규칙 폴백 자동 전환',
+      '사용자별 독립 가상 호텔 샌드박스 격리, 프롬프트 인젝션·민감정보 노출 방어, 도구 호출 감사 로그 및 호출량 제한',
+      '7종 상품·25실·1년치 가상 통계 기반 이산사건 시뮬레이션(DES) 및 SSE 실시간 운영 화면 갱신',
+    ],
+    system: {
+      overview:
+        'Spring AI 1.1, Gemini API, Java 21·Spring Boot, React·TypeScript, PostgreSQL(Flyway), AWS EC2·Docker Compose·Caddy 기반으로 생성형 AI를 활용해 구현·배포했습니다. 백엔드 자동화 테스트 176건, 12종 읽기 전용 도구, 과거 가상 통계 3,620건 대조(불일치 0건), 보안·격리·비용 전환 검증을 통과했습니다.',
+      architectureSteps: [
+        '자연어 질문 (멀티턴)',
+        '서버 직접 조회 / Spring AI·Gemini',
+        '12종 읽기 전용 Tool Calling',
+        '백엔드 계산·권한·비용 검증',
+        'PostgreSQL · DES/SSE · AWS EC2',
+      ],
+      technicalHighlights: [
+        'AI(자연어 이해·도구 선택·해석)와 백엔드(업무 규칙·금액 계산·통계 집계·권한 강제)의 명확한 책임 분리',
+        '모델별 토큰·예상 비용 실시간 기록, 동시 요청 예산 초과 방지 선점·정산 및 무료 API/규칙 폴백 다단계 전환',
+        '읽기 전용 업무 도구 12종, 사용자별 샌드박스 데이터 격리, 프롬프트 인젝션 방어 및 보안 감사 로그',
+        '검증 실적: 백엔드 자동화 테스트 176건 통과, 과거 가상 통계 3,620건 대조 불일치 0건, 브라우저 통합 테스트 통과',
+      ],
+      techStack: [
+        'Spring AI 1.1',
+        'Gemini API',
+        'Java 21',
+        'Spring Boot',
+        'Spring Security',
+        'MyBatis',
+        'React',
+        'TypeScript',
+        'PostgreSQL',
+        'Flyway',
+        'SSE',
+        'AWS EC2',
+        'Docker Compose',
+        'Caddy',
+      ],
+      techNote:
+        '생성형 AI를 통해 선정·구현된 기술이 포함되어 있으며, 지원자의 기업 실무 보유 기술 스택과 구분하여 표기합니다.',
+    },
+    screenshots: [
+      {
+        src: './images/projects/hotelflow-chatbot.png',
+        alt: 'HotelFlow AX AI 분석 챗봇 실시간 대화 화면',
+        caption: 'AI 분석 챗봇 — 자연어 질의응답, 응답 경로(실시간 조회·폴백), 소요 시간 및 추정 비용 투명 표시',
+      },
+      {
+        src: './images/projects/hotelflow-dashboard.png',
+        alt: 'HotelFlow AX 실시간 가상 호텔 운영 현황 대시보드',
+        caption: '실시간 가상 호텔 운영 현황 — 25실 점유율 추이, 객실 상태 분포, DES 시간 제어 및 하단 AI 질의창',
+      },
+      {
+        src: './images/projects/hotelflow-usage.png',
+        alt: 'HotelFlow AX AI API 현황 및 비용·폴백 제어 화면',
+        caption: 'AI API 현황 — 월간 예산 전환 기준, 모델 단가 동기화, 폴백/무료 전환 제어 및 호출 이력 추적',
+      },
+    ],
+    troubleshooting: [
+      {
+        issue:
+          '초기 엄격한 서버 키워드 검사·응답 형식 제한으로 “얼마냐고” 같은 자연스러운 후속 질문이 차단되고, 띄어쓰기·표현 차이에 따라 결과가 달라지거나 응답 검증 실패로 유료 답변이 폐기되던 문제',
+        aiApproach:
+          '생성형 AI를 활용해 명확한 단순 조회만 서버에서 직접 처리하고 복합·다양한 표현 해석은 AI에 위임하되, 데이터 접근 권한·금액 계산·비용 제한은 서버가 강제하도록 역할을 재정립',
+        result:
+          '자연스러운 멀티턴 후속 질의 응답률을 개선하고 불필요한 보고서 생성·유료 답변 폐기를 줄이며 데이터 신뢰성과 대화 유연성의 균형을 확보',
+      },
+      {
+        issue:
+          '크리스마스이브(12월 24일) 점유율이 88%로 전날(76%)보다 높았는데도 당일 순수납액이 47.7% 감소해 매출 해석에 혼선이 발생하던 문제',
+        aiApproach:
+          '실제 테스트에서 발견한 집계 기준 문제를 정의하고 생성형 AI를 활용해 숙박일 기준 객실 매출과 거래일 기준 순수납액을 분리·보완(과거 통계 3,620건 대조)',
+        result:
+          'AI가 두 지표의 차이를 구분해 원인을 설명하도록 개선했으며, 도메인 업무 규칙과 데이터 구조 이해가 AI 분석 품질의 핵심임을 검증',
+      },
+      {
+        issue:
+          '외부 체험 공개 시 동시 요청에 의한 AI API 예산 초과, 프롬프트 인젝션 및 사용자 간 가상 운영 데이터 혼선 위험',
+        aiApproach:
+          '생성형 AI를 활용해 비용 선점·정산, 유료→무료 API→규칙 폴백 자동 전환, 사용자별 독립 샌드박스·읽기 전용 도구 12종·감사 로그 구조를 적용',
+        result:
+          'AI 보안·격리·비용 전환 자동화 테스트와 백엔드 테스트 176건을 모두 통과한 상태로 AWS EC2 공개 체험 서비스 운영',
+      },
+    ],
+    demoUrl: 'https://hotelflow-ax.duckdns.org',
+    githubUrl: 'https://github.com/m8crobe/hotel-flow',
+  },
+  {
     id: 'paint-mixer',
     title: 'Paint Mixer — 물감 혼합 시뮬레이터',
     period: '2026.12',
