@@ -451,7 +451,7 @@ export const enPortfolioData: PortfolioLocaleData = {
         'Deploying the service using generative AI',
       ],
       features: [
-        'Directory of 50 fruit kinds and 175 varieties with 135 verified real photos',
+        'Directory of 50 fruit kinds and 175 varieties with 110 verified real photos (plus 2 labeled AI reference images)',
         'Variety characteristics, breeding lineage, and market price inquiry',
         'Search popularity sorting powered by Naver Search Ad API (175 varieties)',
         'Price unit conversion (standard pack, 100 g, 1 kg, per unit) and 90-day price trend graph',
@@ -473,8 +473,8 @@ export const enPortfolioData: PortfolioLocaleData = {
           'Relational database schema across 27 tables (Serverless PostgreSQL 17)',
           'Row-Level Security (RLS) restricting public access to read-only SELECT',
           'Restricted write API (/api/ingest) with Bearer authentication and JSON Schema validation',
-          'Idempotent UPSERT to prevent duplicate time-series records and SQL migration-based data transfer (12 migrations)',
-          'External API data collection/normalization and Preview/Production environment setup',
+          'Idempotent UPSERT to prevent duplicate time-series records and SQL migration-based data transfer (14 migrations)',
+          'External API data collection/normalization, daily Antigravity Cloud Automations, and Preview/Production setup',
         ],
         techStack: [
           'Next.js',
@@ -504,7 +504,7 @@ export const enPortfolioData: PortfolioLocaleData = {
         {
           src: './images/projects/fruit-archive-datalab.png',
           alt: 'Fruit Archive Data Lab live operations dashboard',
-          caption: 'Data Lab — live PostgreSQL 17 metrics (50 kinds, 175 varieties, 682 price records)',
+          caption: 'Data Lab — live PostgreSQL 17 metrics (50 kinds, 175 varieties, 110 real photos, 755 price/status records, 88% full success)',
         },
       ],
       troubleshooting: [
@@ -522,15 +522,15 @@ export const enPortfolioData: PortfolioLocaleData = {
           aiApproach:
             'Used generative AI to separate price types at the schema level and extend ingestion with date-keyed idempotent UPSERT logic',
           result:
-            'Stored 682 price records across 28 varieties (including 649 aT/KAMIS 90-day retail entries) without duplicates to power the 90-day trend chart',
+            'Stored 755 price/status records across 27 priced varieties (including 722 aT/KAMIS public retail entries) without duplicates to power the 90-day trend chart',
         },
         {
           issue:
             'Securing copyright-verified photos matching Korean-native varieties and migrating data cleanly from Preview to Production',
           aiApproach:
-            'Used generative AI to filter KOGL Type 1 sources with document metadata cross-checks and run a 12-migration SQL transfer workflow',
+            'Used generative AI to cross-check KOGL Type 1 and Wikimedia Commons metadata and run a 14-migration SQL transfer workflow',
           result:
-            'Curated 135 verified real photos (100% of Top 10 popular varieties) and deployed Production with exact data parity against Preview',
+            'Held back 28 uncertain photos, published 110 verified real photos (63%) plus 2 labeled AI reference images, and deployed Production with Preview parity',
         },
       ],
       demoUrl: 'https://fruit-archive.amplify.app/',

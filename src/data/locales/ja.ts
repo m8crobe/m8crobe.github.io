@@ -449,7 +449,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
         '生成AIを活用したサービス公開',
       ],
       features: [
-        '国内流通果物（50種）および詳細品種（175種）情報・実物写真（135種）の提供',
+        '国内流通果物（50種）および詳細品種（175種）情報・検証済み実物写真（110種、AI参考2種を別途明記）の提供',
         '品種ごとの特徴・育種系譜および市場相場情報の照会',
         'Naver Search Ad APIベースの外部検索人気度並び替え（175種）',
         '代表包装規格基準の価格表示、100g・1kg・1個あたり換算および90日相場推移グラフ',
@@ -471,8 +471,8 @@ export const jaPortfolioData: PortfolioLocaleData = {
           '27テーブル規模のリレーショナルデータベーススキーマ（Serverless PostgreSQL 17）',
           '全テーブルRLS（anon SELECT専用）によるデータアクセス権限制御',
           'Bearer認証およびJSON Schema検証を備えた制限書き込みAPI（/api/ingest）',
-          'データ重複を防ぐ冪等UPSERTおよびSQLマイグレーション（12種）によるデータ移行',
-          '外部APIデータ収集・加工およびPreview／Production環境構成',
+          'データ重複を防ぐ冪等UPSERTおよびSQLマイグレーション（14種）によるデータ移行',
+          '外部APIデータ収集・加工、1日周期Antigravity Cloud Automations連携およびPreview／Production環境構成',
         ],
         techStack: [
           'Next.js',
@@ -502,7 +502,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
         {
           src: './images/projects/fruit-archive-datalab.png',
           alt: 'Fruit Archive Data Lab リアルタイム運用状況',
-          caption: 'Data Lab — PostgreSQL 17リアルタイム集計指標（50種・175品種・682件相場）',
+          caption: 'Data Lab — PostgreSQL 17リアルタイム集計指標（50種・175品種・実写110種・価格記録755件・完全成功率88%）',
         },
       ],
       troubleshooting: [
@@ -520,15 +520,15 @@ export const jaPortfolioData: PortfolioLocaleData = {
           aiApproach:
             '生成AIを活用して価格種別をスキーマレベルで分離し、観測日基準の冪等UPSERT方式へ取り込みロジックを拡張',
           result:
-            '28品種682件（aT/KAMIS 90日小売価格649件含む）の相場記録を重複なく蓄積し、90日推移グラフを実装',
+            '相場記録27品種・累計755件（aT/KAMIS公共調査722件含む）を重複なく蓄積し、90日推移グラフを実装',
         },
         {
           issue:
             '韓国固有品種の著作権・実物一致写真の確保およびPreview環境からProduction環境へのデータ移行課題',
           aiApproach:
-            '生成AIを活用して公共ヌリ第1類型フィルタリング・文書メタデータ照合と12種のSQLマイグレーション移行手順を構成',
+            '生成AIを活用して公共ヌリ第1類型・Wikimedia Commonsメタデータ照合と14種のSQLマイグレーション移行手順を構成',
           result:
-            '実物写真135種（人気TOP 10は100%）を確保し、PreviewとProduction間のデータ一致状態で本番公開を完了',
+            '要確認28種の公開を保留し、検証済み実物写真110種（63%）と明記済みAI参考2種を公開、PreviewとProduction間のデータ一致状態で本番公開を完了',
         },
       ],
       demoUrl: 'https://fruit-archive.amplify.app/',

@@ -117,7 +117,7 @@ export const projectsList: ProjectItem[] = [
       '생성형 AI를 활용한 서비스 배포',
     ],
     features: [
-      '국내 유통 과일(50종) 및 세부 품종(175종) 정보·실물 사진(135종) 제공',
+      '국내 유통 과일(50종) 및 세부 품종(175종) 정보·검증 실물 사진(110종, AI 참고 2종 별도 표기) 제공',
       '품종별 특징·계보 및 시장 시세 정보 조회',
       '네이버 검색광고 API 기반 외부 검색 인기도 정렬(175종)',
       '과일 가격 단위 환산(대표 규격·100g·1kg·개당) 및 90일 시세 변동 그래프',
@@ -139,8 +139,8 @@ export const projectsList: ProjectItem[] = [
         '27개 테이블 규모의 관계형 데이터베이스 스키마(Serverless PostgreSQL 17)',
         '전 테이블 RLS(anon SELECT 전용) 기반 데이터 접근 권한 제한',
         'Bearer 인증 및 JSON Schema 검증을 거치는 제한 쓰기 API(/api/ingest)',
-        '데이터 중복 방지를 위한 멱등성 UPSERT 및 SQL 마이그레이션(12종) 기반 데이터 이관',
-        '외부 API 데이터 수집·가공 및 Preview·Production 환경 구성',
+        '데이터 중복 방지를 위한 멱등성 UPSERT 및 SQL 마이그레이션(14종) 기반 데이터 이관',
+        '외부 API 데이터 수집·가공, 1일 주기 Antigravity Cloud Automation 연동 및 Preview·Production 환경 구성',
       ],
       techStack: [
         'Next.js',
@@ -170,7 +170,7 @@ export const projectsList: ProjectItem[] = [
       {
         src: './images/projects/fruit-archive-datalab.png',
         alt: 'Fruit Archive Data Lab 실시간 운영 현황',
-        caption: 'Data Lab — PostgreSQL 17 실시간 집계 지표(50종·175품종·682건 시세) 및 자동화 이력',
+        caption: 'Data Lab — PostgreSQL 17 실시간 집계 지표(50종·175품종·실사 110종·가격 기록 755건·완전 성공률 88%) 및 자동화 이력',
       },
     ],
     troubleshooting: [
@@ -188,15 +188,15 @@ export const projectsList: ProjectItem[] = [
         aiApproach:
           '생성형 AI를 활용해 가격 유형(공공 평균가·실판매가)을 분리하고 관측일 기준 멱등성 UPSERT 방식으로 적재 로직을 확장',
         result:
-          '28종 품목 682건(aT/KAMIS 90일 소매가 649건 포함)의 시세 기록을 중복 없이 축적하고 90일 시세 변동 그래프 구현',
+          '시세 기록 품종 27종·누적 가격/상태 기록 755건(aT/KAMIS 공공 조사 722건 포함)을 중복 없이 축적하고 90일 시세 변동 그래프 구현',
       },
       {
         issue:
           '국내 고유 품종의 저작권·실물 일치 사진 확보 및 Preview에서 Production 환경으로의 데이터 이관 문제',
         aiApproach:
-          '생성형 AI를 활용해 공공누리 제1유형 출처 필터링·문서 메타데이터 교차 검증과 SQL 마이그레이션(12종) 기반 이관 절차를 구성',
+          '생성형 AI를 활용해 공공누리 제1유형·Wikimedia Commons 메타데이터 교차 검증과 SQL 마이그레이션(14종) 기반 이관 절차를 구성',
         result:
-          '실물 사진 135종(인기 TOP 10 100%)을 확보하고 Preview와 Production 환경 간 데이터 일치 상태로 서비스 배포',
+          '의심 사진 28종을 보류하고 검증 실물 사진 110종(63%)과 투명 표기 AI 참고 2종을 공개, Preview와 Production 간 데이터 일치 상태로 배포',
       },
     ],
     demoUrl: 'https://fruit-archive.amplify.app/',
