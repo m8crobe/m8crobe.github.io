@@ -33,8 +33,8 @@ function PortfolioContent() {
         <AboutSection />
         <CareerSection />
         <SkillsSection />
-        <AiAutomationSection />
         <ProjectsSection />
+        <AiAutomationSection />
         <ManufacturingSection />
         <EducationCertSection />
         <ContactSection />

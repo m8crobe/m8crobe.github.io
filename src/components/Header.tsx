@@ -30,12 +30,12 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
       { id: 'about', label: ui.nav.about },
       { id: 'career', label: ui.nav.career },
       { id: 'skills', label: ui.nav.skills },
-      { id: 'ai-automation', label: ui.nav.aiAutomation },
     ];
     if (data.projects.length > 0) {
       items.push({ id: 'projects', label: ui.nav.projects });
     }
     items.push(
+      { id: 'ai-automation', label: ui.nav.aiAutomation },
       { id: 'manufacturing', label: ui.nav.manufacturing },
       { id: 'education', label: ui.nav.education },
       { id: 'contact', label: ui.nav.contact }
