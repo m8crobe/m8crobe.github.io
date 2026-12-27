@@ -166,7 +166,7 @@ export const corePortfolioData: PortfolioLocaleData = {
       id: 'automotive-core-system',
       projectName: '국내 대형 완성차 제조기업(H사) 기업 업무 시스템 개편 및 개선',
       period: '2024.11 ~ 2026.10',
-      domain: '기준정보 · 사양 조합 · 외부 연계 (담당 영역 2명)',
+      domain: '기준정보 · 사양 조합 · 외부 연계',
       summary:
         '기준정보·상용차 상품정보·업무 오더 기능 개발, PL 협의, Oracle PL/SQL 공통 오류 검증 및 HTTPS 외부 ERP REST API 연동을 수행했습니다.',
       roleDetails: {
@@ -227,7 +227,7 @@ export const corePortfolioData: PortfolioLocaleData = {
       id: 'nonferrous-procurement-conversion',
       projectName: '국내 비철금속 제조기업(L사) 구매시스템 컨버전',
       period: '2024.04 ~ 2024.09',
-      domain: '구매 · 협력사 관리 시스템 컨버전 (약 6명)',
+      domain: '구매 · 협력사 관리 시스템 컨버전',
       summary:
         '엠로 솔루션 기반으로 결재, 단가계약, 협력사 입찰 참여 및 입찰 원가정보 관리 기능을 개발했습니다.',
       achievements: [
@@ -261,7 +261,7 @@ export const corePortfolioData: PortfolioLocaleData = {
       id: 'shipbuilding-ims-system',
       projectName: '국내 조선·엔지니어링 전문기업(H사) 사내 통합관리시스템 개발',
       period: '2023.11 ~ 2024.03',
-      domain: '사내 통합관리시스템 (약 5명)',
+      domain: '사내 통합관리시스템',
       summary: '사내 캘린더·일정관리 및 보건관리 업무 화면·기능을 개발했습니다.',
       responsibilities: ['사내 캘린더·일정관리 및 보건관리 업무 화면·기능 개발'],
       techTags: ['Java', 'Spring', 'JavaScript', 'SQL'],
