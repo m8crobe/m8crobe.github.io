@@ -620,7 +620,7 @@
   .skill-row {
     grid-template-columns: 190px minmax(0, 1fr) !important;
     gap: 18px !important;
-    padding: 9.5px 0 !important;
+    padding: 7.5px 0 !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
