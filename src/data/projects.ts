@@ -87,7 +87,7 @@ export const projectsList: ProjectItem[] = [
         'Caddy',
       ],
       techNote:
-        '생성형 AI를 통해 선정·구현된 기술이 포함되어 있으며, 지원자의 기업 실무 보유 기술 스택과 구분하여 표기합니다.',
+        '생성형 AI를 통해 선정·구현된 기술이 포함되어 있으며, 실무 보유 기술 스택과 구분하여 표기합니다.',
     },
     screenshots: [
       {
@@ -184,7 +184,7 @@ export const projectsList: ProjectItem[] = [
         'Codex',
       ],
       techNote:
-        '생성형 AI(Codex)를 통해 선정·구현된 기술이 포함되어 있으며, 지원자의 보유 기술 스택과 구분하여 표기합니다.',
+        '생성형 AI(Codex)를 통해 선정·구현된 기술이 포함되어 있으며, 보유 기술 스택과 구분하여 표기합니다.',
     },
     screenshots: [
       {
@@ -283,7 +283,7 @@ export const projectsList: ProjectItem[] = [
         'Antigravity',
       ],
       techNote:
-        '생성형 AI를 통해 선정·구현된 기술이 포함되어 있으며, 지원자의 보유 기술 스택과 구분하여 표기합니다.',
+        '생성형 AI를 통해 선정·구현된 기술이 포함되어 있으며, 보유 기술 스택과 구분하여 표기합니다.',
     },
     screenshots: [
       {

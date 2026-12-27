@@ -209,9 +209,9 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     projects: {
       eyebrow: 'Projects',
       title: '개인 프로젝트',
-      desc: '서비스 기획과 요구사항을 정의하고 생성형 AI를 활용해 구현·개선·배포한 개인 웹서비스입니다. 지원자가 수행한 역할과 프로젝트 적용 기술을 구분해 정리했습니다.',
+      desc: '서비스 기획과 요구사항을 정의하고 생성형 AI를 활용해 구현·개선·배포한 개인 웹서비스입니다. 직접 수행한 역할과 프로젝트 적용 기술을 구분해 정리했습니다.',
       summaryHeading: '프로젝트 소개',
-      userRoleHeading: '사용자 수행 역할',
+      userRoleHeading: '직접 수행한 역할',
       featuresHeading: '주요 구현 기능',
       systemHeading: '시스템 구성 및 적용 기술',
       appliedFeaturesLabel: '프로젝트에 적용된 주요 구성',
