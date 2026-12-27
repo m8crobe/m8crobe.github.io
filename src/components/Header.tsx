@@ -45,24 +45,50 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
 
   useEffect(() => {
     const sectionIds = ['home', ...navItems.map((item) => item.id)];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
+    let rafId: number | null = null;
+
+    const updateActiveSection = () => {
+      rafId = null;
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      const winHeight = window.innerHeight;
+
+      // 페이지 최하단 도달 시 마지막 섹션(연락처) 활성화
+      if (winHeight + scrollY >= docHeight - 24 && navItems.length > 0) {
+        setActiveSection(navItems[navItems.length - 1].id);
+        return;
+      }
+
+      // 고정 헤더 아래 기준선(약 120~160px)을 통과한 마지막 섹션을 활성 메뉴로 선택
+      const headerEl = document.querySelector<HTMLElement>('.site-header');
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 64;
+      const triggerY = Math.max(headerHeight + 48, Math.min(180, winHeight * 0.25));
+
+      let current = 'home';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          current = id;
         }
-      },
-      { rootMargin: '-20% 0px -65% 0px', threshold: [0.1, 0.35] }
-    );
+      }
+      setActiveSection(current);
+    };
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    const handleScrollOrResize = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateActiveSection);
+    };
 
-    return () => observer.disconnect();
+    updateActiveSection();
+    window.addEventListener('scroll', handleScrollOrResize, { passive: true });
+    window.addEventListener('resize', handleScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScrollOrResize);
+      window.removeEventListener('resize', handleScrollOrResize);
+    };
   }, [navItems]);
 
   return (
@@ -81,6 +107,7 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
               key={item.id}
               href={`#${item.id}`}
               className={`nav-link ${activeSection === item.id ? 'nav-link--active' : ''}`}
+              onClick={() => setActiveSection(item.id)}
             >
               {item.label}
             </a>
