@@ -4,10 +4,10 @@ import './styles/variables.css';
 import './styles/global.css';
 import './styles/print.css';
 import { App } from './App';
-import { corePortfolioData, coreUi } from './data/profiles/core';
+import { corePortfolioDataMap, coreUiMap } from './data/profiles/core-locales';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App customUi={coreUi} customData={corePortfolioData} showLangSwitcher={false} />
+    <App customUiMap={coreUiMap} customDataMap={corePortfolioDataMap} />
   </StrictMode>
 );

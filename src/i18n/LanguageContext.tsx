@@ -54,10 +54,10 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 interface LanguageProviderProps {
   children: ReactNode;
-  /** 분기 프로필용 UI 오버라이드 (미지정 시 기본 다국어 사용) */
-  customUi?: UiDictionary;
-  /** 분기 프로필용 데이터 오버라이드 (미지정 시 기본 다국어 사용) */
-  customData?: PortfolioLocaleData;
+  /** 분기 프로필용 다국어 UI 맵 오버라이드 (미지정 시 기본 다국어 사용) */
+  customUiMap?: Record<Language, UiDictionary>;
+  /** 분기 프로필용 다국어 데이터 맵 오버라이드 (미지정 시 기본 다국어 사용) */
+  customDataMap?: Record<Language, PortfolioLocaleData>;
   /** 상단 언어 전환 버튼 표시 여부 (기본 true) */
   showLangSwitcher?: boolean;
 }
@@ -65,47 +65,44 @@ interface LanguageProviderProps {
 /**
  * 다국어(한국어/영어/일본어) 전역 상태 공급자
  * - HTML lang 속성, 페이지 제목(document.title), localStorage를 자동 동기화합니다.
- * - customUi / customData 전달 시 특정 채용 분기 프로필(/core 등)로 동작합니다.
+ * - customUiMap / customDataMap 전달 시 특정 채용 분기 프로필(/core 등)의 전용 다국어 세트로 동작합니다.
  */
 export function LanguageProvider({
   children,
-  customUi,
-  customData,
+  customUiMap,
+  customDataMap,
   showLangSwitcher = true,
 }: LanguageProviderProps) {
-  const [lang, setLangState] = useState<Language>(customUi ? 'ko' : getInitialLanguage);
+  const [lang, setLangState] = useState<Language>(getInitialLanguage);
 
-  const setLang = useCallback(
-    (next: Language) => {
-      if (customUi && customData) return;
-      setLangState(next);
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // 무시
-      }
-    },
-    [customUi, customData]
-  );
+  const setLang = useCallback((next: Language) => {
+    setLangState(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // 무시
+    }
+  }, []);
 
-  const activeUi = customUi ?? uiDictionaries[lang];
-  const activeData = customData ?? localeDataMap[lang];
-  const activeLang: Language = customUi ? 'ko' : lang;
+  const uiMap = customUiMap ?? uiDictionaries;
+  const dataMap = customDataMap ?? localeDataMap;
+  const activeUi = uiMap[lang];
+  const activeData = dataMap[lang];
 
   useEffect(() => {
-    document.documentElement.setAttribute('lang', activeLang);
+    document.documentElement.setAttribute('lang', lang);
     document.title = activeUi.pageTitle;
-  }, [activeLang, activeUi.pageTitle]);
+  }, [lang, activeUi.pageTitle]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
-      lang: activeLang,
+      lang,
       setLang,
       ui: activeUi,
       data: activeData,
       showLangSwitcher,
     }),
-    [activeLang, setLang, activeUi, activeData, showLangSwitcher]
+    [lang, setLang, activeUi, activeData, showLangSwitcher]
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
