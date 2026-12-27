@@ -47,39 +47,65 @@ interface LanguageContextValue {
   setLang: (next: Language) => void;
   ui: UiDictionary;
   data: PortfolioLocaleData;
+  showLangSwitcher: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+interface LanguageProviderProps {
+  children: ReactNode;
+  /** 분기 프로필용 UI 오버라이드 (미지정 시 기본 다국어 사용) */
+  customUi?: UiDictionary;
+  /** 분기 프로필용 데이터 오버라이드 (미지정 시 기본 다국어 사용) */
+  customData?: PortfolioLocaleData;
+  /** 상단 언어 전환 버튼 표시 여부 (기본 true) */
+  showLangSwitcher?: boolean;
+}
+
 /**
  * 다국어(한국어/영어/일본어) 전역 상태 공급자
  * - HTML lang 속성, 페이지 제목(document.title), localStorage를 자동 동기화합니다.
+ * - customUi / customData 전달 시 특정 채용 분기 프로필(/core 등)로 동작합니다.
  */
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>(getInitialLanguage);
+export function LanguageProvider({
+  children,
+  customUi,
+  customData,
+  showLangSwitcher = true,
+}: LanguageProviderProps) {
+  const [lang, setLangState] = useState<Language>(customUi ? 'ko' : getInitialLanguage);
 
-  const setLang = useCallback((next: Language) => {
-    setLangState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // 무시
-    }
-  }, []);
+  const setLang = useCallback(
+    (next: Language) => {
+      if (customUi && customData) return;
+      setLangState(next);
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // 무시
+      }
+    },
+    [customUi, customData]
+  );
+
+  const activeUi = customUi ?? uiDictionaries[lang];
+  const activeData = customData ?? localeDataMap[lang];
+  const activeLang: Language = customUi ? 'ko' : lang;
 
   useEffect(() => {
-    document.documentElement.setAttribute('lang', lang);
-    document.title = uiDictionaries[lang].pageTitle;
-  }, [lang]);
+    document.documentElement.setAttribute('lang', activeLang);
+    document.title = activeUi.pageTitle;
+  }, [activeLang, activeUi.pageTitle]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({
-      lang,
+      lang: activeLang,
       setLang,
-      ui: uiDictionaries[lang],
-      data: localeDataMap[lang],
+      ui: activeUi,
+      data: activeData,
+      showLangSwitcher,
     }),
-    [lang, setLang]
+    [activeLang, setLang, activeUi, activeData, showLangSwitcher]
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

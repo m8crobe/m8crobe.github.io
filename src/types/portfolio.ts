@@ -27,6 +27,8 @@ export interface ProfileConfig {
   targetDomains: string[];
   /** 핵심 소개 문구 */
   headline: string;
+  /** 핵심 소개 보조 문구 (선택) */
+  subHeadline?: string;
   /** 첫 페이지 핵심 경력 요약 항목 */
   careerHighlights: {
     label: string;
@@ -63,6 +65,14 @@ export interface CareerRoleDetails {
   workflowSteps?: string[];
 }
 
+/** 경력 항목 내 핵심 성과 (문제 → 조치 → 결과 3줄 구조, 선택) */
+export interface CareerAchievement {
+  title: string;
+  problem: string;
+  action: string;
+  result: string;
+}
+
 /** 소프트웨어 개발 경력(Career) 항목 */
 export interface CareerItem {
   id: string;
@@ -71,6 +81,8 @@ export interface CareerItem {
   domain: string;
   summary: string;
   roleDetails?: CareerRoleDetails;
+  /** 핵심 성과 목록 (문제 → 조치 → 결과, 선택) */
+  achievements?: CareerAchievement[];
   responsibilities: string[];
   techTags: string[];
 }

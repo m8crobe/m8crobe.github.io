@@ -45,6 +45,10 @@ export interface UiDictionary {
     scopeLabel: string;
     workflowLabel: string;
     tasksLabel: string;
+    achievementsLabel?: string;
+    problemLabel?: string;
+    actionLabel?: string;
+    resultLabel?: string;
   };
   skills: {
     eyebrow: string;

@@ -21,7 +21,7 @@ const LANG_OPTIONS: { code: Language; label: string }[] = [
  * - 한국어(KO) · 영어(EN) · 일본어(JA) 전환, PDF 저장, 다크모드, 반응형 드로어를 제공합니다.
  */
 export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
-  const { lang, setLang, ui, data } = useLanguage();
+  const { lang, setLang, ui, data, showLangSwitcher } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
 
@@ -115,19 +115,21 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
         </nav>
 
         <div className="header-actions">
-          <div className="lang-switcher" role="group" aria-label={ui.header.languageAria}>
-            {LANG_OPTIONS.map((opt) => (
-              <button
-                key={opt.code}
-                type="button"
-                className={`lang-btn ${lang === opt.code ? 'is-active' : ''}`}
-                aria-pressed={lang === opt.code}
-                onClick={() => setLang(opt.code)}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+          {showLangSwitcher && (
+            <div className="lang-switcher" role="group" aria-label={ui.header.languageAria}>
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  className={`lang-btn ${lang === opt.code ? 'is-active' : ''}`}
+                  aria-pressed={lang === opt.code}
+                  onClick={() => setLang(opt.code)}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <button
             type="button"

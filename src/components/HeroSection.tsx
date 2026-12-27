@@ -12,6 +12,7 @@ export function HeroSection() {
     roleTitle,
     targetDomains,
     headline,
+    subHeadline,
     careerHighlights,
     coreTechStack,
     contact,
@@ -49,6 +50,7 @@ export function HeroSection() {
             )}
 
             <p className="hero-headline">{headline}</p>
+            {subHeadline && <p className="hero-subheadline">{subHeadline}</p>}
 
             <div className="hero-stack-block">
               <div className="hero-stack-label">{ui.hero.coreTechLabel}</div>

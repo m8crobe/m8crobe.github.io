@@ -490,6 +490,19 @@ code {
   margin-bottom: 28px;
 }
 
+.hero-headline:has(+ .hero-subheadline) {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.hero-subheadline {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
 .hero-stack-block {
   margin-bottom: 30px;
   padding-top: 18px;
@@ -733,6 +746,65 @@ code {
   font-weight: 700;
   color: var(--text-primary);
   margin-bottom: 8px;
+}
+
+/* 경력 핵심 성과 (문제 → 조치 → 결과 3줄 구조, 플랫 기업형) */
+.career-achievements {
+  margin-bottom: 18px;
+}
+
+.career-ach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-ach-item {
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--line-muted);
+  border-bottom: 1px solid var(--line-light);
+  padding: 12px 14px;
+}
+
+.career-ach-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.career-ach-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.career-ach-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.career-ach-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.career-ach-label--result {
+  color: var(--brand-blue);
+}
+
+.career-ach-text {
+  color: var(--text-secondary);
+}
+
+.career-ach-text--result {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 .flow-diagram--compact {

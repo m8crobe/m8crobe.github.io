@@ -476,6 +476,16 @@
     margin-bottom: 18px !important;
   }
 
+  .hero-headline:has(+ .hero-subheadline) {
+    margin-bottom: 6px !important;
+  }
+
+  .hero-subheadline {
+    font-size: 0.86rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 14px !important;
+  }
+
   .hero-stack-block {
     margin-bottom: 0 !important;
   }
@@ -534,6 +544,36 @@
 
   .career-tasks-label {
     margin-bottom: 4px !important;
+  }
+
+  .career-achievements {
+    margin-bottom: 8px !important;
+  }
+
+  .career-ach-list {
+    gap: 6px !important;
+  }
+
+  .career-ach-item {
+    padding: 6px 9px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .career-ach-title {
+    font-size: 0.84rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  .career-ach-row {
+    grid-template-columns: 38px minmax(0, 1fr) !important;
+    gap: 6px !important;
+    font-size: 0.8rem !important;
+    line-height: 1.38 !important;
+  }
+
+  .career-ach-label {
+    font-size: 0.74rem !important;
   }
 
   #career .flow-diagram--compact {

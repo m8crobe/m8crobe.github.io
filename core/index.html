@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>조나래 | Java · Spring · Oracle 백엔드 개발자</title>
+    <meta
+      name="description"
+      content="복잡한 업무 규칙과 데이터 정합성을 다루는 Java · Spring · Oracle 백엔드 개발자 포트폴리오입니다."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="조나래 | Java · Spring · Oracle 백엔드 개발자" />
+    <meta
+      property="og:description"
+      content="대규모 사양 조합 테이블 조회 성능 개선, 신·구 데이터 체계 병행 운영, 외부 시스템 보안 연계 및 개인 프로젝트를 정리한 포트폴리오입니다."
+    />
+    <meta name="theme-color" content="#0f2544" />
+
+    <!-- 파비콘 (SVG 인라인 데이터 URI: 별도 외부 의존성 없음) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2544'/%3E%3Cpath d='M18 44V20h7.5c6.8 0 11.2 4.3 11.2 12s-4.4 12-11.2 12H18zm6-5h1.5c3.4 0 5.3-2.3 5.3-7s-1.9-7-5.3-7H24v14z' fill='%23FFFFFF'/%3E%3Crect x='41' y='38' width='6' height='6' rx='1.5' fill='%233B82F6'/%3E%3C/svg%3E"
+    />
+
+    <!-- Pretendard 웹폰트 -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+
+    <!-- 초기 다크모드 깜빡임(FOUC) 방지 스크립트 -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/core-main.tsx"></script>
+  </body>
+</html>

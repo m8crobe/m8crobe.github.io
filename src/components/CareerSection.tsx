@@ -71,6 +71,43 @@ export function CareerSection() {
                   </div>
                 )}
 
+                {item.achievements && item.achievements.length > 0 && (
+                  <div className="career-achievements">
+                    <div className="career-tasks-label">
+                      {ui.career.achievementsLabel || '핵심 성과'}
+                    </div>
+                    <div className="career-ach-list">
+                      {item.achievements.map((ach) => (
+                        <div key={ach.title} className="career-ach-item">
+                          <div className="career-ach-title">{ach.title}</div>
+                          <dl className="career-ach-grid">
+                            <div className="career-ach-row">
+                              <dt className="career-ach-label">
+                                {ui.career.problemLabel || '문제'}
+                              </dt>
+                              <dd className="career-ach-text">{ach.problem}</dd>
+                            </div>
+                            <div className="career-ach-row">
+                              <dt className="career-ach-label">
+                                {ui.career.actionLabel || '조치'}
+                              </dt>
+                              <dd className="career-ach-text">{ach.action}</dd>
+                            </div>
+                            <div className="career-ach-row">
+                              <dt className="career-ach-label career-ach-label--result">
+                                {ui.career.resultLabel || '결과'}
+                              </dt>
+                              <dd className="career-ach-text career-ach-text--result">
+                                {ach.result}
+                              </dd>
+                            </div>
+                          </dl>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {item.roleDetails && <div className="career-tasks-label">{ui.career.tasksLabel}</div>}
                 <ul className="bullet-list">
                   {item.responsibilities.map((task) => (
