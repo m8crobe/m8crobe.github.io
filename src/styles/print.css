@@ -370,6 +370,41 @@
     line-height: 1.27 !important;
   }
 
+  /* 일본어(JA) 인쇄 시 줄바꿈이 다소 긴 HotelFlow AX가 PROJECTS 헤더와 한 페이지에 배치되도록 미세 조정 */
+  html[lang='ja'] #projects .section-desc {
+    font-size: 0.75rem !important;
+    line-height: 1.24 !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-summary,
+  html[lang='ja'] .project-row--has-dialogue .project-sub-text,
+  html[lang='ja'] .project-row--has-dialogue .bullet-list li {
+    font-size: 0.74rem !important;
+    line-height: 1.22 !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-dialogue-q,
+  html[lang='ja'] .project-row--has-dialogue .project-dialogue-a {
+    font-size: 0.72rem !important;
+    line-height: 1.22 !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-dialogue-takeaway,
+  html[lang='ja'] .project-row--has-dialogue .project-trouble-item {
+    font-size: 0.72rem !important;
+    line-height: 1.21 !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-role-surface,
+  html[lang='ja'] .project-row--has-dialogue .project-dialogue-box {
+    padding: 3px 6px !important;
+    margin-bottom: 2.5px !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-inline-block {
+    margin-bottom: 2.5px !important;
+  }
+
   .project-dialogue-route {
     font-size: 0.69rem !important;
   }
