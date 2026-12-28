@@ -500,6 +500,27 @@
     break-before: page;
     page-break-before: always;
     padding-top: 4px !important;
+    padding-bottom: 14px !important;
+  }
+
+  #education {
+    padding: 14px 0 !important;
+  }
+
+  #education .section-header,
+  #manufacturing .section-header,
+  #contact .section-header {
+    margin-bottom: 10px !important;
+  }
+
+  .clean-list-row {
+    padding: 9px 0 !important;
+  }
+
+  #contact {
+    padding: 14px 0 6px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
   .hero-grid {
