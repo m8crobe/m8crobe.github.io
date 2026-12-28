@@ -33,6 +33,11 @@ export const certificationList: CertificationItem[] = [
     category: '데이터베이스',
   },
   {
+    id: 'bis',
+    name: '경영정보시각화능력',
+    category: 'BI · 데이터 시각화',
+  },
+  {
     id: 'com1',
     name: '컴퓨터활용능력 1급',
     category: 'OA · 데이터 활용',

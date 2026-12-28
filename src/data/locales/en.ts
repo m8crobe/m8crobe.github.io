@@ -719,6 +719,11 @@ export const enPortfolioData: PortfolioLocaleData = {
       category: 'Database',
     },
     {
+      id: 'bis',
+      name: 'Business Intelligence Specialist',
+      category: 'BI · Data Visualization',
+    },
+    {
       id: 'com1',
       name: 'Computer Specialist in Spreadsheet & Database Level 1',
       category: 'Office · Data',

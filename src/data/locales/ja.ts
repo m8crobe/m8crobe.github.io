@@ -717,6 +717,11 @@ export const jaPortfolioData: PortfolioLocaleData = {
       category: 'データベース',
     },
     {
+      id: 'bis',
+      name: '経営情報視覚化能力（BIスペシャリスト）',
+      category: 'BI・データ可視化',
+    },
+    {
       id: 'com1',
       name: 'コンピュータ活用能力 1級',
       category: 'OA・データ活用',
