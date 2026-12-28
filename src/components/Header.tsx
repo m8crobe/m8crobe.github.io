@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Menu, Moon, Printer, Sun, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, FileText, FolderKanban, Menu, Moon, Printer, Sun, X } from 'lucide-react';
 import type { Theme } from '../hooks/useTheme';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { Language } from '../i18n/ui';
 
+export type PrintMode = 'full' | 'projects';
+
 interface HeaderProps {
   theme: Theme;
   onToggleTheme: () => void;
-  onPrintPdf: () => void;
+  onPrintPdf: (mode: PrintMode) => void;
 }
 
 const LANG_OPTIONS: { code: Language; label: string }[] = [
@@ -23,7 +25,32 @@ const LANG_OPTIONS: { code: Language; label: string }[] = [
 export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
   const { lang, setLang, ui, data, showLangSwitcher } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pdfMenuOpen, setPdfMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
+  const pdfMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!pdfMenuOpen) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (pdfMenuRef.current && !pdfMenuRef.current.contains(e.target as Node)) {
+        setPdfMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPdfMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [pdfMenuOpen]);
+
+  const handleSelectPrintMode = (mode: PrintMode) => {
+    setPdfMenuOpen(false);
+    onPrintPdf(mode);
+  };
 
   const navItems = useMemo(() => {
     const items = [
@@ -131,15 +158,54 @@ export function Header({ theme, onToggleTheme, onPrintPdf }: HeaderProps) {
             </div>
           )}
 
-          <button
-            type="button"
-            className="btn btn--navy btn--sm"
-            onClick={onPrintPdf}
-            aria-label={ui.header.savePdfAria}
+          <div
+            ref={pdfMenuRef}
+            className={`pdf-menu-wrap ${pdfMenuOpen ? 'is-open' : ''}`}
+            onMouseEnter={() => setPdfMenuOpen(true)}
+            onMouseLeave={() => setPdfMenuOpen(false)}
           >
-            <Printer size={15} aria-hidden="true" />
-            <span className="header-pdf-text">{ui.header.savePdf}</span>
-          </button>
+            <button
+              type="button"
+              className="btn btn--navy btn--sm pdf-menu-trigger"
+              onClick={() => setPdfMenuOpen((prev) => !prev)}
+              aria-haspopup="menu"
+              aria-expanded={pdfMenuOpen}
+              aria-label={ui.header.savePdfAria}
+            >
+              <Printer size={15} aria-hidden="true" />
+              <span className="header-pdf-text">{ui.header.savePdf}</span>
+              <ChevronDown size={13} className="pdf-menu-chevron" aria-hidden="true" />
+            </button>
+
+            <div className="pdf-dropdown-bridge" role="menu" aria-label={ui.header.savePdf}>
+              <div className="pdf-dropdown-panel">
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="pdf-dropdown-item"
+                  onClick={() => handleSelectPrintMode('full')}
+                >
+                  <FileText size={15} className="pdf-dropdown-icon" aria-hidden="true" />
+                  <span className="pdf-dropdown-text">
+                    <span className="pdf-dropdown-title">{ui.header.savePdfFull}</span>
+                    <span className="pdf-dropdown-desc">{ui.header.savePdfFullDesc}</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="pdf-dropdown-item"
+                  onClick={() => handleSelectPrintMode('projects')}
+                >
+                  <FolderKanban size={15} className="pdf-dropdown-icon" aria-hidden="true" />
+                  <span className="pdf-dropdown-text">
+                    <span className="pdf-dropdown-title">{ui.header.savePdfPortfolio}</span>
+                    <span className="pdf-dropdown-desc">{ui.header.savePdfPortfolioDesc}</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
 
           <button
             type="button"

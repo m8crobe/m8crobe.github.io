@@ -312,10 +312,10 @@ export const enPortfolioData: PortfolioLocaleData = {
     },
     {
       id: 'overseas-news-automation',
-      title: 'Automated Overseas News Collection & Delivery',
+      title: 'Overseas News Collection, Translation & Delivery Pipeline',
       category: 'Automation Pipeline',
       problem:
-        'Needed an automated way to periodically collect, translate into Korean, and receive overseas news while keeping LLM token consumption and operating costs minimal.',
+        'Automated periodic overseas news collection, Korean translation, and delivery without always-on server costs or excessive LLM token usage.',
       solution: [
         'Developed the collection, translation, and messaging automation workflow using Codex',
         'Configured scheduled execution via GitHub Actions without dedicated always-on server costs',
@@ -348,12 +348,12 @@ export const enPortfolioData: PortfolioLocaleData = {
   projects: [
     {
       id: 'hotelflow-ax',
-      title: 'HotelFlow AX — AI Operational Analysis Chatbot & Business System (AX)',
+      title: 'HotelFlow AX — Real-Time Operational Data AI Analytics Chatbot',
       period: '2026.12',
       tagline:
         '“Why was revenue lower than yesterday?” — Real-time operational data inquiry, comparison, and root-cause analysis from a single sentence.',
       summary:
-        'An AX (AI Transformation) case study exploring how natural-language dialogue can simplify enterprise workflows that normally require navigating multiple menus and manually cross-checking reports. Built a live 25-room virtual hotel simulator and used generative AI to implement an operational chatbot that queries, compares, and explains reservations, rooms, payments, revenue, housekeeping, and staff operations—deployed on AWS EC2.',
+        'An AI chatbot that queries, compares, and analyzes live virtual operational data—including reservations, rooms, payments, revenue, and housekeeping with randomized events—through natural language. Built a 25-room live virtual hotel environment separating AI responsibilities (natural-language understanding, tool selection, explanation) from backend responsibilities (business rules, monetary calculations, permissions, budget controls), implemented with generative AI and deployed on AWS EC2.',
       spotlightDialogue: {
         title: 'Live Multi-Turn AI Chatbot Case — Christmas Eve Revenue Drop Analysis',
         subtitle: 'Based on real service test logs (reflecting updated metric names and server-verified deltas)',
@@ -437,8 +437,8 @@ export const enPortfolioData: PortfolioLocaleData = {
         },
         {
           src: './images/projects/hotelflow-dashboard.png',
-          alt: 'HotelFlow AX live virtual hotel operations dashboard',
-          caption: 'Live Operations Dashboard — 25-room occupancy trend, status donut, DES clock controls, and quick AI bar',
+          alt: 'HotelFlow AX live operations dashboard',
+          caption: 'Live Operations Dashboard — 25-room occupancy, room status & DES controls',
         },
         {
           src: './images/projects/hotelflow-usage.png',
@@ -479,6 +479,7 @@ export const enPortfolioData: PortfolioLocaleData = {
       id: 'paint-mixer',
       title: 'Paint Mixer — Paint Mixing Simulator',
       period: '2026.12',
+      tagline: 'Bottleneck-profiled dirty-region rendering optimization & automated testing',
       summary:
         'A browser-based web application for visually exploring pigment mixing and color transitions. I defined the feature scope and visual direction, used Codex for iterative implementation and refinement, and published the service on GitHub Pages.',
       userRoles: [
@@ -573,8 +574,9 @@ export const enPortfolioData: PortfolioLocaleData = {
     },
     {
       id: 'fruit-archive',
-      title: 'Fruit Archive — Data-Driven Fruit Archive',
+      title: 'Fruit Archive — Scheduled Data Pipeline Fruit Archive',
       period: '2026.12',
+      tagline: 'Daily automated public/external API ingestion pipeline & market price/variety integrity',
       summary:
         'A data-driven web service for exploring domestically distributed fruits, specific varieties, variety traits, market prices, search popularity, and related information. I defined the service purpose and requirements and utilized generative AI to implement the web application, structure data collection, and deploy on AWS Amplify.',
       userRoles: [
@@ -640,7 +642,7 @@ export const enPortfolioData: PortfolioLocaleData = {
         {
           src: './images/projects/fruit-archive-datalab.png',
           alt: 'Fruit Archive Data Lab live operations dashboard',
-          caption: 'Data Lab — live PostgreSQL 17 metrics (50 kinds, 175 varieties, 110 real photos, 755 price/status records, 88% full success)',
+          caption: 'Data Lab — Live PostgreSQL 17 metrics & scheduled ingestion history',
         },
       ],
       troubleshooting: [

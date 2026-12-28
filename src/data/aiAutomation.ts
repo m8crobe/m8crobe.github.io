@@ -29,10 +29,10 @@ export const aiAutomationList: AiAutomationItem[] = [
   },
   {
     id: 'overseas-news-automation',
-    title: '해외 뉴스 수집 및 자동 발송',
+    title: '해외 뉴스 수집 · 번역 · 자동 발송 파이프라인',
     category: '자동화 파이프라인 구축',
     problem:
-      '해외 뉴스를 정기적으로 확인하고 한국어로 번역해 받아보는 작업을 자동화하되, LLM 토큰 사용량과 운영 비용을 고려한 구성 방식이 필요했습니다.',
+      '해외 뉴스를 정기적으로 확인하고 한국어로 번역해 받아보는 작업을 상시 서버 비용 및 과도한 LLM 토큰 비용 없이 자동화했습니다.',
     solution: [
       'Codex를 활용하여 수집·번역·메시지 발송 자동화 시스템 개발',
       'GitHub Actions 기반 정기 실행으로 상시 서버 비용 없이 자동 동작 구성',

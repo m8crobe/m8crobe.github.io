@@ -312,10 +312,10 @@ export const jaPortfolioData: PortfolioLocaleData = {
     },
     {
       id: 'overseas-news-automation',
-      title: '海外ニュース自動収集・配信パイプライン',
+      title: '海外ニュース収集・翻訳・自動配信パイプライン',
       category: 'ワークフロー自動化構築',
       problem:
-        '海外ニュースを定期的に確認・翻訳して受け取る作業を自動化するにあたり、LLMトークン消費量および運用コストを抑えた構成が必要でした。',
+        '海外ニュースを定期的に確認・韓国語翻訳して受け取る作業を、常時稼働サーバー費用や過度なLLMトークン費用なしで自動化しました。',
       solution: [
         'Codexを活用して収集・翻訳・メッセージ配信の自動化ロジックを開発',
         'GitHub Actionsによる定期実行で常時稼働サーバー費用なしの運用を実現',
@@ -348,12 +348,12 @@ export const jaPortfolioData: PortfolioLocaleData = {
   projects: [
     {
       id: 'hotelflow-ax',
-      title: 'HotelFlow AX — AI業務分析チャットボット搭載システム（AX）',
+      title: 'HotelFlow AX — リアルタイムデータ基盤AI運営分析チャットボット',
       period: '2026.12',
       tagline:
         '「なぜ昨日より売上が下がったのか？」— ひとことの質問から始まるリアルタイム業務データ照会・比較・要因分析',
       summary:
-        '複数画面を行き来してデータを比較・解釈する企業業務システムの負担を、自然言語対話で簡素化したAX（AI Transformation）事例です。リアルタイム稼働の25室仮想ホテル環境を構築し、AIチャットボットが予約・客室・決済・売上・清掃・スタッフデータを直接照会・比較・説明できるよう生成AIで実装し、AWS EC2へ公開しました。',
+        '予約・客室・決済・売上・清掃などランダム性を付与した仮想の変動運営データを自然言語で照会・比較・分析するAIチャットボットです。25室のリアルタイム仮想ホテル環境を構築し、AI（自然言語理解・ツール選択・解説）とバックエンド（業務ルール・金額計算・権限・コスト制限）の責任を分離して生成AIで実装し、AWS EC2へ公開しました。',
       spotlightDialogue: {
         title: 'AIチャットボット実マルチターン分析事例 — クリスマスイブ売上減少の要因追跡',
         subtitle: '実サービス検証ログに基づく構成（現行指標名およびサーバー検証済みの増減額を反映）',
@@ -437,8 +437,8 @@ export const jaPortfolioData: PortfolioLocaleData = {
         },
         {
           src: './images/projects/hotelflow-dashboard.png',
-          alt: 'HotelFlow AX リアルタイム仮想ホテル運営ダッシュボード',
-          caption: 'リアルタイム運営状況 — 25室稼働率推移、客室状態分布、DES時間制御および下部AI質問バー',
+          alt: 'HotelFlow AX リアルタイム運営ダッシュボード',
+          caption: 'リアルタイム運営ダッシュボード — 25室稼働率・客室状態・DES制御',
         },
         {
           src: './images/projects/hotelflow-usage.png',
@@ -479,6 +479,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
       id: 'paint-mixer',
       title: 'Paint Mixer — 絵の具調合シミュレーター',
       period: '2026.12',
+      tagline: 'ボトルネック計測に基づく部分更新最適化および自動テスト適用',
       summary:
         'ブラウザ上で絵の具の配合プロセスと色変化を視覚的に探索できるWebアプリケーションです。サービスの機能範囲と視覚表現の方向性を定義し、Codexを活用して実装および反復改善を進め、GitHub Pagesを通じて公開しました。',
       userRoles: [
@@ -571,8 +572,9 @@ export const jaPortfolioData: PortfolioLocaleData = {
     },
     {
       id: 'fruit-archive',
-      title: 'Fruit Archive — データ基盤フルーツアーカイブ',
+      title: 'Fruit Archive — 定期データ収集基盤フルーツアーカイブ',
       period: '2026.12',
+      tagline: '1日周期の公共・外部API自動収集パイプラインおよび相場・品種データ整合性管理',
       summary:
         '韓国内で流通する果物の種類や詳細品種、品種ごとの特徴、市場相場、検索人気度および関連情報を探索できるデータ基盤Webサービスです。サービスの目的と要件を定義し、生成AIを活用してWebサービス実装、データ収集構成およびAWS Amplifyでの公開を行いました。',
       userRoles: [
@@ -638,7 +640,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
         {
           src: './images/projects/fruit-archive-datalab.png',
           alt: 'Fruit Archive Data Lab リアルタイム運用状況',
-          caption: 'Data Lab — PostgreSQL 17リアルタイム集計指標（50種・175品種・実写110種・価格記録755件・完全成功率88%）',
+          caption: 'Data Lab — PostgreSQL 17リアルタイム集計および定期収集履歴',
         },
       ],
       troubleshooting: [

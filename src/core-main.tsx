@@ -8,6 +8,10 @@ import { corePortfolioDataMap, coreUiMap } from './data/profiles/core-locales';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App customUiMap={coreUiMap} customDataMap={corePortfolioDataMap} />
+    <App
+      customUiMap={coreUiMap}
+      customDataMap={corePortfolioDataMap}
+      portfolioUrl="https://m8crobe.github.io/core/"
+    />
   </StrictMode>
 );

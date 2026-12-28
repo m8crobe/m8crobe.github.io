@@ -8,12 +8,12 @@ import type { ProjectItem } from '../types/portfolio';
 export const projectsList: ProjectItem[] = [
   {
     id: 'hotelflow-ax',
-    title: 'HotelFlow AX — AI 운영 분석 챗봇 기반 업무 시스템 (AX)',
+    title: 'HotelFlow AX — 실시간 데이터 기반 AI 운영 분석 챗봇',
     period: '2026.12',
     tagline:
       '“왜 어제보다 매출이 줄었을까?” — 한 문장의 질문으로 시작하는 실시간 업무 데이터 조회·비교·원인 분석',
     summary:
-      '여러 메뉴를 오가며 데이터를 비교·해석해야 하는 기업 업무 시스템의 불편함을 자연어 대화로 간소화한 AX(AI Transformation) 사례입니다. 실시간 25실 가상 호텔 환경을 구축하고, AI 챗봇이 예약·객실·결제·매출·청소·직원 데이터를 직접 조회·비교·설명하도록 생성형 AI로 구현해 AWS EC2에 배포했습니다.',
+      '예약·객실·결제·매출·청소 등 랜덤성을 부여한 가상의 변화하는 운영 데이터를 자연어로 조회·비교·분석하는 AI 챗봇입니다. 실시간 25실 가상 호텔 환경을 구축하고, AI(자연어 이해·도구 선택·설명)와 백엔드(업무 규칙·금액 계산·권한·비용 제한)의 책임을 분리해 생성형 AI로 구현한 뒤 AWS EC2에 배포했습니다.',
     spotlightDialogue: {
       title: 'AI 챗봇 실제 멀티턴 분석 사례 — 크리스마스이브 매출 하락 원인 추적',
       subtitle: '실제 서비스 테스트 기록 기반 (현재 지표 명칭 및 서버 검증 증감액 반영)',
@@ -97,8 +97,8 @@ export const projectsList: ProjectItem[] = [
       },
       {
         src: './images/projects/hotelflow-dashboard.png',
-        alt: 'HotelFlow AX 실시간 가상 호텔 운영 현황 대시보드',
-        caption: '실시간 가상 호텔 운영 현황 — 25실 점유율 추이, 객실 상태 분포, DES 시간 제어 및 하단 AI 질의창',
+        alt: 'HotelFlow AX 실시간 운영 대시보드',
+        caption: '실시간 운영 대시보드 — 25실 점유율·객실 상태·DES 제어',
       },
       {
         src: './images/projects/hotelflow-usage.png',
@@ -139,6 +139,7 @@ export const projectsList: ProjectItem[] = [
     id: 'paint-mixer',
     title: 'Paint Mixer — 물감 혼합 시뮬레이터',
     period: '2026.12',
+    tagline: '병목 계측 기반 부분 갱신 최적화 및 자동화 테스트 적용',
     summary:
       '브라우저에서 물감의 배합 과정과 색상 변화를 시각적으로 탐색할 수 있는 웹 애플리케이션입니다. 서비스의 기능 범위와 시각적 표현 방향을 정의하고 Codex를 활용하여 구현 및 반복 개선을 진행했으며, GitHub Pages를 통해 서비스를 공개했습니다.',
     userRoles: [
@@ -232,8 +233,9 @@ export const projectsList: ProjectItem[] = [
   },
   {
     id: 'fruit-archive',
-    title: 'Fruit Archive — 데이터 기반 과일 아카이브',
+    title: 'Fruit Archive — 주기적 데이터 수집 기반 과일 아카이브',
     period: '2026.12',
+    tagline: '1일 주기 공공·외부 API 자동 수집 파이프라인 및 시세·품종 데이터 정합성 관리',
     summary:
       '국내에서 유통되는 과일의 종류와 세부 품종, 품종별 특징, 시장 시세, 검색 인기도 및 관련 정보를 탐색할 수 있는 데이터 기반 웹서비스입니다. 서비스의 목적과 요구사항을 정의하고 생성형 AI를 활용하여 웹서비스 구현, 데이터 수집 구조 구성 및 AWS Amplify 기반 배포를 진행했습니다.',
     userRoles: [
@@ -299,7 +301,7 @@ export const projectsList: ProjectItem[] = [
       {
         src: './images/projects/fruit-archive-datalab.png',
         alt: 'Fruit Archive Data Lab 실시간 운영 현황',
-        caption: 'Data Lab — PostgreSQL 17 실시간 집계 지표(50종·175품종·실사 110종·가격 기록 755건·완전 성공률 88%) 및 자동화 이력',
+        caption: 'Data Lab — PostgreSQL 17 실시간 집계 및 주기적 수집 이력',
       },
     ],
     troubleshooting: [

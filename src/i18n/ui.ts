@@ -19,6 +19,10 @@ export interface UiDictionary {
     navAria: string;
     savePdf: string;
     savePdfAria: string;
+    savePdfFull: string;
+    savePdfFullDesc: string;
+    savePdfPortfolio: string;
+    savePdfPortfolioDesc: string;
     toLightMode: string;
     toDarkMode: string;
     openMenu: string;
@@ -150,7 +154,11 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       homeAria: '홈으로 이동',
       navAria: '주요 섹션 메뉴',
       savePdf: 'PDF 저장',
-      savePdfAria: '포트폴리오 PDF 저장 및 인쇄',
+      savePdfAria: '포트폴리오 PDF 저장 옵션 열기',
+      savePdfFull: '전체 PDF 저장',
+      savePdfFullDesc: '경력 · 기술 · 프로젝트 전체',
+      savePdfPortfolio: '포트폴리오만 PDF 저장',
+      savePdfPortfolioDesc: '개인 프로젝트 · 자동화 2페이지 요약',
       toLightMode: '라이트 모드로 전환',
       toDarkMode: '다크 모드로 전환',
       openMenu: '메뉴 열기',
@@ -276,7 +284,11 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       homeAria: 'Go to top',
       navAria: 'Primary navigation',
       savePdf: 'Save PDF',
-      savePdfAria: 'Save or print portfolio as PDF',
+      savePdfAria: 'Open PDF save options',
+      savePdfFull: 'Save Full PDF',
+      savePdfFullDesc: 'Career, skills & all projects',
+      savePdfPortfolio: 'Save Projects PDF',
+      savePdfPortfolioDesc: '2-page project showcase summary',
       toLightMode: 'Switch to light mode',
       toDarkMode: 'Switch to dark mode',
       openMenu: 'Open navigation menu',
@@ -402,7 +414,11 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       homeAria: 'トップへ移動',
       navAria: '主要セクションメニュー',
       savePdf: 'PDF保存',
-      savePdfAria: 'ポートフォリオをPDFとして保存・印刷',
+      savePdfAria: 'PDF保存メニューを開く',
+      savePdfFull: '全体PDF保存',
+      savePdfFullDesc: '経歴・スキル・個人開発の全体',
+      savePdfPortfolio: 'ポートフォリオのみPDF保存',
+      savePdfPortfolioDesc: '個人開発・自動化 2ページ要約',
       toLightMode: 'ライトモードに切替',
       toDarkMode: 'ダークモードに切替',
       openMenu: 'メニューを開く',
