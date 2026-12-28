@@ -143,4 +143,10 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Microsoft Azure', usage: 'learning' },
     ],
   },
+  {
+    id: 'bi-visualization',
+    title: 'BI · 시각화',
+    subtitle: '데이터 시각화 도구 개인 학습',
+    skills: [{ name: 'Tableau', usage: 'learning' }],
+  },
 ];

@@ -282,6 +282,12 @@ export const jaPortfolioData: PortfolioLocaleData = {
       subtitle: '大学講義に基づくクラウド環境構築の実習経験',
       skills: [{ name: 'Microsoft Azure', usage: 'learning' }],
     },
+    {
+      id: 'bi-visualization',
+      title: 'BI・可視化',
+      subtitle: 'データ可視化ツールの個人学習',
+      skills: [{ name: 'Tableau', usage: 'learning' }],
+    },
   ],
   aiAutomation: [
     {

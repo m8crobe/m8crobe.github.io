@@ -58,7 +58,6 @@ export interface UiDictionary {
     filterWork: string;
     filterProject: string;
     filterLearning: string;
-    projectTechNotice: string;
     usageDesc: {
       work: string;
       project: string;
@@ -187,8 +186,6 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       filterWork: '실무 활용',
       filterProject: '개인 프로젝트 활용',
       filterLearning: '개인 학습',
-      projectTechNotice:
-        '※ 개인 프로젝트에 적용된 Spring AI, Spring Boot, Next.js, React, TypeScript, PostgreSQL, Python, Docker Compose, WebGL 2, Playwright 등의 기술은 보유 기술 목록에 일괄 포함하지 않고, 아래 각 개인 프로젝트 항목의 ‘프로젝트 적용 기술(생성형 AI 활용 구현 포함)’에 구분 표기했습니다.',
       usageDesc: {
         work: '기업 업무 시스템 개발 실무 프로젝트에서 사용한 기술',
         project: '업무 개선 도구 제작, 개인 프로젝트 및 클라우드 배포에 활용한 기술',
@@ -209,7 +206,7 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     projects: {
       eyebrow: 'Projects',
       title: '개인 프로젝트',
-      desc: '서비스 기획과 요구사항을 정의하고 생성형 AI를 활용해 구현·개선·배포한 개인 웹서비스입니다. 직접 수행한 역할과 프로젝트 적용 기술을 구분해 정리했습니다.',
+      desc: '서비스 기획과 요구사항을 정의하고 생성형 AI를 활용해 구현·개선·배포한 개인 웹서비스입니다.',
       summaryHeading: '프로젝트 소개',
       userRoleHeading: '직접 수행한 역할',
       featuresHeading: '주요 구현 기능',
@@ -315,8 +312,6 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       filterWork: 'Production Work',
       filterProject: 'Personal Projects',
       filterLearning: 'Learning',
-      projectTechNotice:
-        'Note: Technologies applied in personal projects (Spring AI, Spring Boot, Next.js, React, TypeScript, PostgreSQL, Python, Docker Compose, WebGL 2, Playwright, etc.) are separated from core skills above and listed under each project’s "Applied Project Technologies" (including AI-assisted components).',
       usageDesc: {
         work: 'Used in production enterprise SI projects',
         project: 'Used in productivity tools, personal projects, and cloud deployment',
@@ -337,7 +332,7 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     projects: {
       eyebrow: 'Projects',
       title: 'Personal Projects',
-      desc: 'Personal web services planned with clear requirements and built, refined, and deployed using generative AI. Direct contributions are clearly separated from applied project technologies.',
+      desc: 'Personal web services planned with clear requirements and built, refined, and deployed using generative AI.',
       summaryHeading: 'Overview',
       userRoleHeading: 'My Direct Role',
       featuresHeading: 'Key Features',
@@ -443,8 +438,6 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
       filterWork: '実務活用',
       filterProject: '個人開発活用',
       filterLearning: '個人学習',
-      projectTechNotice:
-        '※ 個人プロジェクトに適用された Spring AI、Spring Boot、Next.js、React、TypeScript、PostgreSQL、Python、Docker Compose、WebGL 2、Playwright 等の技術は保有スキル一覧へ一括計上せず、各プロジェクト内の「プロジェクト適用技術（生成AIによる選定・実装を含む）」として区分表記しています。',
       usageDesc: {
         work: '企業向けSI実務プロジェクトで使用した技術',
         project: '業務改善ツール・個人Webサービスおよび公開環境で活用した技術',
@@ -465,7 +458,7 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     projects: {
       eyebrow: 'Projects',
       title: '個人開発プロジェクト',
-      desc: 'サービスの企画・要件定義を行い、生成AIを活用して実装・反復改善・公開した個人Webサービスです。自身の担当役割とプロジェクト適用技術を明確に区分しています。',
+      desc: 'サービスの企画・要件定義を行い、生成AIを活用して実装・反復改善・公開した個人Webサービスです。',
       summaryHeading: 'プロジェクト概要',
       userRoleHeading: '自身の担当役割',
       featuresHeading: '主な実装機能',

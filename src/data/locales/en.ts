@@ -282,6 +282,12 @@ export const enPortfolioData: PortfolioLocaleData = {
       subtitle: 'University coursework-based cloud environment lab practice',
       skills: [{ name: 'Microsoft Azure', usage: 'learning' }],
     },
+    {
+      id: 'bi-visualization',
+      title: 'BI & Visualization',
+      subtitle: 'Data visualization tool self-study',
+      skills: [{ name: 'Tableau', usage: 'learning' }],
+    },
   ],
   aiAutomation: [
     {

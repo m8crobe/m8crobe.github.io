@@ -74,52 +74,36 @@ const coreJaUi: UiDictionary = {
 };
 
 /** /core 전용 영어 기술 역량 목록 */
-const coreEnSkills: SkillCategory[] = [
-  ...enPortfolioData.skills.map((category) => {
-    if (category.id !== 'enterprise-domain') return category;
-    return {
-      ...category,
-      title: 'Enterprise Domain',
-      subtitle: 'Enterprise business system development and operational experience',
-      skills: [
-        { name: 'Specification Rules & Validation', usage: 'work' as const },
-        { name: 'Dual-Schema Coexistence', usage: 'work' as const },
-        { name: 'SQL Performance Tuning', usage: 'work' as const },
-        { name: 'Secure External Integration', usage: 'work' as const },
-      ],
-    };
-  }),
-  {
-    id: 'bi-visualization',
-    title: 'BI & Visualization',
-    subtitle: 'Data visualization tool self-study',
-    skills: [{ name: 'Tableau', usage: 'learning' }],
-  },
-];
+const coreEnSkills: SkillCategory[] = enPortfolioData.skills.map((category) => {
+  if (category.id !== 'enterprise-domain') return category;
+  return {
+    ...category,
+    title: 'Enterprise Domain',
+    subtitle: 'Enterprise business system development and operational experience',
+    skills: [
+      { name: 'Specification Rules & Validation', usage: 'work' as const },
+      { name: 'Dual-Schema Coexistence', usage: 'work' as const },
+      { name: 'SQL Performance Tuning', usage: 'work' as const },
+      { name: 'Secure External Integration', usage: 'work' as const },
+    ],
+  };
+});
 
 /** /core 전용 일본어 기술 역량 목록 */
-const coreJaSkills: SkillCategory[] = [
-  ...jaPortfolioData.skills.map((category) => {
-    if (category.id !== 'enterprise-domain') return category;
-    return {
-      ...category,
-      title: 'Enterprise Domain',
-      subtitle: '企業業務システムの開発・運用経験',
-      skills: [
-        { name: '仕様組合せ・ルール検証', usage: 'work' as const },
-        { name: '新旧体系の並行運用', usage: 'work' as const },
-        { name: 'SQL性能改善', usage: 'work' as const },
-        { name: '外部システムセキュア連携', usage: 'work' as const },
-      ],
-    };
-  }),
-  {
-    id: 'bi-visualization',
-    title: 'BI・可視化',
-    subtitle: 'データ可視化ツールの個人学習',
-    skills: [{ name: 'Tableau', usage: 'learning' }],
-  },
-];
+const coreJaSkills: SkillCategory[] = jaPortfolioData.skills.map((category) => {
+  if (category.id !== 'enterprise-domain') return category;
+  return {
+    ...category,
+    title: 'Enterprise Domain',
+    subtitle: '企業業務システムの開発・運用経験',
+    skills: [
+      { name: '仕様組合せ・ルール検証', usage: 'work' as const },
+      { name: '新旧体系の並行運用', usage: 'work' as const },
+      { name: 'SQL性能改善', usage: 'work' as const },
+      { name: '外部システムセキュア連携', usage: 'work' as const },
+    ],
+  };
+});
 
 /** /core 전용 영어 포트폴리오 데이터 (기존 / 제조업 문구와 완전 분리) */
 const coreEnData: PortfolioLocaleData = {

@@ -53,29 +53,21 @@ const coreProjects: ProjectItem[] = projectsList.map((project) => ({
   })),
 }));
 
-/** /core 전용 기술 역량 목록 (Enterprise Domain 교체 + BI · 시각화 Tableau 추가) */
-const coreSkills: SkillCategory[] = [
-  ...skillCategories.map((category) => {
-    if (category.id !== 'enterprise-domain') return category;
-    return {
-      ...category,
-      title: 'Enterprise Domain',
-      subtitle: '기업 업무 시스템 개발 및 운영 경험',
-      skills: [
-        { name: '사양 조합 · 규칙 검증', usage: 'work' as const },
-        { name: '신·구 체계 병행 운영', usage: 'work' as const },
-        { name: 'SQL 성능 개선', usage: 'work' as const },
-        { name: '외부 시스템 보안 연계', usage: 'work' as const },
-      ],
-    };
-  }),
-  {
-    id: 'bi-visualization',
-    title: 'BI · 시각화',
-    subtitle: '데이터 시각화 도구 개인 학습',
-    skills: [{ name: 'Tableau', usage: 'learning' }],
-  },
-];
+/** /core 전용 기술 역량 목록 (Enterprise Domain 교체) */
+const coreSkills: SkillCategory[] = skillCategories.map((category) => {
+  if (category.id !== 'enterprise-domain') return category;
+  return {
+    ...category,
+    title: 'Enterprise Domain',
+    subtitle: '기업 업무 시스템 개발 및 운영 경험',
+    skills: [
+      { name: '사양 조합 · 규칙 검증', usage: 'work' as const },
+      { name: '신·구 체계 병행 운영', usage: 'work' as const },
+      { name: 'SQL 성능 개선', usage: 'work' as const },
+      { name: '외부 시스템 보안 연계', usage: 'work' as const },
+    ],
+  };
+});
 
 /**
  * 핵심 업무 시스템 지원용(/core) 포트폴리오 데이터 오버라이드
