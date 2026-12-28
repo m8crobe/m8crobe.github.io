@@ -432,8 +432,8 @@ export const enPortfolioData: PortfolioLocaleData = {
       screenshots: [
         {
           src: './images/projects/hotelflow-chatbot.png',
-          alt: 'HotelFlow AX AI operational analysis chatbot view',
-          caption: 'AI Analysis Chatbot — natural-language Q&A showing response route, latency, and estimated cost',
+          alt: 'HotelFlow AX AI analysis chatbot multi-turn conversation',
+          caption: 'AI Analysis Chatbot — multi-turn revenue comparison (direct lookup · $0 · 29–33 ms) → root-cause analysis (paid API · cost/tokens & data-limit notice)',
         },
         {
           src: './images/projects/hotelflow-dashboard.png',

@@ -432,8 +432,8 @@ export const jaPortfolioData: PortfolioLocaleData = {
       screenshots: [
         {
           src: './images/projects/hotelflow-chatbot.png',
-          alt: 'HotelFlow AX AI分析チャットボット対話画面',
-          caption: 'AI分析チャットボット — 自然言語QA、応答経路（リアルタイム照会・フォールバック）、応答時間・推定費用を表示',
+          alt: 'HotelFlow AX AI分析チャットボットのマルチターン対話画面',
+          caption: 'AI分析チャットボット — 売上比較（リアルタイム参照・0円・29〜33 ms）→ 要因分析（有料API・トークン/費用・根拠範囲の明示）',
         },
         {
           src: './images/projects/hotelflow-dashboard.png',

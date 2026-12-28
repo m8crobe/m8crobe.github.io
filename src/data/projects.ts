@@ -92,8 +92,8 @@ export const projectsList: ProjectItem[] = [
     screenshots: [
       {
         src: './images/projects/hotelflow-chatbot.png',
-        alt: 'HotelFlow AX AI 분석 챗봇 실시간 대화 화면',
-        caption: 'AI 분석 챗봇 — 자연어 질의응답, 응답 경로(실시간 조회·폴백), 소요 시간 및 추정 비용 투명 표시',
+        alt: 'HotelFlow AX AI 분석 챗봇 멀티턴 대화 화면',
+        caption: 'AI 분석 챗봇 — 멀티턴 매출 비교(실시간 조회·0원·29~33 ms) → 원인 분석(유료 API·토큰/비용 표시 및 근거 한계 안내)',
       },
       {
         src: './images/projects/hotelflow-dashboard.png',
