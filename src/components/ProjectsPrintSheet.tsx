@@ -86,7 +86,7 @@ const PRINT_SHEET_COPY: Record<Language, PrintSheetCopy> = {
     fruitHighlights: [
       {
         label: '주기적 수집·정합성',
-        text: '공공 API(aT/KAMIS·국립종자원) 및 외부 검색 API를 1일 주기로 자동 수집해 적재. 평균가·실판매가 유형 분리 및 관측일 기준 멱등성 UPSERT 적용',
+        text: '공공 API(aT/KAMIS·국립종자원) 및 외부 검색 API를 주기적으로 자동 수집해 적재. 평균가·실판매가 유형 분리 및 관측일 기준 멱등성 UPSERT 적용',
       },
       {
         label: '접근 제어·품질·이관',
@@ -154,7 +154,7 @@ const PRINT_SHEET_COPY: Record<Language, PrintSheetCopy> = {
     fruitHighlights: [
       {
         label: 'Scheduled Ingestion & Integrity',
-        text: 'Automated daily collection from public APIs (aT/KAMIS, KSVS) and external search APIs; separated average vs. retail price types with date-keyed idempotent UPSERT',
+        text: 'Automated scheduled collection from public APIs (aT/KAMIS, KSVS) and external search APIs; separated average vs. retail price types with date-keyed idempotent UPSERT',
       },
       {
         label: 'Access Control, Quality & Transfer',
@@ -222,7 +222,7 @@ const PRINT_SHEET_COPY: Record<Language, PrintSheetCopy> = {
     fruitHighlights: [
       {
         label: '定期収集・整合性',
-        text: '公共API（aT/KAMIS・国立種子院）および外部検索APIを1日周期で自動収集・登録。平均価格・実販売価格の種別分離および観測日基準の冪等UPSERTを適用',
+        text: '公共API（aT/KAMIS・国立種子院）および外部検索APIを定期的に自動収集・登録。平均価格・実販売価格の種別分離および観測日基準の冪等UPSERTを適用',
       },
       {
         label: 'アクセス制御・品質・移行',

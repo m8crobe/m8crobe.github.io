@@ -576,7 +576,7 @@ export const enPortfolioData: PortfolioLocaleData = {
       id: 'fruit-archive',
       title: 'Fruit Archive — Scheduled Data Pipeline Fruit Archive',
       period: '2026.12',
-      tagline: 'Daily automated public/external API ingestion pipeline & market price/variety integrity',
+      tagline: 'Scheduled automated public/external API ingestion pipeline & market price/variety integrity',
       summary:
         'A data-driven web service for exploring domestically distributed fruits, specific varieties, variety traits, market prices, search popularity, and related information. I defined the service purpose and requirements and utilized generative AI to implement the web application, structure data collection, and deploy on AWS Amplify.',
       userRoles: [
@@ -612,7 +612,7 @@ export const enPortfolioData: PortfolioLocaleData = {
           'Row-Level Security (RLS) restricting public access to read-only SELECT',
           'Restricted write API (/api/ingest) with Bearer authentication and JSON Schema validation',
           'Idempotent UPSERT to prevent duplicate time-series records and SQL migration-based data transfer (14 migrations)',
-          'External API data collection/normalization, daily Antigravity Cloud Automations, and Preview/Production setup',
+          'External API data collection/normalization, scheduled Antigravity Cloud Automations, and Preview/Production setup',
         ],
         techStack: [
           'Next.js',

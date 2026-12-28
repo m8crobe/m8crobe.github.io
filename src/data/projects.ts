@@ -235,7 +235,7 @@ export const projectsList: ProjectItem[] = [
     id: 'fruit-archive',
     title: 'Fruit Archive — 주기적 데이터 수집 기반 과일 아카이브',
     period: '2026.12',
-    tagline: '1일 주기 공공·외부 API 자동 수집 파이프라인 및 시세·품종 데이터 정합성 관리',
+    tagline: '주기적 공공·외부 API 자동 수집 파이프라인 및 시세·품종 데이터 정합성 관리',
     summary:
       '국내에서 유통되는 과일의 종류와 세부 품종, 품종별 특징, 시장 시세, 검색 인기도 및 관련 정보를 탐색할 수 있는 데이터 기반 웹서비스입니다. 서비스의 목적과 요구사항을 정의하고 생성형 AI를 활용하여 웹서비스 구현, 데이터 수집 구조 구성 및 AWS Amplify 기반 배포를 진행했습니다.',
     userRoles: [
@@ -271,7 +271,7 @@ export const projectsList: ProjectItem[] = [
         '전 테이블 RLS(anon SELECT 전용) 기반 데이터 접근 권한 제한',
         'Bearer 인증 및 JSON Schema 검증을 거치는 제한 쓰기 API(/api/ingest)',
         '데이터 중복 방지를 위한 멱등성 UPSERT 및 SQL 마이그레이션(14종) 기반 데이터 이관',
-        '외부 API 데이터 수집·가공, 1일 주기 Antigravity Cloud Automation 연동 및 Preview·Production 환경 구성',
+        '외부 API 데이터 수집·가공, 주기적 Antigravity Cloud Automation 연동 및 Preview·Production 환경 구성',
       ],
       techStack: [
         'Next.js',

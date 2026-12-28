@@ -574,7 +574,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
       id: 'fruit-archive',
       title: 'Fruit Archive — 定期データ収集基盤フルーツアーカイブ',
       period: '2026.12',
-      tagline: '1日周期の公共・外部API自動収集パイプラインおよび相場・品種データ整合性管理',
+      tagline: '定期的な公共・外部API自動収集パイプラインおよび相場・品種データ整合性管理',
       summary:
         '韓国内で流通する果物の種類や詳細品種、品種ごとの特徴、市場相場、検索人気度および関連情報を探索できるデータ基盤Webサービスです。サービスの目的と要件を定義し、生成AIを活用してWebサービス実装、データ収集構成およびAWS Amplifyでの公開を行いました。',
       userRoles: [
@@ -610,7 +610,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
           '全テーブルRLS（anon SELECT専用）によるデータアクセス権限制御',
           'Bearer認証およびJSON Schema検証を備えた制限書き込みAPI（/api/ingest）',
           'データ重複を防ぐ冪等UPSERTおよびSQLマイグレーション（14種）によるデータ移行',
-          '外部APIデータ収集・加工、1日周期Antigravity Cloud Automations連携およびPreview／Production環境構成',
+          '外部APIデータ収集・加工、定期的なAntigravity Cloud Automations連携およびPreview／Production環境構成',
         ],
         techStack: [
           'Next.js',
