@@ -408,27 +408,42 @@
   }
 
   html[lang='ja'] .project-row--has-dialogue .project-title {
-    font-size: 0.96rem !important;
+    font-size: 0.92rem !important;
+    margin-bottom: 1px !important;
   }
 
   html[lang='ja'] .project-row--has-dialogue .project-tagline,
   html[lang='ja'] .project-row--has-dialogue .project-summary,
   html[lang='ja'] .project-row--has-dialogue .project-sub-text,
   html[lang='ja'] .project-row--has-dialogue .bullet-list li {
-    font-size: 0.7rem !important;
-    line-height: 1.18 !important;
+    font-size: 0.66rem !important;
+    line-height: 1.14 !important;
   }
 
   html[lang='ja'] .project-row--has-dialogue .project-dialogue-q,
   html[lang='ja'] .project-row--has-dialogue .project-dialogue-a {
-    font-size: 0.69rem !important;
-    line-height: 1.18 !important;
+    font-size: 0.65rem !important;
+    line-height: 1.14 !important;
   }
 
   html[lang='ja'] .project-row--has-dialogue .project-dialogue-takeaway,
   html[lang='ja'] .project-row--has-dialogue .project-trouble-item {
-    font-size: 0.69rem !important;
-    line-height: 1.17 !important;
+    font-size: 0.65rem !important;
+    line-height: 1.14 !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-tech-list {
+    font-size: 0.72rem !important;
+    line-height: 1.2 !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-tech-note {
+    font-size: 0.65rem !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .arch-diagram {
+    padding: 2.5px 5px !important;
+    gap: 1.5px !important;
   }
 
   html[lang='ja'] .project-row--has-dialogue .arch-node-detail {
@@ -437,12 +452,12 @@
 
   html[lang='ja'] .project-row--has-dialogue .project-role-surface,
   html[lang='ja'] .project-row--has-dialogue .project-dialogue-box {
-    padding: 2.5px 6px !important;
-    margin-bottom: 2px !important;
+    padding: 2px 5px !important;
+    margin-bottom: 1.5px !important;
   }
 
   html[lang='ja'] .project-row--has-dialogue .project-inline-block {
-    margin-bottom: 2px !important;
+    margin-bottom: 1.5px !important;
   }
 
   html[lang='ja'] .project-row--has-arch {
