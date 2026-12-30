@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { ProjectItem, ProjectScreenshot } from '../types/portfolio';
+import { ArchitectureDiagram } from './ArchitectureDiagram';
 
 /**
  * 프로젝트 구현 화면 확대 보기 라이트박스
@@ -286,17 +287,24 @@ function ProjectDetailModal({
           <h4 className="modal-section-title">{ui.projects.systemHeading}</h4>
           <p className="modal-text">{project.system.overview}</p>
 
-          {project.system.architectureSteps && project.system.architectureSteps.length > 0 && (
-            <div className="flow-diagram flow-diagram--compact" style={{ marginTop: '12px' }}>
-              {project.system.architectureSteps.map((step, idx) => (
-                <span key={step} className="flow-step-group">
-                  <span className="flow-node flow-node--compact">{step}</span>
-                  {idx < project.system.architectureSteps!.length - 1 && (
-                    <ArrowRight size={13} className="flow-arrow" aria-hidden="true" />
-                  )}
-                </span>
-              ))}
+          {project.system.architectureDiagram ? (
+            <div style={{ marginTop: '12px' }}>
+              <ArchitectureDiagram diagram={project.system.architectureDiagram} />
             </div>
+          ) : (
+            project.system.architectureSteps &&
+            project.system.architectureSteps.length > 0 && (
+              <div className="flow-diagram flow-diagram--compact" style={{ marginTop: '12px' }}>
+                {project.system.architectureSteps.map((step, idx) => (
+                  <span key={step} className="flow-step-group">
+                    <span className="flow-node flow-node--compact">{step}</span>
+                    {idx < project.system.architectureSteps!.length - 1 && (
+                      <ArrowRight size={13} className="flow-arrow" aria-hidden="true" />
+                    )}
+                  </span>
+                ))}
+              </div>
+            )
           )}
 
           {project.system.technicalHighlights && project.system.technicalHighlights.length > 0 && (
@@ -447,9 +455,13 @@ export function ProjectsSection() {
             return (
               <article
                 key={project.id}
-                className={
-                  project.spotlightDialogue ? 'project-row project-row--has-dialogue' : 'project-row'
-                }
+                className={[
+                  'project-row',
+                  project.spotlightDialogue ? 'project-row--has-dialogue' : '',
+                  project.system.architectureDiagram ? 'project-row--has-arch' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
               >
                 <div className="project-meta-col">
                   <div className="project-period">{project.period}</div>
@@ -593,7 +605,12 @@ export function ProjectsSection() {
                     <div className="project-sub-heading">{ui.projects.systemHeading}</div>
                     <p className="project-sub-text">{project.system.overview}</p>
 
-                    {project.system.architectureSteps &&
+                    {project.system.architectureDiagram ? (
+                      <div className="project-arch-diagram-wrap">
+                        <ArchitectureDiagram diagram={project.system.architectureDiagram} />
+                      </div>
+                    ) : (
+                      project.system.architectureSteps &&
                       project.system.architectureSteps.length > 0 && (
                         <div className="flow-diagram flow-diagram--compact project-arch-flow">
                           {project.system.architectureSteps.map((step, idx) => (
@@ -609,7 +626,8 @@ export function ProjectsSection() {
                             </span>
                           ))}
                         </div>
-                      )}
+                      )
+                    )}
 
                     {project.system.technicalHighlights &&
                       project.system.technicalHighlights.length > 0 && (

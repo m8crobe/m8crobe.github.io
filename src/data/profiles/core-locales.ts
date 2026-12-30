@@ -138,7 +138,7 @@ const coreEnData: PortfolioLocaleData = {
       },
       {
         label: 'Education & Certs',
-        value: 'Engineer Info. Processing · SQLD',
+        value: 'Info. Processing · SQLD · BI Visualization',
         detail: 'B.A. in Business Admin · B.S. in Computer Science (in progress)',
       },
     ],
@@ -192,23 +192,51 @@ const coreEnData: PortfolioLocaleData = {
       period: '2024.11 ~ 2026.10',
       domain: 'Master Data · Specification Combinations · External Integration',
       summary:
-        'Developed master data, commercial vehicle product information, and work-order features; coordinated implementation approaches with the project lead; enhanced Oracle PL/SQL shared validation; and integrated an external ERP system over HTTPS REST API.',
+        'Developed BOM (Bill of Materials)-based master data and work-order enterprise systems, modernized legacy master data and business modules, enhanced Oracle PL/SQL shared validation, and built external ERP interface integrations.',
       roleDetails: {
         role: 'Dedicated Owner of Business Screens & Related Server Logic',
         scopes: [
-          'Legacy source code analysis and impact assessment',
-          'Implementation review based on screen specs and alignment with PL',
-          'Business UI, Java service logic, and SQL Mapper development',
-          'Data processing and secure external ERP system integration',
+          'Requirements analysis from screen specs, implementation review & team alignment',
+          'BOM-based master data/work-order features, business UI, Java services & SQL Mappers',
+          'Legacy master data/system renewal and dual-schema parallel operation',
+          'Secure external ERP interface integration and transaction control',
           'Feature testing, defect analysis, and fixes',
           'Applying business-user test feedback and refinements',
         ],
         workflowSteps: [
-          'Analyze Existing System',
-          'Review & Align with PL',
+          'Requirements Analysis',
+          'Review & Team Alignment',
           'Develop Features',
-          'Test & Fix Issues',
-          'Apply Feedback',
+          'Test & Fix Defects',
+          'Apply User Feedback',
+        ],
+      },
+      architectureDiagram: {
+        title: 'Owned Business Logic Flow (Confidential/Internal Network Omitted)',
+        entrySteps: [
+          { label: 'Business UI', detail: 'Legacy / New Schema Branch' },
+          { label: 'Java / Spring Service', detail: 'SQL Mapper · Business Logic', accent: 'primary' },
+        ],
+        branches: [
+          {
+            condition: 'Schema Branch',
+            bidirectional: true,
+            nodes: [
+              { label: 'Legacy CHAR Composite Code', detail: 'Existing Structure' },
+              { label: 'Normalized ID Table', detail: 'Renewed Structure' },
+            ],
+          },
+          {
+            condition: 'Shared Validation',
+            nodes: [{ label: 'Oracle PL/SQL Validation', detail: 'Pre-Commit Integrity Checks' }],
+          },
+          {
+            condition: 'External Interface',
+            nodes: [
+              { label: 'HTTPS · SSL/TLS REST API', detail: 'Certificate-Secured Call' },
+              { label: 'External ERP', detail: 'JSON-Driven COMMIT / ROLLBACK', accent: 'secondary' },
+            ],
+          },
         ],
       },
       achievements: [
@@ -230,24 +258,38 @@ const coreEnData: PortfolioLocaleData = {
           result:
             'Operated both structurally different schemas without errors inside a single business screen.',
         },
+        {
+          title: 'Outcome 3. External ERP Interface Stability & Shared Error Validation',
+          problem:
+            'Failed external ERP calls or missing pre-checks risked leaving inconsistent business data across systems.',
+          action:
+            'Implemented HTTPS/SSL-TLS REST API calls with JSON-response-driven COMMIT/ROLLBACK transaction control and strengthened shared Oracle PL/SQL validation.',
+          result:
+            'Ensured consistent rollbacks on interface failure and stronger pre-commit data integrity in operation.',
+        },
       ],
       responsibilities: [
-        'Developed master data, commercial vehicle product info, and work-order creation/status features',
-        'Coordinated implementation design with PL and improved screens/validation to prevent processing errors',
+        'Developed BOM (Bill of Materials)-based master data, work-order creation, and enterprise business modules',
+        'Modernized legacy master data/business systems and supported dual-schema parallel operation',
+        'Analyzed screen specifications, tested features, resolved defects, and applied business-user feedback',
         'Improved shared error-validation logic in Oracle PL/SQL',
-        'Integrated external ERP APIs over HTTPS with SSL/TLS certificate handling',
-        'Implemented JSON response parsing and DB transaction COMMIT/ROLLBACK control based on response status',
+        'Integrated external ERP APIs over HTTPS/SSL-TLS with JSON-driven DB COMMIT/ROLLBACK control',
       ],
       techTags: [
         'Java',
         'Spring',
-        'MyBatis',
+        'JavaScript',
         'Oracle',
+        'SQL',
         'PL/SQL',
+        'SQL Mapper',
         'REST API',
+        'JSON',
         'HTTPS',
         'SSL/TLS',
-        'JSON',
+        'CVS',
+        'Jira',
+        'Confluence',
       ],
     },
     {
@@ -256,7 +298,7 @@ const coreEnData: PortfolioLocaleData = {
       period: '2024.04 ~ 2024.09',
       domain: 'Procurement & Supplier Management Conversion',
       summary:
-        'Built approval, unit-price contract, supplier bidding, and bid cost management features on an EMRO-based procurement platform.',
+        'Converted a legacy procurement system on SMARTsuite, developing approval, unit-price contract, supplier bidding, and bid cost management features.',
       achievements: [
         {
           title: 'Outcome 1. Existing Query Performance Improvement',
@@ -273,19 +315,24 @@ const coreEnData: PortfolioLocaleData = {
           action: 'Analyzed aggregation conditions by status and corrected the faulty logic.',
           result: 'Restored consistency between workflow states and displayed counts.',
         },
-        {
-          title: 'Outcome 3. Bid Cost Management Gap Completion',
-          problem: 'Identified unimplemented areas in bid cost information management during conversion.',
-          action: 'Confirmed scope beforehand and implemented the missing bid cost features.',
-          result: 'Completed the end-to-end bidding and cost management flow.',
-        },
       ],
       responsibilities: [
-        'Developed approval, unit-price contract, and supplier bidding participation features',
-        'Built bid cost management screens and data processing logic',
+        'Participated in SMARTsuite-based legacy procurement system conversion',
+        'Developed approval, unit-price contract, supplier bidding, and bid cost management features',
         'Implemented business data queries and processing on MS SQL Server',
       ],
-      techTags: ['Java', 'JavaScript', 'MS SQL Server', 'SQL'],
+      techTags: [
+        'Java',
+        'MyBatis',
+        'JavaScript',
+        'MS SQL Server',
+        'SQL',
+        'SMARTsuite',
+        'SVN',
+        'Jira',
+        'Confluence',
+        'Flow',
+      ],
     },
     {
       id: 'shipbuilding-ims-system',
@@ -297,7 +344,7 @@ const coreEnData: PortfolioLocaleData = {
       responsibilities: [
         'Developed internal calendar scheduling and occupational health management screens and features',
       ],
-      techTags: ['Java', 'Spring', 'JavaScript', 'SQL'],
+      techTags: ['Java', 'Spring', 'JavaScript', 'Vue.js', 'SQL', 'PL/SQL', 'Git'],
     },
   ],
   skills: coreEnSkills,
@@ -368,7 +415,7 @@ const coreJaData: PortfolioLocaleData = {
       },
       {
         label: '学歴・資格',
-        value: '情報処理技士 · SQLD',
+        value: '情報処理技士 · SQLD · 経営情報可視化能力',
         detail: '経営学学士 · コンピュータ科学科 在学中',
       },
     ],
@@ -422,23 +469,51 @@ const coreJaData: PortfolioLocaleData = {
       period: '2024.11 ~ 2026.10',
       domain: 'マスタデータ・仕様組合せ・外部連携',
       summary:
-        'マスタデータ・商用車商品情報・業務オーダー機能の開発、PLとの協議、Oracle PL/SQL共通エラー検証およびHTTPS外部ERP REST API連携を担当しました。',
+        'BOM（Bill of Materials・部品構成表）基盤のマスタデータ・オーダー生成など企業業務システム開発、レガシーマスタ・業務システム刷新、Oracle PL/SQL共通エラー検証および外部ERPインターフェース連携を担当しました。',
       roleDetails: {
         role: '業務画面および関連ビジネスロジック開発の専任',
         scopes: [
-          '既存ソースコード分析および影響範囲の把握',
-          '画面設計書に基づく実装方針の検討・PLとの協議',
-          '業務画面・Javaサービスロジック・SQL Mapper開発',
-          'データ処理および外部ERPシステムのセキュア連携',
+          '画面設計書に基づく要件分析・実装方針検討およびチーム内協議',
+          'BOM基盤マスタデータ・オーダー生成、業務画面・Javaサービス・SQL Mapper開発',
+          'レガシーマスタ・業務システム刷新および新旧体系の並行運用',
+          '外部ERPインターフェースのセキュア連携およびトランザクション制御',
           '担当機能のテストおよび不具合分析・修正',
           'ユーザーテストのフィードバック反映・機能改善',
         ],
         workflowSteps: [
-          '既存システム分析',
-          '方針検討・PL協議',
+          '要件分析',
+          '方針検討・協議',
           '機能開発',
-          'テスト・修正',
+          'テスト・不具合修正',
           'フィードバック反映',
+        ],
+      },
+      architectureDiagram: {
+        title: '担当領域の業務ロジック概念図（機密・内部網情報を除外）',
+        entrySteps: [
+          { label: '業務画面', detail: '新旧体系の分岐' },
+          { label: 'Java / Spring サービス', detail: 'SQL Mapper・業務処理', accent: 'primary' },
+        ],
+        branches: [
+          {
+            condition: '参照・処理分岐',
+            bidirectional: true,
+            nodes: [
+              { label: '既存CHAR組合せコード', detail: 'レガシー構造' },
+              { label: '新規正規化番号テーブル', detail: '刷新構造' },
+            ],
+          },
+          {
+            condition: '共通エラー検証',
+            nodes: [{ label: 'Oracle PL/SQL 検証', detail: '事前整合性チェック' }],
+          },
+          {
+            condition: '外部IF連携',
+            nodes: [
+              { label: 'HTTPS · SSL/TLS REST API', detail: '証明書セキュア通信' },
+              { label: '外部ERP', detail: 'JSON応答基準 COMMIT / ROLLBACK', accent: 'secondary' },
+            ],
+          },
         ],
       },
       achievements: [
@@ -457,24 +532,37 @@ const coreJaData: PortfolioLocaleData = {
             'データ構造・型差異を反映した参照・処理ロジックの分離実装、および体系別の表示項目・オーダー生成導線の分岐',
           result: '構造の異なる新旧データ体系を単一業務画面でエラーなく並行運用',
         },
+        {
+          title: '成果③ 外部ERPインターフェース連携の安定性および共通エラー検証強化',
+          problem:
+            '外部ERP連携時の応答失敗や事前検証漏れにより、システム間で業務データ不整合が発生するリスク',
+          action:
+            'HTTPS・SSL/TLSベースのREST API連携およびJSON応答結果に応じたCOMMIT・ROLLBACK制御を実装し、Oracle PL/SQL共通エラー検証ロジックを補完',
+          result: '連携失敗時の一貫したロールバックと事前エラー検証によりデータ整合性・運用安定性を確保',
+        },
       ],
       responsibilities: [
-        'マスタデータ・商用車商品情報・業務オーダー生成および状況管理機能の開発',
-        'PLとの実装方針協議および業務処理エラー防止に向けた画面・検証ロジック改善',
+        'BOM（Bill of Materials・部品構成表）基盤のマスタデータ・オーダー生成など企業業務システム開発',
+        'レガシーマスタ・業務システム刷新および新旧データ体系の並行運用実装',
+        '画面設計書に基づく要件分析・実装、担当機能テスト・不具合分析修正、現業フィードバック反映',
         'Oracle PL/SQLベースの共通エラー検証ロジック改善',
-        '外部ERPシステムとのHTTPSベースREST API連携およびSSL/TLS証明書処理',
-        'JSON応答パースおよび処理結果に応じたDBトランザクションCOMMIT・ROLLBACK実装',
+        '外部ERPインターフェース連携（HTTPS・SSL/TLS REST API、JSON応答基準COMMIT・ROLLBACK）',
       ],
       techTags: [
         'Java',
         'Spring',
-        'MyBatis',
+        'JavaScript',
         'Oracle',
+        'SQL',
         'PL/SQL',
+        'SQL Mapper',
         'REST API',
+        'JSON',
         'HTTPS',
         'SSL/TLS',
-        'JSON',
+        'CVS',
+        'Jira',
+        'Confluence',
       ],
     },
     {
@@ -483,7 +571,7 @@ const coreJaData: PortfolioLocaleData = {
       period: '2024.04 ~ 2024.09',
       domain: '購買・取引先管理システムコンバージョン',
       summary:
-        'EMROソリューションベースで、承認、単価契約、協力会社入札参加および入札原価情報管理機能を開発しました。',
+        'SMARTsuiteベースのレガシー購買システムコンバージョンで、承認、単価契約、協力会社入札参加および入札原価情報管理機能を開発しました。',
       achievements: [
         {
           title: '成果① 既存参照クエリの性能改善',
@@ -497,19 +585,24 @@ const coreJaData: PortfolioLocaleData = {
           action: 'ステータス別の集計条件を分析し、不具合ロジックを修正',
           result: '業務ステータスと集計件数の整合性を確保',
         },
-        {
-          title: '成果③ 入札原価情報管理機能の補完',
-          problem: 'コンバージョン範囲内で入札原価情報管理の一部未実装領域を発見',
-          action: '事前協議のうえ、不足していた入札原価情報管理機能を実装',
-          result: '入札・原価業務の処理フローを補完完了',
-        },
       ],
       responsibilities: [
-        '承認、単価契約、協力会社入札参加機能の開発',
-        '入札原価情報管理画面およびデータ処理ロジックの開発',
+        'SMARTsuiteベースのレガシー購買システムコンバージョン参画',
+        '承認、単価契約、協力会社入札参加および入札原価情報管理機能の開発',
         'MS SQL Serverベースの業務データ参照・処理ロジック実装',
       ],
-      techTags: ['Java', 'JavaScript', 'MS SQL Server', 'SQL'],
+      techTags: [
+        'Java',
+        'MyBatis',
+        'JavaScript',
+        'MS SQL Server',
+        'SQL',
+        'SMARTsuite',
+        'SVN',
+        'Jira',
+        'Confluence',
+        'Flow',
+      ],
     },
     {
       id: 'shipbuilding-ims-system',
@@ -518,7 +611,7 @@ const coreJaData: PortfolioLocaleData = {
       domain: '社内統合管理システム',
       summary: '社内カレンダー・日程管理および保健管理の業務画面・機能を開発しました。',
       responsibilities: ['社内カレンダー・日程管理および保健管理の業務画面・機能開発'],
-      techTags: ['Java', 'Spring', 'JavaScript', 'SQL'],
+      techTags: ['Java', 'Spring', 'JavaScript', 'Vue.js', 'SQL', 'PL/SQL', 'Git'],
     },
   ],
   skills: coreJaSkills,

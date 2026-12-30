@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { ArchitectureDiagram } from './ArchitectureDiagram';
 
 /**
  * Career 섹션 (2단 클린 타임라인)
@@ -20,7 +21,12 @@ export function CareerSection() {
 
         <div className="career-list">
           {data.career.map((item) => (
-            <article key={item.id} className="career-row">
+            <article
+              key={item.id}
+              className={
+                item.architectureDiagram ? 'career-row career-row--has-arch' : 'career-row'
+              }
+            >
               <div className="career-meta-col">
                 <div className="career-period">{item.period}</div>
                 <div className="career-domain">{item.domain}</div>
@@ -68,6 +74,12 @@ export function CareerSection() {
                         </ol>
                       </div>
                     )}
+                  </div>
+                )}
+
+                {item.architectureDiagram && (
+                  <div className="career-arch-wrap">
+                    <ArchitectureDiagram diagram={item.architectureDiagram} compact />
                   </div>
                 )}
 

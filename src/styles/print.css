@@ -266,143 +266,193 @@
     font-size: 0.67rem !important;
   }
 
-  /* 대표 대화 사례 포함 프로젝트는 인쇄 시 중복 요약 리스트를 생략하여 단일 페이지(PROJECTS 헤더 포함)에 정갈하게 배치 */
+  /* 대표 대화 사례 또는 계층형 아키텍처 구성도를 포함한 프로젝트는 인쇄 시 중복 구성 리스트를 생략해 단일 페이지에 수납 */
   .project-row--has-dialogue {
-    padding: 3px 0 !important;
+    padding: 2px 0 !important;
   }
 
   .project-row--has-dialogue .project-title {
-    font-size: 1.04rem !important;
-    margin-bottom: 2px !important;
+    font-size: 1.02rem !important;
+    margin-bottom: 1.5px !important;
   }
 
-  .project-row--has-dialogue .project-highlights-wrap {
+  .project-row--has-dialogue .project-highlights-wrap,
+  .project-row--has-arch .project-highlights-wrap {
     display: none !important;
   }
 
   .project-row--has-dialogue .project-tagline {
-    font-size: 0.81rem !important;
-    line-height: 1.3 !important;
-    margin-bottom: 2px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.24 !important;
+    margin-bottom: 1.5px !important;
   }
 
   .project-row--has-dialogue .project-summary {
-    font-size: 0.8rem !important;
-    line-height: 1.3 !important;
-    margin-bottom: 3.5px !important;
+    font-size: 0.77rem !important;
+    line-height: 1.24 !important;
+    margin-bottom: 3px !important;
   }
 
   .project-row--has-dialogue .project-dialogue-box {
-    padding: 4px 7px !important;
-    margin-bottom: 3.5px !important;
+    padding: 3.5px 6px !important;
+    margin-bottom: 3px !important;
   }
 
   .project-row--has-dialogue .project-dialogue-head {
-    margin-bottom: 2.5px !important;
+    margin-bottom: 2px !important;
   }
 
   .project-row--has-dialogue .project-dialogue-turns {
-    gap: 2px !important;
+    gap: 1.5px !important;
   }
 
   .project-row--has-dialogue .project-dialogue-turn {
-    padding-top: 2px !important;
-    gap: 1px !important;
+    padding-top: 1.5px !important;
+    gap: 0.5px !important;
   }
 
   .project-row--has-dialogue .project-dialogue-q,
   .project-row--has-dialogue .project-dialogue-a {
-    font-size: 0.76rem !important;
-    line-height: 1.28 !important;
+    font-size: 0.73rem !important;
+    line-height: 1.22 !important;
   }
 
   .project-row--has-dialogue .project-dialogue-takeaway {
-    margin-top: 2.5px !important;
-    padding-top: 2.5px !important;
-    font-size: 0.75rem !important;
-    line-height: 1.28 !important;
+    margin-top: 2px !important;
+    padding-top: 2px !important;
+    font-size: 0.72rem !important;
+    line-height: 1.22 !important;
   }
 
   .project-row--has-dialogue .project-role-surface {
-    padding: 3.5px 8px !important;
-    margin-bottom: 3.5px !important;
+    padding: 3px 7px !important;
+    margin-bottom: 3px !important;
   }
 
   .project-row--has-dialogue .project-inline-block {
-    margin-bottom: 3.5px !important;
+    margin-bottom: 3px !important;
   }
 
   .project-row--has-dialogue .project-sub-heading {
-    margin-bottom: 2px !important;
-    font-size: 0.76rem !important;
+    margin-bottom: 1.5px !important;
+    font-size: 0.74rem !important;
   }
 
   .project-row--has-dialogue .project-system-block {
-    padding-top: 3px !important;
-  }
-
-  .project-row--has-dialogue .project-arch-flow {
-    margin-top: 2.5px !important;
-  }
-
-  .project-row--has-dialogue .project-tech-box {
-    margin-top: 2.5px !important;
     padding-top: 2.5px !important;
   }
 
-  .project-row--has-dialogue .project-sub-text {
-    font-size: 0.79rem !important;
-    line-height: 1.3 !important;
+  .project-row--has-dialogue .project-arch-flow,
+  .project-row--has-dialogue .project-arch-diagram-wrap {
+    margin-top: 2px !important;
   }
 
-  .project-row--has-dialogue .bullet-list li {
-    font-size: 0.79rem !important;
-    line-height: 1.28 !important;
+  .project-row--has-dialogue .arch-diagram {
+    padding: 3.5px 6px !important;
+    gap: 2.5px !important;
   }
 
-  .project-row--has-dialogue .project-trouble-list {
-    gap: 2px !important;
+  .project-row--has-dialogue .arch-node {
+    padding: 2px 5px !important;
   }
 
-  .project-row--has-dialogue .project-trouble-item {
+  .project-row--has-dialogue .arch-node-label {
+    font-size: 0.68rem !important;
+    line-height: 1.18 !important;
+  }
+
+  .project-row--has-dialogue .arch-node-detail {
+    font-size: 0.61rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .project-row--has-dialogue .arch-branch-cond {
+    padding: 1px 5px !important;
+    font-size: 0.63rem !important;
+  }
+
+  .project-row--has-dialogue .arch-guardrail {
+    padding: 2px 5px !important;
+    font-size: 0.65rem !important;
+  }
+
+  .project-row--has-dialogue .project-tech-box {
+    margin-top: 2px !important;
     padding-top: 2px !important;
-    font-size: 0.77rem !important;
-    line-height: 1.27 !important;
   }
 
-  /* 일본어(JA) 인쇄 시 줄바꿈이 다소 긴 HotelFlow AX가 PROJECTS 헤더와 한 페이지에 배치되도록 미세 조정 */
-  html[lang='ja'] #projects .section-desc {
+  .project-row--has-dialogue .project-sub-text {
     font-size: 0.75rem !important;
     line-height: 1.24 !important;
   }
 
-  html[lang='ja'] .project-row--has-dialogue .project-summary,
-  html[lang='ja'] .project-row--has-dialogue .project-sub-text,
-  html[lang='ja'] .project-row--has-dialogue .bullet-list li {
+  .project-row--has-dialogue .bullet-list li {
     font-size: 0.74rem !important;
     line-height: 1.22 !important;
   }
 
+  .project-row--has-dialogue .project-trouble-list {
+    gap: 1.5px !important;
+  }
+
+  .project-row--has-dialogue .project-trouble-item {
+    padding-top: 1.5px !important;
+    font-size: 0.73rem !important;
+    line-height: 1.22 !important;
+  }
+
+  /* 일본어(JA) 인쇄 시 줄바꿈이 다소 긴 HotelFlow AX·Fruit Archive가 단일 페이지에 정갈히 배치되도록 미세 조정 */
+  html[lang='ja'] #projects .section-desc {
+    font-size: 0.73rem !important;
+    line-height: 1.2 !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-title {
+    font-size: 0.96rem !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .project-tagline,
+  html[lang='ja'] .project-row--has-dialogue .project-summary,
+  html[lang='ja'] .project-row--has-dialogue .project-sub-text,
+  html[lang='ja'] .project-row--has-dialogue .bullet-list li {
+    font-size: 0.7rem !important;
+    line-height: 1.18 !important;
+  }
+
   html[lang='ja'] .project-row--has-dialogue .project-dialogue-q,
   html[lang='ja'] .project-row--has-dialogue .project-dialogue-a {
-    font-size: 0.72rem !important;
-    line-height: 1.22 !important;
+    font-size: 0.69rem !important;
+    line-height: 1.18 !important;
   }
 
   html[lang='ja'] .project-row--has-dialogue .project-dialogue-takeaway,
   html[lang='ja'] .project-row--has-dialogue .project-trouble-item {
-    font-size: 0.72rem !important;
-    line-height: 1.21 !important;
+    font-size: 0.69rem !important;
+    line-height: 1.17 !important;
+  }
+
+  html[lang='ja'] .project-row--has-dialogue .arch-node-detail {
+    display: none !important;
   }
 
   html[lang='ja'] .project-row--has-dialogue .project-role-surface,
   html[lang='ja'] .project-row--has-dialogue .project-dialogue-box {
-    padding: 3px 6px !important;
-    margin-bottom: 2.5px !important;
+    padding: 2.5px 6px !important;
+    margin-bottom: 2px !important;
   }
 
   html[lang='ja'] .project-row--has-dialogue .project-inline-block {
-    margin-bottom: 2.5px !important;
+    margin-bottom: 2px !important;
+  }
+
+  html[lang='ja'] .project-row--has-arch {
+    padding: 3px 0 !important;
+  }
+
+  html[lang='ja'] .project-row--has-arch .bullet-list li,
+  html[lang='ja'] .project-row--has-arch .project-trouble-item {
+    font-size: 0.78rem !important;
+    line-height: 1.32 !important;
   }
 
   .project-dialogue-route {
@@ -446,6 +496,111 @@
 
   .project-arch-flow {
     margin-top: 4px !important;
+  }
+
+  .project-arch-diagram-wrap {
+    margin-top: 3px !important;
+  }
+
+  .career-arch-wrap {
+    margin-bottom: 6px !important;
+  }
+
+  /* 계층·분기형 아키텍처 구성도 인쇄 콤팩트 스타일 */
+  .arch-diagram {
+    padding: 5px 8px !important;
+    gap: 4px !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .arch-diagram--compact {
+    padding: 5px 8px !important;
+    gap: 3.5px !important;
+  }
+
+  .arch-diagram-title {
+    font-size: 0.72rem !important;
+  }
+
+  .arch-entry-row,
+  .arch-entry-step,
+  .arch-branch-row,
+  .arch-branch-nodes,
+  .arch-branch-node-wrap {
+    gap: 4px !important;
+  }
+
+  .arch-node {
+    padding: 2.5px 6px !important;
+    border-radius: 3px !important;
+  }
+
+  .arch-node--sm {
+    padding: 2px 5.5px !important;
+  }
+
+  .arch-node-label {
+    font-size: 0.71rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .arch-node-detail {
+    font-size: 0.65rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .arch-branches-wrap {
+    padding-left: 7px !important;
+    margin-left: 4px !important;
+    gap: 3px !important;
+  }
+
+  .arch-branches {
+    gap: 3px !important;
+  }
+
+  .arch-branch-cond {
+    padding: 1.5px 5.5px !important;
+    font-size: 0.66rem !important;
+  }
+
+  .arch-consumer-row {
+    padding-top: 3.5px !important;
+    gap: 5px !important;
+  }
+
+  .arch-consumer-rel {
+    font-size: 0.69rem !important;
+  }
+
+  .arch-guardrail {
+    padding: 3px 6px !important;
+    font-size: 0.69rem !important;
+    gap: 4px 7px !important;
+  }
+
+  .arch-decisions {
+    padding-top: 4px !important;
+  }
+
+  .arch-decisions-title {
+    font-size: 0.7rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .arch-decisions-list {
+    gap: 1.5px !important;
+  }
+
+  .arch-decisions-list li {
+    font-size: 0.72rem !important;
+    line-height: 1.28 !important;
+  }
+
+  /* HotelFlow AX(대표 대화 사례 + 구성도 동시 보유)는 인쇄 시 1페이지 내 수납을 위해 구성도 결정 요약만 간소화 */
+  .project-row--has-dialogue .arch-decisions {
+    display: none !important;
   }
 
   .project-highlights-wrap {
@@ -630,6 +785,95 @@
 
   .career-ach-label {
     font-size: 0.74rem !important;
+  }
+
+  /* H사(로직 개념도 + 3개 성과 포함)가 CAREER 헤더와 함께 2페이지에 깔끔히 수납되도록 밀도 미세 조정 */
+  .career-row--has-arch {
+    padding: 5px 0 !important;
+  }
+
+  .career-row--has-arch .career-title {
+    font-size: 1.06rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .career-row--has-arch .career-summary {
+    font-size: 0.82rem !important;
+    line-height: 1.34 !important;
+    margin-bottom: 4px !important;
+  }
+
+  .career-row--has-arch .career-role-section {
+    gap: 3.5px !important;
+    margin-bottom: 5px !important;
+    padding: 4px 0 !important;
+  }
+
+  .career-row--has-arch .career-role-highlight {
+    font-size: 0.88rem !important;
+  }
+
+  .career-row--has-arch .career-role-sublabel,
+  .career-row--has-arch .career-tasks-label {
+    font-size: 0.76rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .career-row--has-arch .career-arch-wrap {
+    margin-bottom: 4px !important;
+  }
+
+  .career-row--has-arch .arch-diagram--compact {
+    padding: 3.5px 6px !important;
+    gap: 2.5px !important;
+  }
+
+  .career-row--has-arch .arch-node {
+    padding: 2px 5px !important;
+  }
+
+  .career-row--has-arch .arch-node-label {
+    font-size: 0.69rem !important;
+  }
+
+  .career-row--has-arch .arch-node-detail {
+    font-size: 0.62rem !important;
+  }
+
+  .career-row--has-arch .career-achievements {
+    margin-bottom: 4px !important;
+  }
+
+  .career-row--has-arch .career-ach-list {
+    gap: 3.5px !important;
+  }
+
+  .career-row--has-arch .career-ach-item {
+    padding: 4px 7px !important;
+  }
+
+  .career-row--has-arch .career-ach-title {
+    font-size: 0.78rem !important;
+    margin-bottom: 2px !important;
+  }
+
+  .career-row--has-arch .career-ach-row {
+    font-size: 0.74rem !important;
+    line-height: 1.28 !important;
+  }
+
+  .career-row--has-arch .bullet-list {
+    gap: 1.5px !important;
+  }
+
+  .career-row--has-arch .bullet-list li {
+    font-size: 0.77rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .career-row--has-arch .meta-tech-line {
+    margin-top: 4px !important;
+    font-size: 0.76rem !important;
   }
 
   #career .flow-diagram--compact {

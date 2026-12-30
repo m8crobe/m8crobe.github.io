@@ -230,6 +230,8 @@ export const jaPortfolioData: PortfolioLocaleData = {
         { name: 'Git', usage: 'work' },
         { name: 'Jira', usage: 'work' },
         { name: 'Confluence', usage: 'work' },
+        { name: 'Flow', usage: 'work' },
+        { name: 'Slack', usage: 'work' },
       ],
     },
     {
@@ -285,8 +287,8 @@ export const jaPortfolioData: PortfolioLocaleData = {
     {
       id: 'bi-visualization',
       title: 'BI・可視化',
-      subtitle: 'データ可視化ツールの個人学習',
-      skills: [{ name: 'Tableau', usage: 'learning' }],
+      subtitle: '経営情報可視化能力 資格取得',
+      skills: [{ name: 'Tableau', usage: 'certified' }],
     },
   ],
   aiAutomation: [
@@ -355,8 +357,9 @@ export const jaPortfolioData: PortfolioLocaleData = {
       summary:
         '予約・客室・決済・売上・清掃などランダム性を付与した仮想の変動運営データを自然言語で照会・比較・分析するAIチャットボットです。25室のリアルタイム仮想ホテル環境を構築し、AI（自然言語理解・ツール選択・解説）とバックエンド（業務ルール・金額計算・権限・コスト制限）の責任を分離して生成AIで実装し、AWS EC2へ公開しました。',
       spotlightDialogue: {
-        title: 'AIチャットボット実マルチターン分析事例 — クリスマスイブ売上減少の要因追跡',
-        subtitle: '実サービス検証ログに基づく構成（現行指標名およびサーバー検証済みの増減額を反映）',
+        title: '初期テスト時のAIチャットボットマルチターン分析事例 — クリスマスイブ売上減少の要因追跡',
+        subtitle:
+          '初期テスト時の実検証ログに基づく構成（現行指標名・サーバー検証済み増減額反映・最新キャプチャの客室売上 -48.1%とは集計時点・基準を区分）',
         turns: [
           {
             question: '12月24日の売上',
@@ -404,6 +407,39 @@ export const jaPortfolioData: PortfolioLocaleData = {
           '計算・権限・コスト制御',
           'PostgreSQL・DES/SSE・EC2',
         ],
+        architectureDiagram: {
+          title: '全体システム構成図（ルーティング・分岐・ガードレール）',
+          entrySteps: [
+            { label: 'ブラウザ', detail: 'React · TypeScript' },
+            { label: 'Caddy / AWS EC2', detail: 'Docker Compose' },
+            { label: 'Spring Boot バックエンド', detail: 'ルーティング・業務計算', accent: 'primary' },
+          ],
+          branches: [
+            {
+              condition: '単純照会',
+              nodes: [{ label: 'PostgreSQL DB直接参照', detail: '外部API呼出 0円', accent: 'secondary' }],
+            },
+            {
+              condition: '複合分析',
+              bidirectional: true,
+              nodes: [
+                { label: 'Spring AI · Gemini API', detail: '意図解釈・ツール選択' },
+                { label: '読み取り専用 Tool Calling 12種', detail: '権限強制・Policy RAG' },
+                { label: 'PostgreSQL', detail: 'DES 25室仮想環境・SSE' },
+              ],
+            },
+          ],
+          guardrail: {
+            label: '共通ガードレール',
+            items: ['ユーザー別サンドボックス隔離', '予算先取り・精算', '無料/ルールフォールバック自動切替'],
+          },
+          decisionsTitle: '主な設計判断',
+          decisions: [
+            '単純・複合経路の分離：明確な数値照会はDB直接応答（0円）とし、複合要因分析のみLLMへ委任して応答速度とAPIコストを両立しました。',
+            '宿泊日売上と取引日純収納額の分離：初期テストで集計基準の差が分析混乱を招くことを確認し、両指標を分離してAIが区別説明できるよう改善しました。',
+            'サンドボックス隔離と予算先取り：公開体験環境でユーザー別仮想ホテルデータを分離し、並列リクエスト時の予算先取り精算と多段フォールバックで超過課金を防止しました。',
+          ],
+        },
         technicalHighlights: [
           'AI（自然言語理解・ツール選択・解説）とバックエンド（金額計算・統計集計・権限強制）の明確な責任分離',
           'モデル別トークン・推定費用リアルタイム記録、予算超過防止の先取り精算、有料→無料API→ルールフォールバック多段切替',
@@ -457,7 +493,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
         },
         {
           issue:
-            'クリスマスイブ（12月24日）に稼働率が88%へ上昇（前日76%）したにもかかわらず当日純収納額が47.7%減少し、売上解釈に混乱が生じた課題',
+            '初期テスト時のクリスマスイブ（12月24日）に稼働率が88%へ上昇（前日76%）したにもかかわらず当日純収納額が47.7%減少し、売上解釈に混乱が生じた課題',
           aiApproach:
             '実テストで発見した集計基準の差異を定義し、生成AIを活用して宿泊日基準の客室売上と取引日基準の純収納額を分離（過去統計3,620件を照合検証）',
           result:
@@ -576,7 +612,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
       period: '2026.12',
       tagline: '定期的な公共・外部API自動収集パイプラインおよび相場・品種データ整合性管理',
       summary:
-        '韓国内で流通する果物の種類や詳細品種、品種ごとの特徴、市場相場、検索人気度および関連情報を探索できるデータ基盤Webサービスです。サービスの目的と要件を定義し、生成AIを活用してWebサービス実装、データ収集構成およびAWS Amplifyでの公開を行いました。',
+        '定期的な公共・外部API自動収集パイプラインを基盤に、韓国内で流通する果物の種類・詳細品種・市場相場・検索人気度を探索できるデータ基盤Webサービスです。サービスの目的と要件を定義し、生成AIを活用してWebサービス実装、自動収集構成およびAWS Amplifyでの公開を行いました。',
       userRoles: [
         'サービス企画および要件定義',
         '主要機能とユーザー体験の方向性設定',
@@ -587,11 +623,11 @@ export const jaPortfolioData: PortfolioLocaleData = {
         '生成AIを活用したサービス公開',
       ],
       features: [
+        '公共API（aT/KAMIS・国立種子院）および外部APIベースの定期自動収集パイプライン運用',
         '国内流通果物（50種）および詳細品種（175種）情報・検証済み実物写真（110種、AI参考2種を別途明記）の提供',
         '品種ごとの特徴・育種系譜および市場相場情報の照会',
         'Naver Search Ad APIベースの外部検索人気度並び替え（175種）',
         '代表包装規格基準の価格表示、100g・1kg・1個あたり換算および90日相場推移グラフ',
-        '公共API（aT/KAMIS・国立種子院）および外部APIからのデータ収集',
         '同一果物内の詳細品種比較および月別の旬カレンダー',
         'リアルタイムのデータ収集状況および自動化履歴確認（Data Lab）',
       ],
@@ -605,6 +641,32 @@ export const jaPortfolioData: PortfolioLocaleData = {
           'PostgreSQL 17 (RLS)',
           'Next.js・AWS Amplify Gen 3',
         ],
+        architectureDiagram: {
+          title: '定期データ収集パイプライン構成図',
+          entrySteps: [
+            { label: '公共・外部API', detail: 'aT/KAMIS・国立種子院・検索API' },
+            { label: 'Python収集器・AI Agent', detail: '定期自動収集' },
+            { label: 'POST /api/ingest', detail: 'Bearer・JSON Schema検証' },
+            {
+              label: 'Serverless PostgreSQL 17',
+              detail: '27テーブルRLS・観測日基準冪等UPSERT',
+              accent: 'primary',
+            },
+          ],
+          consumerNode: {
+            relation: '読み取り専用参照（anon SELECT）',
+            node: {
+              label: 'Next.js・AWS Amplify Gen 3',
+              detail: '品種図鑑・90日相場推移・Data Lab',
+              accent: 'secondary',
+            },
+          },
+          decisionsTitle: '主な設計判断',
+          decisions: [
+            '書込境界とRLS分離：公開WebはRLSでanon SELECT専用に制限し、収集データの登録はBearer認証・JSON Schema検証を通す/api/ingest単一経路に集約しました。',
+            '価格種別分離と冪等UPSERT：公共平均価格と実販売価格を分離し、観測日基準のUPSERTで定期再実行時の時系列重複を防止しました。',
+          ],
+        },
         technicalHighlights: [
           '27テーブル規模のリレーショナルデータベーススキーマ（Serverless PostgreSQL 17）',
           '全テーブルRLS（anon SELECT専用）によるデータアクセス権限制御',

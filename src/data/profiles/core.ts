@@ -106,7 +106,7 @@ export const corePortfolioData: PortfolioLocaleData = {
       },
       {
         label: '학력 · 자격',
-        value: '정보처리기사 · SQLD',
+        value: '정보처리기사 · SQLD · 경영정보시각화능력',
         detail: '경영학 학사 · 컴퓨터과학과 재학',
       },
     ],
@@ -160,23 +160,51 @@ export const corePortfolioData: PortfolioLocaleData = {
       period: '2024.11 ~ 2026.10',
       domain: '기준정보 · 사양 조합 · 외부 연계',
       summary:
-        '기준정보·상용차 상품정보·업무 오더 기능 개발, PL 협의, Oracle PL/SQL 공통 오류 검증 및 HTTPS 외부 ERP REST API 연동을 수행했습니다.',
+        'BOM(Bill of Materials, 자재명세서) 기반 기준정보·오더 생성 등 기업 업무시스템 개발, 레거시 기준정보·업무 시스템 개편, Oracle PL/SQL 공통 오류 검증 및 외부 ERP 인터페이스 연계를 수행했습니다.',
       roleDetails: {
         role: '업무 화면 및 관련 비즈니스 로직 개발 전담',
         scopes: [
-          '기존 소스코드 분석 및 영향도 파악',
-          '화면설계서 기반 개발 방향 검토 및 PL 협의',
-          '업무 화면, Java 서비스 로직 및 SQL Mapper 개발',
-          '데이터 처리 및 외부 ERP 시스템 보안 연계',
-          '담당 기능 테스트 및 오류 분석·수정',
+          '화면설계서 기반 요구사항 분석·구현 방향 검토 및 팀 내 협의',
+          'BOM 기반 기준정보·오더 생성, 업무 화면·Java 서비스·SQL Mapper 개발',
+          '레거시 기준정보·업무 시스템 개편 및 신·구 체계 병행 운영',
+          '외부 ERP 인터페이스 보안 연계 및 트랜잭션 제어',
+          '담당 기능 테스트 및 결함 분석·수정',
           '현업 테스트 피드백 반영 및 기능 개선',
         ],
         workflowSteps: [
-          '기존 시스템 분석',
-          '구현 방향 검토 및 협의',
+          '요구사항 분석',
+          '구현 방향 검토·협의',
           '기능 개발',
-          '테스트 및 오류 수정',
-          '피드백 반영',
+          '테스트·결함 수정',
+          '현업 피드백 반영',
+        ],
+      },
+      architectureDiagram: {
+        title: '담당 영역 업무 로직 개념도 (기밀·내부망 정보 제외)',
+        entrySteps: [
+          { label: '업무 화면', detail: '신·구 체계 분기' },
+          { label: 'Java / Spring 서비스 로직', detail: 'SQL Mapper · 비즈니스 처리', accent: 'primary' },
+        ],
+        branches: [
+          {
+            condition: '조회·처리 분기',
+            nodes: [
+              { label: '기존 CHAR 조합식 코드', detail: '레거시 구조' },
+              { label: '신규 정규화 번호 테이블', detail: '개편 구조' },
+            ],
+            bidirectional: true,
+          },
+          {
+            condition: '공통 오류 검증',
+            nodes: [{ label: 'Oracle PL/SQL 검증', detail: '사전 정합성 체크' }],
+          },
+          {
+            condition: '외부 인터페이스 연계',
+            nodes: [
+              { label: 'HTTPS · SSL/TLS REST API', detail: '인증서 보안 통신' },
+              { label: '외부 ERP', detail: 'JSON 응답 기준 COMMIT / ROLLBACK', accent: 'secondary' },
+            ],
+          },
         ],
       },
       achievements: [
@@ -195,24 +223,37 @@ export const corePortfolioData: PortfolioLocaleData = {
             '상이한 데이터 구조 및 자료형 차이를 반영한 조회·처리 로직 분리 구현, 체계별 표시 항목 및 오더 생성 진입 경로 분기',
           result: '구조가 다른 신·구 데이터 체계를 단일 업무 화면에서 오류 없이 병행 운영',
         },
+        {
+          title: '성과 ③ 외부 ERP 인터페이스 연계 안정성 및 공통 오류 검증 강화',
+          problem:
+            '외부 ERP 인터페이스 연계 시 응답 실패나 사전 검증 누락으로 인해 업무 데이터 불일치가 발생할 위험',
+          action:
+            'HTTPS·SSL/TLS 기반 REST API 연동 및 JSON 응답 결과에 따른 COMMIT·ROLLBACK 트랜잭션 제어 구현, Oracle PL/SQL 공통 오류 검증 로직 보완',
+          result: '연계 처리 실패 시 일관된 롤백과 사전 오류 검증으로 데이터 정합성 및 운영 안정성 확보',
+        },
       ],
       responsibilities: [
-        '기준정보·상용차 상품정보·업무 오더 생성 및 현황 관리 기능 개발',
-        'PL과의 구현 방향 협의 및 업무 처리 오류 방지를 위한 화면·검증 로직 개선',
+        'BOM(Bill of Materials, 자재명세서) 기반 기준정보, 오더 생성 등 기업 업무시스템 개발',
+        '레거시 기준정보·업무 시스템 개편 및 신·구 데이터 체계 병행 운영 기능 구현',
+        '화면설계서 기반 요구사항 분석·구현, 담당 기능 테스트 및 결함 분석·수정, 현업 피드백 반영',
         'Oracle PL/SQL 기반 공통 오류 검증 로직 개선',
-        '외부 ERP 시스템과 HTTPS 기반 REST API 연동 및 SSL/TLS 인증서 처리',
-        'JSON 응답 파싱 및 처리 결과에 따른 DB 트랜잭션 COMMIT·ROLLBACK 구현',
+        '외부 ERP 인터페이스 연계(HTTPS·SSL/TLS REST API, JSON 응답 기반 COMMIT·ROLLBACK)',
       ],
       techTags: [
         'Java',
         'Spring',
-        'MyBatis',
+        'JavaScript',
         'Oracle',
+        'SQL',
         'PL/SQL',
+        'SQL Mapper',
         'REST API',
+        'JSON',
         'HTTPS',
         'SSL/TLS',
-        'JSON',
+        'CVS',
+        'Jira',
+        'Confluence',
       ],
     },
     {
@@ -221,7 +262,7 @@ export const corePortfolioData: PortfolioLocaleData = {
       period: '2024.04 ~ 2024.09',
       domain: '구매 · 협력사 관리 시스템 컨버전',
       summary:
-        '엠로 솔루션 기반으로 결재, 단가계약, 협력사 입찰 참여 및 입찰 원가정보 관리 기능을 개발했습니다.',
+        'SMARTsuite 기반 레거시 구매시스템 컨버전 프로젝트에서 결재, 단가계약, 협력사 입찰 참여 및 입찰 원가정보 관리 기능을 개발했습니다.',
       achievements: [
         {
           title: '성과 ① 기존 조회 쿼리 성능 개선',
@@ -235,19 +276,24 @@ export const corePortfolioData: PortfolioLocaleData = {
           action: '업무 상태별 집계 조건을 분석하고 오류 로직 수정',
           result: '업무 상태와 집계 건수 간 정합성 확보',
         },
-        {
-          title: '성과 ③ 입찰 원가정보 관리 기능 보완',
-          problem: '컨버전 범위 내 입찰 원가정보 관리 일부 미구현 영역 발견',
-          action: '사전 협의 후 누락된 입찰 원가정보 관리 기능 구현',
-          result: '입찰·원가 업무 처리 흐름 보완 완료',
-        },
       ],
       responsibilities: [
-        '결재, 단가계약, 협력사 입찰 참여 기능 개발',
-        '입찰 원가정보 관리 화면 및 데이터 처리 로직 개발',
+        'SMARTsuite 기반 레거시 구매시스템 컨버전 프로젝트 참여',
+        '결재, 단가계약, 협력사 입찰 참여 및 입찰 원가정보 관리 기능 개발',
         'MS SQL Server 기반 업무 데이터 조회 및 처리 로직 구현',
       ],
-      techTags: ['Java', 'JavaScript', 'MS SQL Server', 'SQL'],
+      techTags: [
+        'Java',
+        'MyBatis',
+        'JavaScript',
+        'MS SQL Server',
+        'SQL',
+        'SMARTsuite',
+        'SVN',
+        'Jira',
+        'Confluence',
+        'Flow',
+      ],
     },
     {
       id: 'shipbuilding-ims-system',
@@ -256,7 +302,7 @@ export const corePortfolioData: PortfolioLocaleData = {
       domain: '사내 통합관리시스템',
       summary: '사내 캘린더·일정관리 및 보건관리 업무 화면·기능을 개발했습니다.',
       responsibilities: ['사내 캘린더·일정관리 및 보건관리 업무 화면·기능 개발'],
-      techTags: ['Java', 'Spring', 'JavaScript', 'SQL'],
+      techTags: ['Java', 'Spring', 'JavaScript', 'Vue.js', 'SQL', 'PL/SQL', 'Git'],
     },
   ],
   skills: coreSkills,

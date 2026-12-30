@@ -15,8 +15,9 @@ export const projectsList: ProjectItem[] = [
     summary:
       '예약·객실·결제·매출·청소 등 랜덤성을 부여한 가상의 변화하는 운영 데이터를 자연어로 조회·비교·분석하는 AI 챗봇입니다. 실시간 25실 가상 호텔 환경을 구축하고, AI(자연어 이해·도구 선택·설명)와 백엔드(업무 규칙·금액 계산·권한·비용 제한)의 책임을 분리해 생성형 AI로 구현한 뒤 AWS EC2에 배포했습니다.',
     spotlightDialogue: {
-      title: 'AI 챗봇 실제 멀티턴 분석 사례 — 크리스마스이브 매출 하락 원인 추적',
-      subtitle: '실제 서비스 테스트 기록 기반 (현재 지표 명칭 및 서버 검증 증감액 반영)',
+      title: '초기 테스트 당시 AI 챗봇 멀티턴 분석 사례 — 크리스마스이브 매출 하락 원인 추적',
+      subtitle:
+        '초기 테스트 당시 실서비스 기록 기반 (현재 지표 명칭·서버 검증 증감액 반영 · 신규 캡쳐의 객실 매출 -48.1%와 집계 시점·기준 구분)',
       turns: [
         {
           question: '12월 24일 매출',
@@ -64,6 +65,39 @@ export const projectsList: ProjectItem[] = [
         '백엔드 계산·권한·비용 검증',
         'PostgreSQL · DES/SSE · AWS EC2',
       ],
+      architectureDiagram: {
+        title: '전체 시스템 구성도 (요청 라우팅 · 분기 · 가드레일)',
+        entrySteps: [
+          { label: '브라우저', detail: 'React · TypeScript' },
+          { label: 'Caddy / AWS EC2', detail: 'Docker Compose' },
+          { label: 'Spring Boot 백엔드', detail: '요청 라우팅 · 규칙·금액 계산', accent: 'primary' },
+        ],
+        branches: [
+          {
+            condition: '단순 조회',
+            nodes: [{ label: 'PostgreSQL DB 직접 조회', detail: '외부 API 호출 0원', accent: 'secondary' }],
+          },
+          {
+            condition: '복합 분석',
+            bidirectional: true,
+            nodes: [
+              { label: 'Spring AI · Gemini API', detail: '자연어 해석 · 도구 선택' },
+              { label: '읽기 전용 Tool Calling 12종', detail: '권한 강제 · 정책 RAG' },
+              { label: 'PostgreSQL', detail: 'DES 25실 가상 환경 · SSE' },
+            ],
+          },
+        ],
+        guardrail: {
+          label: '공통 가드레일',
+          items: ['사용자별 샌드박스 격리', '비용 선점·정산', '무료/규칙 폴백 자동 전환'],
+        },
+        decisionsTitle: '핵심 설계 결정',
+        decisions: [
+          '단순·복합 경로 분리: 명확한 기간·수치 조회는 DB 직접 응답(0원)으로 처리하고, 복합 원인 분석만 LLM에 위임해 응답 속도와 API 비용을 함께 제어했습니다.',
+          '숙박일 매출 vs 거래일 순수납액 분리: 초기 테스트에서 집계 기준 차이가 분석 혼선으로 이어지는 점을 확인해 두 지표를 분리하고 AI가 구분 설명하도록 보완했습니다.',
+          '샌드박스 격리 및 비용 선점: 공개 체험 환경에서 사용자별 가상 호텔 데이터를 분리하고, 동시 요청 예산 선점·정산과 무료/규칙 폴백으로 초과 과금을 차단했습니다.',
+        ],
+      },
       technicalHighlights: [
         'AI(자연어 이해·도구 선택·해석)와 백엔드(업무 규칙·금액 계산·통계 집계·권한 강제)의 명확한 책임 분리',
         '모델별 토큰·예상 비용 실시간 기록, 동시 요청 예산 초과 방지 선점·정산 및 무료 API/규칙 폴백 다단계 전환',
@@ -117,7 +151,7 @@ export const projectsList: ProjectItem[] = [
       },
       {
         issue:
-          '크리스마스이브(12월 24일) 점유율이 88%로 전날(76%)보다 높았는데도 당일 순수납액이 47.7% 감소해 매출 해석에 혼선이 발생하던 문제',
+          '초기 테스트 당시 크리스마스이브(12월 24일) 점유율이 88%로 전날(76%)보다 높았는데도 당일 순수납액이 47.7% 감소해 매출 해석에 혼선이 발생하던 문제',
         aiApproach:
           '실제 테스트에서 발견한 집계 기준 문제를 정의하고 생성형 AI를 활용해 숙박일 기준 객실 매출과 거래일 기준 순수납액을 분리·보완(과거 통계 3,620건 대조)',
         result:
@@ -237,7 +271,7 @@ export const projectsList: ProjectItem[] = [
     period: '2026.12',
     tagline: '주기적 공공·외부 API 자동 수집 파이프라인 및 시세·품종 데이터 정합성 관리',
     summary:
-      '국내에서 유통되는 과일의 종류와 세부 품종, 품종별 특징, 시장 시세, 검색 인기도 및 관련 정보를 탐색할 수 있는 데이터 기반 웹서비스입니다. 서비스의 목적과 요구사항을 정의하고 생성형 AI를 활용하여 웹서비스 구현, 데이터 수집 구조 구성 및 AWS Amplify 기반 배포를 진행했습니다.',
+      '주기적 공공·외부 API 자동 수집 파이프라인을 기반으로 국내 유통 과일의 종류·세부 품종·시장 시세·검색 인기도를 탐색할 수 있는 데이터 기반 웹서비스입니다. 서비스의 목적과 요구사항을 정의하고 생성형 AI를 활용해 웹서비스 구현, 자동 수집 구조 구성 및 AWS Amplify 기반 배포를 진행했습니다.',
     userRoles: [
       '서비스 기획 및 요구사항 정의',
       '주요 기능과 사용자 경험 방향 설정',
@@ -248,11 +282,11 @@ export const projectsList: ProjectItem[] = [
       '생성형 AI를 활용한 서비스 배포',
     ],
     features: [
+      '공공 API(aT/KAMIS·국립종자원) 및 외부 API 기반 주기적 자동 수집 파이프라인 운영',
       '국내 유통 과일(50종) 및 세부 품종(175종) 정보·검증 실물 사진(110종, AI 참고 2종 별도 표기) 제공',
       '품종별 특징·계보 및 시장 시세 정보 조회',
       '네이버 검색광고 API 기반 외부 검색 인기도 정렬(175종)',
       '과일 가격 단위 환산(대표 규격·100g·1kg·개당) 및 90일 시세 변동 그래프',
-      '공공 API(aT/KAMIS·국립종자원) 및 외부 API 기반 데이터 수집',
       '동일 과일 내 세부 품종 비교 및 월별 제철 과일 캘린더',
       '실시간 데이터 수집 현황 및 자동화 이력 확인(Data Lab)',
     ],
@@ -266,6 +300,32 @@ export const projectsList: ProjectItem[] = [
         'PostgreSQL 17 (RLS)',
         'Next.js · AWS Amplify Gen 3',
       ],
+      architectureDiagram: {
+        title: '주기적 데이터 수집 파이프라인 구성도',
+        entrySteps: [
+          { label: '공공·외부 API', detail: 'aT/KAMIS · 국립종자원 · 검색 API' },
+          { label: 'Python 수집기 · AI Agent', detail: '주기적 자동 수집' },
+          { label: 'POST /api/ingest', detail: 'Bearer · JSON Schema 검증' },
+          {
+            label: 'Serverless PostgreSQL 17',
+            detail: '27개 테이블 RLS · 관측일 기준 멱등성 UPSERT',
+            accent: 'primary',
+          },
+        ],
+        consumerNode: {
+          relation: '읽기 전용 조회 (anon SELECT)',
+          node: {
+            label: 'Next.js · AWS Amplify Gen 3',
+            detail: '도감 · 90일 시세 추이 · Data Lab',
+            accent: 'secondary',
+          },
+        },
+        decisionsTitle: '핵심 설계 결정',
+        decisions: [
+          '쓰기 경계 및 RLS 분리: 공개 웹은 anon SELECT 전용으로 제한하고, 수집 적재는 Bearer 인증·JSON Schema 검증을 거치는 /api/ingest 단일 경로로 통제했습니다.',
+          '가격 유형 분리 및 멱등성 UPSERT: 공공 평균가와 실판매가를 분리하고 관측일 기준 UPSERT를 적용해 주기적 재수집 시에도 시계열 데이터 중복을 방지했습니다.',
+        ],
+      },
       technicalHighlights: [
         '27개 테이블 규모의 관계형 데이터베이스 스키마(Serverless PostgreSQL 17)',
         '전 테이블 RLS(anon SELECT 전용) 기반 데이터 접근 권한 제한',

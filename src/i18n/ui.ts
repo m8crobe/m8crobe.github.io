@@ -61,10 +61,12 @@ export interface UiDictionary {
     filterAll: string;
     filterWork: string;
     filterProject: string;
+    filterCertified: string;
     filterLearning: string;
     usageDesc: {
       work: string;
       project: string;
+      certified: string;
       learning: string;
     };
   };
@@ -189,14 +191,16 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     skills: {
       eyebrow: 'Skills',
       title: '기술 역량 및 개발 환경',
-      desc: '실무 프로젝트 활용 기술, 개인 프로젝트·배포 활용 기술, 개인 학습 기술로 구분하여 정리했습니다.',
+      desc: '실무 프로젝트 활용, 개인 프로젝트·배포 활용, 자격 취득 및 개인 학습 기술로 구분하여 정리했습니다.',
       filterAll: '전체',
       filterWork: '실무 활용',
       filterProject: '개인 프로젝트 활용',
+      filterCertified: '자격 취득',
       filterLearning: '개인 학습',
       usageDesc: {
         work: '기업 업무 시스템 개발 실무 프로젝트에서 사용한 기술',
         project: '업무 개선 도구 제작, 개인 프로젝트 및 클라우드 배포에 활용한 기술',
+        certified: '공인 자격 취득을 통해 검증한 도구 및 기술',
         learning: '대학 강의 실습 및 역량 확장을 위해 학습 중인 기술',
       },
     },
@@ -319,14 +323,16 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     skills: {
       eyebrow: 'Skills',
       title: 'Technical Skills & Environments',
-      desc: 'Categorized by production work experience, personal project & deployment usage, and ongoing learning—without arbitrary percentage ratings.',
+      desc: 'Categorized by production work, personal projects & deployment, certifications, and ongoing learning—without arbitrary percentage ratings.',
       filterAll: 'All',
       filterWork: 'Production Work',
       filterProject: 'Personal Projects',
+      filterCertified: 'Certified',
       filterLearning: 'Learning',
       usageDesc: {
         work: 'Used in production enterprise SI projects',
         project: 'Used in productivity tools, personal projects, and cloud deployment',
+        certified: 'Validated through official technical certification',
         learning: 'Studied through university coursework and hands-on lab practice',
       },
     },
@@ -449,14 +455,16 @@ export const uiDictionaries: Record<Language, UiDictionary> = {
     skills: {
       eyebrow: 'Skills',
       title: '技術スタック・開発環境',
-      desc: '実務活用、個人プロジェクト・公開活用、個人学習の3区分で整理しています（主観的な熟練度表記は使用していません）。',
+      desc: '実務活用、個人プロジェクト・公開活用、資格取得、個人学習の4区分で整理しています（主観的な熟練度表記は使用していません）。',
       filterAll: 'すべて',
       filterWork: '実務活用',
       filterProject: '個人開発活用',
+      filterCertified: '資格取得',
       filterLearning: '個人学習',
       usageDesc: {
         work: '企業向けSI実務プロジェクトで使用した技術',
         project: '業務改善ツール・個人Webサービスおよび公開環境で活用した技術',
+        certified: '公認資格の取得により検証したツール・技術',
         learning: '大学講義の実習や自己研鑽で学習中の技術',
       },
     },

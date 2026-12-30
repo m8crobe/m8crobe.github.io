@@ -230,6 +230,8 @@ export const enPortfolioData: PortfolioLocaleData = {
         { name: 'Git', usage: 'work' },
         { name: 'Jira', usage: 'work' },
         { name: 'Confluence', usage: 'work' },
+        { name: 'Flow', usage: 'work' },
+        { name: 'Slack', usage: 'work' },
       ],
     },
     {
@@ -285,8 +287,8 @@ export const enPortfolioData: PortfolioLocaleData = {
     {
       id: 'bi-visualization',
       title: 'BI & Visualization',
-      subtitle: 'Data visualization tool self-study',
-      skills: [{ name: 'Tableau', usage: 'learning' }],
+      subtitle: 'Certified in Business Information Visualization',
+      skills: [{ name: 'Tableau', usage: 'certified' }],
     },
   ],
   aiAutomation: [
@@ -355,8 +357,9 @@ export const enPortfolioData: PortfolioLocaleData = {
       summary:
         'An AI chatbot that queries, compares, and analyzes live virtual operational data—including reservations, rooms, payments, revenue, and housekeeping with randomized events—through natural language. Built a 25-room live virtual hotel environment separating AI responsibilities (natural-language understanding, tool selection, explanation) from backend responsibilities (business rules, monetary calculations, permissions, budget controls), implemented with generative AI and deployed on AWS EC2.',
       spotlightDialogue: {
-        title: 'Live Multi-Turn AI Chatbot Case — Christmas Eve Revenue Drop Analysis',
-        subtitle: 'Based on real service test logs (reflecting updated metric names and server-verified deltas)',
+        title: 'Early-Test Multi-Turn AI Chatbot Case — Christmas Eve Revenue Drop Analysis',
+        subtitle:
+          'Based on early live-test logs (updated metric names & server-verified deltas · distinct from the newer capture showing room revenue -48.1%)',
         turns: [
           {
             question: 'Dec 24 revenue',
@@ -404,6 +407,39 @@ export const enPortfolioData: PortfolioLocaleData = {
           'Backend Math · Auth · Cost Guard',
           'PostgreSQL · DES/SSE · AWS EC2',
         ],
+        architectureDiagram: {
+          title: 'System Architecture (Routing · Branching · Guardrails)',
+          entrySteps: [
+            { label: 'Browser', detail: 'React · TypeScript' },
+            { label: 'Caddy / AWS EC2', detail: 'Docker Compose' },
+            { label: 'Spring Boot Backend', detail: 'Routing · Rules & Exact Math', accent: 'primary' },
+          ],
+          branches: [
+            {
+              condition: 'Simple Lookup',
+              nodes: [{ label: 'Direct PostgreSQL Query', detail: '$0 External API Cost', accent: 'secondary' }],
+            },
+            {
+              condition: 'Complex Analysis',
+              bidirectional: true,
+              nodes: [
+                { label: 'Spring AI · Gemini API', detail: 'Intent & Tool Selection' },
+                { label: '12 Read-Only Tool Calls', detail: 'Auth Guard · Policy RAG' },
+                { label: 'PostgreSQL', detail: '25-Room DES · Live SSE' },
+              ],
+            },
+          ],
+          guardrail: {
+            label: 'Shared Guardrails',
+            items: ['Per-User Sandbox Isolation', 'Budget Reservation & Settlement', 'Auto Free/Rule Fallback'],
+          },
+          decisionsTitle: 'Key Design Decisions',
+          decisions: [
+            'Simple vs. Complex Routing: Served clear numerical lookups directly from PostgreSQL ($0, low latency) and delegated multi-factor reasoning to LLM to balance speed and API cost.',
+            'Metric Basis Separation: Early tests showed aggregation basis directly skewed revenue explanations, leading to clear separation of stay-date room revenue vs. payment-date net collection.',
+            'Sandbox Isolation & Budget Guard: Isolated virtual hotel data per user and applied concurrency-safe budget reservation with multi-stage free/rule fallback for public access.',
+          ],
+        },
         technicalHighlights: [
           'Strict AI vs. backend responsibility split: backend computes all monetary totals and enforces permissions while AI handles intent and explanation',
           'Real-time token/cost tracking, budget reservation against concurrent spikes, model price sync, and multi-stage paid/free/rule fallback',
@@ -457,7 +493,7 @@ export const enPortfolioData: PortfolioLocaleData = {
         },
         {
           issue:
-            'On Christmas Eve (Dec 24), occupancy rose to 88% (from 76%), yet same-day net collection fell 47.7%, creating ambiguity in revenue analysis',
+            'During early testing on Christmas Eve (Dec 24), occupancy rose to 88% (from 76%), yet same-day net collection fell 47.7%, creating ambiguity in revenue analysis',
           aiApproach:
             'Identified the metric aggregation discrepancy during live tests and used generative AI to separate stay-date room revenue from payment-date net collection (verified across 3,620 historical records)',
           result:
@@ -578,7 +614,7 @@ export const enPortfolioData: PortfolioLocaleData = {
       period: '2026.12',
       tagline: 'Scheduled automated public/external API ingestion pipeline & market price/variety integrity',
       summary:
-        'A data-driven web service for exploring domestically distributed fruits, specific varieties, variety traits, market prices, search popularity, and related information. I defined the service purpose and requirements and utilized generative AI to implement the web application, structure data collection, and deploy on AWS Amplify.',
+        'A web service built on a scheduled automated public and external API ingestion pipeline for exploring domestically distributed fruits, varieties, market prices, and search popularity. I defined the service purpose and requirements and utilized generative AI to implement the application, structure automated data ingestion, and deploy on AWS Amplify.',
       userRoles: [
         'Service planning and requirements definition',
         'Setting core feature scope and user experience direction',
@@ -589,11 +625,11 @@ export const enPortfolioData: PortfolioLocaleData = {
         'Deploying the service using generative AI',
       ],
       features: [
+        'Scheduled automated data ingestion pipeline from public APIs (aT/KAMIS, KSVS) and external search APIs',
         'Directory of 50 fruit kinds and 175 varieties with 110 verified real photos (plus 2 labeled AI reference images)',
         'Variety characteristics, breeding lineage, and market price inquiry',
         'Search popularity sorting powered by Naver Search Ad API (175 varieties)',
         'Price unit conversion (standard pack, 100 g, 1 kg, per unit) and 90-day price trend graph',
-        'Data collection from public APIs (aT/KAMIS, KSVS) and external APIs',
         'Side-by-side variety comparison and monthly seasonal fruit calendar',
         'Live data collection status and automation history dashboard (Data Lab)',
       ],
@@ -607,6 +643,32 @@ export const enPortfolioData: PortfolioLocaleData = {
           'PostgreSQL 17 (RLS)',
           'Next.js · AWS Amplify Gen 3',
         ],
+        architectureDiagram: {
+          title: 'Scheduled Data Ingestion Pipeline Architecture',
+          entrySteps: [
+            { label: 'Public & External APIs', detail: 'aT/KAMIS · KSVS · Search API' },
+            { label: 'Python Collector · AI Agent', detail: 'Scheduled Auto-Ingestion' },
+            { label: 'POST /api/ingest', detail: 'Bearer · JSON Schema Check' },
+            {
+              label: 'Serverless PostgreSQL 17',
+              detail: '27-Table RLS · Date-Keyed Idempotent UPSERT',
+              accent: 'primary',
+            },
+          ],
+          consumerNode: {
+            relation: 'Read-Only Access (anon SELECT)',
+            node: {
+              label: 'Next.js · AWS Amplify Gen 3',
+              detail: 'Catalog · 90-Day Price Chart · Data Lab',
+              accent: 'secondary',
+            },
+          },
+          decisionsTitle: 'Key Design Decisions',
+          decisions: [
+            'Write Boundary & RLS Separation: Restricted public reads to anon SELECT via RLS while channeling all ingestion writes through /api/ingest with Bearer auth and JSON Schema validation.',
+            'Price-Type Split & Idempotent UPSERT: Separated public average vs. retail prices and applied observation-date UPSERT so repeated scheduled runs never duplicate time-series rows.',
+          ],
+        },
         technicalHighlights: [
           'Relational database schema across 27 tables (Serverless PostgreSQL 17)',
           'Row-Level Security (RLS) restricting public access to read-only SELECT',

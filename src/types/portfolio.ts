@@ -65,6 +65,43 @@ export interface CareerRoleDetails {
   workflowSteps?: string[];
 }
 
+/** 아키텍처 구성도 단일 노드 */
+export interface ArchNode {
+  label: string;
+  detail?: string;
+  accent?: 'primary' | 'secondary' | 'neutral';
+}
+
+/** 아키텍처 구성도 분기 경로 */
+export interface ArchBranch {
+  condition: string;
+  nodes: ArchNode[];
+  bidirectional?: boolean;
+}
+
+/** 계층·분기형 시스템 아키텍처 구성도 데이터 (반응형·인쇄 대응) */
+export interface ArchitectureDiagramConfig {
+  /** 구성도 제목 (선택) */
+  title?: string;
+  /** 상단 진입 계층(좌→우 흐름) */
+  entrySteps: ArchNode[];
+  /** 분기 처리 경로 (선택) */
+  branches?: ArchBranch[];
+  /** 역방향 조회/소비 계층 (예: 읽기 전용 웹 프론트엔드) */
+  consumerNode?: {
+    relation: string;
+    node: ArchNode;
+  };
+  /** 하단 공통 가드레일/제어 영역 (선택) */
+  guardrail?: {
+    label: string;
+    items: string[];
+  };
+  /** 설계 결정 소제목 및 2~3줄 요약 (선택) */
+  decisionsTitle?: string;
+  decisions?: string[];
+}
+
 /** 경력 항목 내 핵심 성과 (문제 → 조치 → 결과 3줄 구조, 선택) */
 export interface CareerAchievement {
   title: string;
@@ -81,14 +118,16 @@ export interface CareerItem {
   domain: string;
   summary: string;
   roleDetails?: CareerRoleDetails;
+  /** 담당 영역 로직 개념도 (선택: 보안상 기밀 정보 제외) */
+  architectureDiagram?: ArchitectureDiagramConfig;
   /** 핵심 성과 목록 (문제 → 조치 → 결과, 선택) */
   achievements?: CareerAchievement[];
   responsibilities: string[];
   techTags: string[];
 }
 
-/** 기술 활용 구분: 실무 활용 / 개인 프로젝트 활용 / 개인 학습 */
-export type SkillUsage = 'work' | 'project' | 'learning';
+/** 기술 활용 구분: 실무 활용 / 개인 프로젝트 활용 / 자격 취득 / 개인 학습 */
+export type SkillUsage = 'work' | 'project' | 'certified' | 'learning';
 
 /** 개별 기술 항목 */
 export interface SkillItem {
@@ -145,8 +184,10 @@ export interface ProjectTroubleshooting {
 export interface ProjectSystemConfig {
   /** 시스템 구성 요약 (생성형 AI 활용 구현 명시) */
   overview: string;
-  /** 실제 시스템 구성 기반 간결한 아키텍처 흐름 단계 */
+  /** 실제 시스템 구성 기반 간결한 1줄 아키텍처 흐름 단계 */
   architectureSteps?: string[];
+  /** 계층·분기형 전체 시스템 구성도 (설정 시 1줄 흐름도 대신 표시) */
+  architectureDiagram?: ArchitectureDiagramConfig;
   /** 프로젝트에 적용된 기술적 특징 */
   technicalHighlights?: string[];
   /** 프로젝트 적용 기술 목록 */
