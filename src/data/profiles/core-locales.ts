@@ -211,34 +211,6 @@ const coreEnData: PortfolioLocaleData = {
           'Apply User Feedback',
         ],
       },
-      architectureDiagram: {
-        title: 'Owned Business Logic Flow (Confidential/Internal Network Omitted)',
-        entrySteps: [
-          { label: 'Business UI', detail: 'Legacy / New Schema Branch' },
-          { label: 'Java / Spring Service', detail: 'SQL Mapper · Business Logic', accent: 'primary' },
-        ],
-        branches: [
-          {
-            condition: 'Schema Branch',
-            bidirectional: true,
-            nodes: [
-              { label: 'Legacy CHAR Composite Code', detail: 'Existing Structure' },
-              { label: 'Normalized ID Table', detail: 'Renewed Structure' },
-            ],
-          },
-          {
-            condition: 'Shared Validation',
-            nodes: [{ label: 'Oracle PL/SQL Validation', detail: 'Pre-Commit Integrity Checks' }],
-          },
-          {
-            condition: 'External Interface',
-            nodes: [
-              { label: 'HTTPS · SSL/TLS REST API', detail: 'Certificate-Secured Call' },
-              { label: 'External ERP', detail: 'JSON-Driven COMMIT / ROLLBACK', accent: 'secondary' },
-            ],
-          },
-        ],
-      },
       achievements: [
         {
           title: 'Outcome 1. Query Performance on Large Specification-Combination Tables',
@@ -486,34 +458,6 @@ const coreJaData: PortfolioLocaleData = {
           '機能開発',
           'テスト・不具合修正',
           'フィードバック反映',
-        ],
-      },
-      architectureDiagram: {
-        title: '担当領域の業務ロジック概念図（機密・内部網情報を除外）',
-        entrySteps: [
-          { label: '業務画面', detail: '新旧体系の分岐' },
-          { label: 'Java / Spring サービス', detail: 'SQL Mapper・業務処理', accent: 'primary' },
-        ],
-        branches: [
-          {
-            condition: '参照・処理分岐',
-            bidirectional: true,
-            nodes: [
-              { label: '既存CHAR組合せコード', detail: 'レガシー構造' },
-              { label: '新規正規化番号テーブル', detail: '刷新構造' },
-            ],
-          },
-          {
-            condition: '共通エラー検証',
-            nodes: [{ label: 'Oracle PL/SQL 検証', detail: '事前整合性チェック' }],
-          },
-          {
-            condition: '外部IF連携',
-            nodes: [
-              { label: 'HTTPS · SSL/TLS REST API', detail: '証明書セキュア通信' },
-              { label: '外部ERP', detail: 'JSON応答基準 COMMIT / ROLLBACK', accent: 'secondary' },
-            ],
-          },
         ],
       },
       achievements: [

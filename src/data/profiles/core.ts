@@ -179,34 +179,6 @@ export const corePortfolioData: PortfolioLocaleData = {
           '현업 피드백 반영',
         ],
       },
-      architectureDiagram: {
-        title: '담당 영역 업무 로직 개념도 (기밀·내부망 정보 제외)',
-        entrySteps: [
-          { label: '업무 화면', detail: '신·구 체계 분기' },
-          { label: 'Java / Spring 서비스 로직', detail: 'SQL Mapper · 비즈니스 처리', accent: 'primary' },
-        ],
-        branches: [
-          {
-            condition: '조회·처리 분기',
-            nodes: [
-              { label: '기존 CHAR 조합식 코드', detail: '레거시 구조' },
-              { label: '신규 정규화 번호 테이블', detail: '개편 구조' },
-            ],
-            bidirectional: true,
-          },
-          {
-            condition: '공통 오류 검증',
-            nodes: [{ label: 'Oracle PL/SQL 검증', detail: '사전 정합성 체크' }],
-          },
-          {
-            condition: '외부 인터페이스 연계',
-            nodes: [
-              { label: 'HTTPS · SSL/TLS REST API', detail: '인증서 보안 통신' },
-              { label: '외부 ERP', detail: 'JSON 응답 기준 COMMIT / ROLLBACK', accent: 'secondary' },
-            ],
-          },
-        ],
-      },
       achievements: [
         {
           title: '성과 ① 대규모 사양 조합·코드 생성 테이블 조회 성능 유지',
