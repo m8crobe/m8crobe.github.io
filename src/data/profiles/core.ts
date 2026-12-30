@@ -80,7 +80,7 @@ export const corePortfolioData: PortfolioLocaleData = {
     roleTitle: 'Java · Spring · Oracle 백엔드 개발자',
     targetDomains: ['Backend 개발', '기업 업무 시스템', 'SQL 성능 개선', '외부 시스템 연계'],
     headline:
-      '복잡한 업무 규칙과 데이터 정합성을 다루는 Java · Spring · Oracle 백엔드 개발자입니다.',
+      '복잡한 업무 규칙과 도메인을 빠르게 습득하고, 현업의 관점에서 생각하는 백엔드 개발자입니다.',
     subHeadline:
       '2023년 9월부터 기업 업무 시스템을 개발하며 대규모 사양 조합·코드 생성 테이블의 조회 성능 개선, 상이한 신·구 데이터 체계 병행 운영, 외부 시스템 보안 연계 및 트랜잭션 제어를 수행했습니다.',
     careerHighlights: [

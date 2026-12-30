@@ -112,7 +112,7 @@ const coreEnData: PortfolioLocaleData = {
     roleTitle: 'Java · Spring · Oracle Backend Developer',
     targetDomains: ['Backend Development', 'Enterprise Systems', 'SQL Tuning', 'External Integration'],
     headline:
-      'Java · Spring · Oracle backend developer focused on complex business rules and data consistency.',
+      'A backend developer who quickly learns complex business rules and domains, and thinks from the business user’s perspective.',
     subHeadline:
       'Since September 2023, I have built enterprise business systems—improving query performance on large specification-combination and code-generation tables, operating legacy and normalized schemas side by side, and implementing secure external API integrations with transaction control.',
     careerHighlights: [
@@ -361,7 +361,7 @@ const coreJaData: PortfolioLocaleData = {
     roleTitle: 'Java · Spring · Oracle バックエンド開発者',
     targetDomains: ['バックエンド開発', '企業業務システム', 'SQL性能改善', '外部システム連携'],
     headline:
-      '複雑な業務ルールとデータ整合性を扱う Java · Spring · Oracle バックエンド開発者です。',
+      '複雑な業務ルールとドメインを素早く習得し、現場の視点から考えるバックエンド開発者です。',
     subHeadline:
       '2023年9月より企業業務システムを開発し、大規模な仕様組合せ・コード生成テーブルの参照性能改善、異なる新旧データ体系の並行運用、外部システムとのセキュア連携およびトランザクション制御を担当しました。',
     careerHighlights: [
