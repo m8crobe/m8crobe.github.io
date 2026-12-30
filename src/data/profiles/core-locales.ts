@@ -22,14 +22,14 @@ const normalizeProjectAssets = (projects: ProjectItem[]): ProjectItem[] =>
 /** /core 전용 영어 UI 텍스트 오버라이드 */
 const coreEnUi: UiDictionary = {
   ...uiDictionaries.en,
-  pageTitle: 'Narae Jo | Java · Spring · Oracle Backend Developer',
+  pageTitle: 'Narae Jo | Java Backend Developer',
   nav: {
     ...uiDictionaries.en.nav,
     manufacturing: 'Prior Experience',
   },
   career: {
     ...uiDictionaries.en.career,
-    desc: 'Enterprise business system development and improvement projects delivered with Java, Spring, and Oracle since September 2023.',
+    desc: 'Enterprise business system development and improvement projects delivered with Java and Spring since September 2023.',
     achievementsLabel: 'Key Outcomes',
     problemLabel: 'Problem',
     actionLabel: 'Action',
@@ -49,14 +49,14 @@ const coreEnUi: UiDictionary = {
 /** /core 전용 일본어 UI 텍스트 오버라이드 */
 const coreJaUi: UiDictionary = {
   ...uiDictionaries.ja,
-  pageTitle: 'チョ・ナレ | Java · Spring · Oracle バックエンド開発者',
+  pageTitle: 'チョ・ナレ | Javaバックエンド開発者',
   nav: {
     ...uiDictionaries.ja.nav,
     manufacturing: '以前の実務経験',
   },
   career: {
     ...uiDictionaries.ja.career,
-    desc: '2023年9月より Java · Spring · Oracle ベースで携わった主要な企業業務システム開発・改善プロジェクトです。',
+    desc: '2023年9月より Java · Spring ベースで携わった主要な企業業務システム開発・改善プロジェクトです。',
     achievementsLabel: '主な成果',
     problemLabel: '課題',
     actionLabel: '対応',
@@ -109,7 +109,7 @@ const coreJaSkills: SkillCategory[] = jaPortfolioData.skills.map((category) => {
 const coreEnData: PortfolioLocaleData = {
   profile: {
     ...enPortfolioData.profile,
-    roleTitle: 'Java · Spring · Oracle Backend Developer',
+    roleTitle: 'Java Backend Developer',
     targetDomains: ['Backend Development', 'Enterprise Systems', 'SQL Tuning', 'External Integration'],
     headline:
       'A backend developer who quickly learns complex business rules and domains, and thinks from the business user’s perspective.',
@@ -119,7 +119,7 @@ const coreEnData: PortfolioLocaleData = {
       {
         label: 'Software Engineering',
         value: '2023.09 ~ Present',
-        detail: 'Enterprise business system development with Java · Spring · Oracle',
+        detail: 'Enterprise business system development with Java · Spring',
       },
       {
         label: 'SQL Tuning & Integrity',
@@ -155,15 +155,15 @@ const coreEnData: PortfolioLocaleData = {
   },
   about: {
     leadParagraph:
-      'Since September 2023, I have developed Java · Spring · Oracle enterprise business systems. My work has centered on maintaining query performance on large specification-combination and code-generation tables, running differing legacy and new data schemas in parallel, integrating external systems securely, and implementing shared validation logic.',
+      'Since September 2023, I have developed Java · Spring enterprise business systems. My work has centered on maintaining query performance on large specification-combination and code-generation tables, running differing legacy and new data schemas in parallel, integrating external systems securely, and implementing shared validation logic.',
     secondaryParagraph:
       'Between client engagements, I planned, built, and deployed personal web services (including HotelFlow AX) with generative AI to expand my hands-on experience with Spring Boot, automated testing, metric-definition separation, and cloud operations.',
     points: [
       {
         id: 'backend-sql-core',
-        title: 'Java · Spring · Oracle Business Logic & SQL',
+        title: 'Java · Spring Business Logic & SQL Processing',
         description:
-          'Implemented Java service logic, MyBatis SQL Mappers, Oracle PL/SQL shared validation checks, and query performance improvements for enterprise systems with complex business rules.',
+          'Implemented Java service logic, SQL Mappers & MyBatis, Oracle PL/SQL shared validation checks, and Oracle/MS SQL Server query performance improvements for enterprise systems with complex business rules.',
       },
       {
         id: 'coexistence-and-integration',
@@ -358,7 +358,7 @@ const coreEnData: PortfolioLocaleData = {
 const coreJaData: PortfolioLocaleData = {
   profile: {
     ...jaPortfolioData.profile,
-    roleTitle: 'Java · Spring · Oracle バックエンド開発者',
+    roleTitle: 'Javaバックエンド開発者',
     targetDomains: ['バックエンド開発', '企業業務システム', 'SQL性能改善', '外部システム連携'],
     headline:
       '複雑な業務ルールとドメインを素早く習得し、現場の視点から考えるバックエンド開発者です。',
@@ -368,7 +368,7 @@ const coreJaData: PortfolioLocaleData = {
       {
         label: 'ソフトウェア開発経歴',
         value: '2023.09 ~ 現在',
-        detail: 'Java · Spring · Oracle ベースの企業業務システム開発',
+        detail: 'Java · Spring ベースの企業業務システム開発',
       },
       {
         label: 'SQL性能・整合性',
@@ -404,15 +404,15 @@ const coreJaData: PortfolioLocaleData = {
   },
   about: {
     leadParagraph:
-      '2023年9月より Java · Spring · Oracle ベースの企業業務システムを開発してきました。大規模な仕様組合せ・コード生成テーブルの参照性能維持、異なる新旧データ体系の並行運用、外部システムとのセキュア連携および共通エラー検証を担当しています。',
+      '2023年9月より Java · Spring ベースの企業業務システムを開発してきました。大規模な仕様組合せ・コード生成テーブルの参照性能維持、異なる新旧データ体系の並行運用、外部システムとのセキュア連携および共通エラー検証を担当しています。',
     secondaryParagraph:
       'プロジェクト終了後の待機期間を活用し、生成AIで個人Webサービス（HotelFlow AX など）を企画・実装・公開しながら、Spring Boot、自動テスト、集計基準の分離、クラウド運用の経験を広げています。',
     points: [
       {
         id: 'backend-sql-core',
-        title: 'Java · Spring · Oracle ベースのビジネスロジックとSQL処理',
+        title: 'Java · Spring ベースのビジネスロジックとSQL処理',
         description:
-          '複雑な業務ルールを扱う企業業務システムで、Javaサービスロジック、MyBatis SQL Mapper、Oracle PL/SQL共通エラー検証および参照性能改善を行いました。',
+          '複雑な業務ルールを扱う企業業務システムで、Javaサービスロジック、SQL Mapper・MyBatis、Oracle PL/SQL共通エラー検証およびOracle・MS SQL Server参照性能改善を行いました。',
       },
       {
         id: 'coexistence-and-integration',

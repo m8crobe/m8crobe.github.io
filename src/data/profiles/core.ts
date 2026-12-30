@@ -20,14 +20,14 @@ const resolveAssetPath = (src: string): string =>
 /** 핵심 업무 시스템(/core) 분기 전용 UI 텍스트 오버라이드 */
 export const coreUi: UiDictionary = {
   ...uiDictionaries.ko,
-  pageTitle: '조나래 | Java · Spring · Oracle 백엔드 개발자',
+  pageTitle: '조나래 | Java 기반 백엔드 개발자',
   nav: {
     ...uiDictionaries.ko.nav,
     manufacturing: '이전 실무 경험',
   },
   career: {
     ...uiDictionaries.ko.career,
-    desc: '2023년 9월부터 Java · Spring · Oracle 기반으로 수행한 주요 기업 업무 시스템 개발·개선 프로젝트입니다.',
+    desc: '2023년 9월부터 Java · Spring 기반으로 수행한 주요 기업 업무 시스템 개발·개선 프로젝트입니다.',
     achievementsLabel: '핵심 성과',
     problemLabel: '문제',
     actionLabel: '조치',
@@ -77,7 +77,7 @@ const coreSkills: SkillCategory[] = skillCategories.map((category) => {
 export const corePortfolioData: PortfolioLocaleData = {
   profile: {
     ...profileConfig,
-    roleTitle: 'Java · Spring · Oracle 백엔드 개발자',
+    roleTitle: 'Java 기반 백엔드 개발자',
     targetDomains: ['Backend 개발', '기업 업무 시스템', 'SQL 성능 개선', '외부 시스템 연계'],
     headline:
       '복잡한 업무 규칙과 도메인을 빠르게 습득하고, 현업의 관점에서 생각하는 백엔드 개발자입니다.',
@@ -87,7 +87,7 @@ export const corePortfolioData: PortfolioLocaleData = {
       {
         label: '소프트웨어 개발 경력',
         value: '2023.09 ~ 현재',
-        detail: 'Java · Spring · Oracle 기반 기업 업무 시스템 개발',
+        detail: 'Java · Spring 기반 기업 업무 시스템 개발',
       },
       {
         label: 'SQL 성능 · 정합성',
@@ -123,15 +123,15 @@ export const corePortfolioData: PortfolioLocaleData = {
   },
   about: {
     leadParagraph:
-      '2023년 9월부터 Java·Spring·Oracle 기반 기업 업무 시스템을 개발해 왔습니다. 대규모 사양 조합·코드 생성 테이블의 조회 성능 유지, 상이한 신·구 데이터 체계 병행 운영, 외부 시스템 보안 연계 및 공통 오류 검증 업무를 수행했습니다.',
+      '2023년 9월부터 Java·Spring 기반 기업 업무 시스템을 개발해 왔습니다. 대규모 사양 조합·코드 생성 테이블의 조회 성능 유지, 상이한 신·구 데이터 체계 병행 운영, 외부 시스템 보안 연계 및 공통 오류 검증 업무를 수행했습니다.',
     secondaryParagraph:
       '프로젝트 종료 후 대기 기간 동안 생성형 AI를 활용해 개인 웹서비스(HotelFlow AX 등)를 기획·구현·배포하며 Spring Boot, 테스트 자동화, 집계 기준 분리, 클라우드 운영 경험을 넓히고 있습니다.',
     points: [
       {
         id: 'backend-sql-core',
-        title: 'Java · Spring · Oracle 기반 비즈니스 로직 및 SQL 처리',
+        title: 'Java · Spring 기반 비즈니스 로직 및 SQL 처리',
         description:
-          '복잡한 업무 규칙을 다루는 기업 업무 시스템에서 Java 서비스 로직, MyBatis SQL Mapper, Oracle PL/SQL 공통 오류 검증 및 조회 성능 개선을 수행했습니다.',
+          '복잡한 업무 규칙을 다루는 기업 업무 시스템에서 Java 서비스 로직, SQL Mapper·MyBatis, Oracle PL/SQL 공통 오류 검증 및 Oracle·MS SQL Server 조회 성능 개선을 수행했습니다.',
       },
       {
         id: 'coexistence-and-integration',

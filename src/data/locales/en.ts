@@ -281,8 +281,11 @@ export const enPortfolioData: PortfolioLocaleData = {
     {
       id: 'personal-learning',
       title: 'Coursework & Self-Study',
-      subtitle: 'University coursework-based cloud environment lab practice',
-      skills: [{ name: 'Microsoft Azure', usage: 'learning' }],
+      subtitle: 'Training, coursework, and hands-on lab practice',
+      skills: [
+        { name: 'Python', usage: 'learning' },
+        { name: 'Microsoft Azure', usage: 'learning' },
+      ],
     },
     {
       id: 'bi-visualization',

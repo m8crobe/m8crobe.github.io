@@ -144,8 +144,9 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'personal-learning',
     title: '개인 학습 및 실습',
-    subtitle: '대학 강의 기반 클라우드 환경 구축 실습 경험',
+    subtitle: '교육 및 대학 강의 기반 실습·학습 기술',
     skills: [
+      { name: 'Python', usage: 'learning' },
       { name: 'Microsoft Azure', usage: 'learning' },
     ],
   },
