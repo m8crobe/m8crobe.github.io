@@ -990,14 +990,6 @@ code {
   background-color: var(--brand-teal);
 }
 
-.legend-dot--certified {
-  background-color: #b45309;
-}
-
-[data-theme='dark'] .legend-dot--certified {
-  background-color: #f59e0b;
-}
-
 .legend-dot--learning {
   background-color: transparent;
   border: 1.8px solid var(--text-muted);

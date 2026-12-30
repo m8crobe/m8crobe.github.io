@@ -126,8 +126,8 @@ export interface CareerItem {
   techTags: string[];
 }
 
-/** 기술 활용 구분: 실무 활용 / 개인 프로젝트 활용 / 자격 취득 / 개인 학습 */
-export type SkillUsage = 'work' | 'project' | 'certified' | 'learning';
+/** 기술 활용 구분: 실무 활용 / 개인 프로젝트 활용 / 개인 학습 */
+export type SkillUsage = 'work' | 'project' | 'learning';
 
 /** 개별 기술 항목 */
 export interface SkillItem {

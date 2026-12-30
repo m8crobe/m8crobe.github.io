@@ -291,7 +291,7 @@ export const enPortfolioData: PortfolioLocaleData = {
       id: 'bi-visualization',
       title: 'BI & Visualization',
       subtitle: 'Certified in Business Information Visualization',
-      skills: [{ name: 'Tableau', usage: 'certified' }],
+      skills: [{ name: 'Tableau', usage: 'learning' }],
     },
   ],
   aiAutomation: [

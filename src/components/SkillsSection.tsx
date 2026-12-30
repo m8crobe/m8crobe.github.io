@@ -15,7 +15,6 @@ export function SkillsSection() {
     { value: 'all', label: ui.skills.filterAll },
     { value: 'work', label: ui.skills.filterWork },
     { value: 'project', label: ui.skills.filterProject },
-    { value: 'certified', label: ui.skills.filterCertified },
     { value: 'learning', label: ui.skills.filterLearning },
   ];
 
@@ -64,10 +63,6 @@ export function SkillsSection() {
             <span className="legend-item">
               <span className="legend-dot legend-dot--project" aria-hidden="true" />
               {ui.skills.filterProject}
-            </span>
-            <span className="legend-item">
-              <span className="legend-dot legend-dot--certified" aria-hidden="true" />
-              {ui.skills.filterCertified}
             </span>
             <span className="legend-item">
               <span className="legend-dot legend-dot--learning" aria-hidden="true" />

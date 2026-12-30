@@ -291,7 +291,7 @@ export const jaPortfolioData: PortfolioLocaleData = {
       id: 'bi-visualization',
       title: 'BI・可視化',
       subtitle: '経営情報可視化能力 資格取得',
-      skills: [{ name: 'Tableau', usage: 'certified' }],
+      skills: [{ name: 'Tableau', usage: 'learning' }],
     },
   ],
   aiAutomation: [

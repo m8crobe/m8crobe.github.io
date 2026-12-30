@@ -17,10 +17,6 @@ export const skillUsageMeta: Record<
     label: '개인 프로젝트 활용',
     description: '업무 개선 도구 제작 및 개인 자동화 프로젝트에 활용한 기술',
   },
-  certified: {
-    label: '자격 취득',
-    description: '공인 자격 취득을 통해 검증한 도구 및 기술',
-  },
   learning: {
     label: '개인 학습',
     description: '역량 확장을 위해 개인 학습 및 실습을 진행 중인 기술',
@@ -154,6 +150,6 @@ export const skillCategories: SkillCategory[] = [
     id: 'bi-visualization',
     title: 'BI · 시각화',
     subtitle: '경영정보시각화능력 자격 취득',
-    skills: [{ name: 'Tableau', usage: 'certified' }],
+    skills: [{ name: 'Tableau', usage: 'learning' }],
   },
 ];
